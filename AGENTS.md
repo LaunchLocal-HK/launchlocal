@@ -1,6 +1,8 @@
 # LaunchLocal
 
-Read the [LaunchLocal user guide](docs/LaunchLocal-User-Guide.md) for module ownership, verification steps and PR handoff instructions.
+Read the guide before editing. Check module ownership and verification steps.
+
+**Team guide** · [English](docs/LaunchLocal-User-Guide.md) · [简体中文](docs/LaunchLocal-User-Guide.zh-CN.md)
 
 Keep routes thin and business logic under src/features. Coordinate changes with the module owner.
 

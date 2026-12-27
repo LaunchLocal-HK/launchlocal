@@ -1,26 +1,85 @@
-# LaunchLocal · Team guide
+# LaunchLocal team guide
 
-[Try the live demo](https://launchlocal-eta.vercel.app/) · [GitHub repository](https://github.com/LaunchLocal-HK/launchlocal) · [Pull requests](https://github.com/LaunchLocal-HK/launchlocal/pulls)
+[中文版](LaunchLocal-User-Guide.zh-CN.md) · [Live demo](https://launchlocal-eta.vercel.app/) · [Repository](https://github.com/LaunchLocal-HK/launchlocal)
 
-**Choose your task.** For a walkthrough, start with section 1. For access, see section 2. Developers should follow section 3. To delegate a task, copy a prompt from section 4.
+| What do you need? | Start here |
+|---|---|
+| Try the product and give feedback | [One-minute demo](#demo) |
+| Find the files you own | [Team responsibilities](#roles) · [Project tree](#tree) |
+| Join the repository and submit code | [Access](#access) · [Development](#dev) |
+| Delegate a task | [Copy an agent prompt](#agent) |
 
-## 1. Try the demo in one minute
+<a id="demo"></a>
 
-You can use the public site without a GitHub account, Vercel login or API key. Use fictional data only.
+## One-minute demo
 
-1. Open the [live site](https://launchlocal-eta.vercel.app/) and choose **Create a demo campaign**.
-2. Under **Product story**, enter **手工帆布袋** (handmade canvas tote). Select **Taiwan** under **Audience**.
-3. Select **Generate sample caption**. The loading page may pass quickly. On the review page, look for **來自香港的小店分享** and your product name.
-4. Choose **Start again** and repeat with **RedNote**. Look for **香港小店上新**. You should see different wording.
-5. Choose **Approve demo · View sample results**. The dashboard shows fixed A/B examples. Even after a RedNote draft, the sample table can show TW.
+**No login, installation or API key required.** Help a Hong Kong shop try two captions for the same tote bag.
 
-**What is real?** The form, API calls and navigation work. Captions come from templates. Approval opens the dashboard without publishing anything. Sales and enquiries are illustrative. The draft is kept in the current browser tab. If the review page is empty, start again in that tab.
+1. [Open the site](https://launchlocal-eta.vercel.app/) and select **Create a demo campaign**.
+2. Enter **手工帆布袋** (handmade canvas tote) under **Product story**. Choose **Taiwan** under **Audience**, then **Generate sample caption**. Look for “來自香港的小店分享”.
+3. Select **Start again**, enter the same product and choose **RedNote**. The caption should start with “香港小店上新”.
+4. Select **Approve demo · View sample results** to compare versions A and B.
 
-The separate **Campaign assistant** uses a provider key and does not power this walkthrough. Leave it closed. Never paste customer messages, credentials or private seller data into a demo or issue.
+> **Why does the dashboard still say TW?** It always shows fixed Taiwan examples. A template generates each caption. Approval opens the dashboard without publishing anything or recording sales.
 
-**Report a problem** in the team chat with the URL, device/browser, steps, expected and actual result, and a redacted screenshot. Say whether you tested production or a PR preview.
+Use fictional data and stay in the same tab to retain your draft. Skip the separate **Campaign assistant**, which requires a provider key.
 
-## 2. Choose your access level
+**Example feedback** — On the live site in mobile Safari, I chose RedNote and expected “香港小店上新”, but the Taiwan caption appeared. Include the URL and a redacted screenshot.
+
+<a id="roles"></a>
+
+## Team responsibilities
+
+Start in your primary file. Agree on changes to the routes in the last column with the affected owners first. Responsibilities include planned work beyond the current demo.
+
+| Owner and task | Primary file | Coordinate changes here |
+|---|---|---|
+| **Scott** · Seller form, progress, review and DM interface | [brief.ts](../src/features/campaign/brief.ts) | [create/page.tsx](../src/app/create/page.tsx) · [running/page.tsx](../src/app/running/page.tsx) · [review/page.tsx](../src/app/review/page.tsx) |
+| **Nora** · Generation, output validation and memory | [mock.ts](../src/features/agents/mock.ts) | [campaign/route.ts](../src/app/api/campaign/route.ts) |
+| **Mark** · Attribution, dashboard, trends and compliance | [sample.ts](../src/features/tracking/sample.ts) | [dashboard/page.tsx](../src/app/dashboard/page.tsx) · [tracking/route.ts](../src/app/api/tracking/route.ts) |
+| **Houlai** · Browser protocol, integration and deployment | [assistant.tsx](../src/features/protocol/assistant.tsx) | [campaign/route.ts](../src/app/api/campaign/route.ts) · [tracking/route.ts](../src/app/api/tracking/route.ts) |
+| **Carina** · Design and visual QA | Figma screens, tokens and states | Review previews with page owners. No code edits expected. |
+| **Kristine** · Research and demos | Seller stories, interviews and demo scripts | Verify claims and metrics with the team. No code edits expected. |
+
+**Shared files**
+
+- Houlai coordinates [public protocol files](../public/), [CI and PR templates](../.github/) and deployment settings. Keep the upstream files in `public/runtime/` intact.
+- The home page, layout, global styles, icon, [button](../src/components/ui/button.tsx) and [utilities](../src/lib/utils.ts) are shared. Check visual changes with Carina and API or dependency changes with Houlai.
+- For example, before Scott adds a price field, agree on type, currency and missing values with Nora and Houlai. Then update the form, mock and endpoint together. A hint text change can stay in the form.
+
+<a id="tree"></a>
+
+## Project tree
+
+```text
+launchlocal/
+├── README.md · AGENTS.md · docs/
+├── .github/
+│   ├── workflows/ci.yml
+│   └── pull_request_template.md
+├── public/
+│   ├── agent-manifest.json · launchlocal.network.json · links.json
+│   └── runtime/
+└── src/
+    ├── features/
+    │   ├── campaign/brief.ts          Scott
+    │   ├── agents/mock.ts             Nora
+    │   ├── tracking/sample.ts         Mark
+    │   └── protocol/assistant.tsx     Houlai
+    ├── app/
+    │   ├── page.tsx · layout.tsx · globals.css · icon.svg
+    │   ├── create/page.tsx · running/page.tsx · review/page.tsx
+    │   ├── dashboard/page.tsx
+    │   └── api/
+    │       ├── campaign/route.ts
+    │       └── tracking/route.ts
+    ├── components/ui/button.tsx
+    └── lib/utils.ts
+```
+
+<a id="access"></a>
+
+## Choose your access level
 
 - **Try or review the product** — use the public site. No invitation needed.
 - **Contribute independently** — sign in to GitHub, [create a fork](https://github.com/LaunchLocal-HK/launchlocal/fork), work on a branch in your copy and open a pull request against LaunchLocal-HK/launchlocal main. This gives you control of your copy only. Fork previews may need approval.
@@ -28,7 +87,9 @@ The separate **Campaign assistant** uses a provider key and does not power this 
 
 For a PR preview, open the Vercel comment on the PR. If Vercel requests authentication, ask Houlai for preview access. The production URL shows the released version only.
 
-## 3. Developer setup and handoff
+<a id="dev"></a>
+
+## Developer setup and handoff
 
 Use Git, Node.js 24 and npm. Run the following once for a fresh checkout with shared repository access. Fork users should replace LaunchLocal-HK with their own GitHub username in the clone URL.
 
@@ -40,19 +101,6 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). Stop the dev server with Ctrl+C before running a production build in the same checkout. If you already have a checkout, inspect git status and preserve any local work.
-
-### Who owns what?
-
-| Owner | Primary responsibility |
-|---|---|
-| Scott | src/features/campaign · seller form, progress, review and DM interface |
-| Nora | src/features/agents · agent workflow, output validation and memory |
-| Mark | src/features/tracking · attribution, metrics and dashboard |
-| Houlai | src/features/protocol · browser runtime, public protocol files, integration and deployment |
-| Carina | Figma tokens, UI states and visual QA |
-| Kristine | Seller story, user testing, demo narrative and submission text |
-
-Read **AGENTS.md** first. Agree on any route files in src/app before editing. Coordinate changes to shared types, components and design tokens with their owners. The current mock API is a subset of the planned contract.
 
 ### One task per pull request
 
@@ -77,7 +125,9 @@ Stage only your intended files. Inspect the staged diff, commit under your own a
 
 **Merge requirements** — keep the branch current, pass Build and typecheck, resolve discussions and get one eligible teammate’s approval. Request a new review after pushing changes. Never force-push main. After merging, verify the production URL.
 
-## 4. Copy into your AI coding agent
+<a id="agent"></a>
+
+## Copy into your AI coding agent
 
 Replace the bracketed fields. Give the agent a specific task, exact files and an observable success condition. The role examples below are starting points, not assigned work.
 
