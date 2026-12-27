@@ -1,0 +1,19 @@
+{
+  "brand": "LaunchLocal",
+  "networks": [
+    {
+      "name": "launchlocal",
+      "front_man": "campaign_assistant",
+      "hocon": "./launchlocal.network.json",
+      "description": "Draft a local campaign for a Hong Kong shop.",
+      "sample_queries": ["Draft a RedNote post for my handmade tote."]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed" }
+}

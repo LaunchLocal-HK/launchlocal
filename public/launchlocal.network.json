@@ -1,0 +1,19 @@
+{
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "campaign_assistant",
+      "function": {
+        "description": "Draft localized marketing copy",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string" } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Help Hong Kong sellers draft localized posts. Ask for the product and audience. Use only facts supplied by the seller. Never claim to publish or track a post.",
+      "tools": []
+    }
+  ]
+}
