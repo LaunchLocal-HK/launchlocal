@@ -1,5 +1,7 @@
 # LaunchLocal
 
+Start with the [LaunchLocal user guide](docs/LaunchLocal-User-Guide.md) for a demo walkthrough, repository access, development steps and AI agent prompts.
+
 Campaign studio for Hong Kong micro-sellers. Use Node 24 and npm.
 
 ```sh
