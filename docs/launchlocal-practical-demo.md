@@ -1,8 +1,8 @@
 # LaunchLocal Practical Demo: Stories, Campaigns, Replies, Results
 
-**English** · [简体中文](launchlocal-practical-demo.zh-CN.md)
+**English** · [繁體中文](launchlocal-practical-demo.zh-TW.md)
 
-This document collects the seller story, interviews, demo script, roadshow and solo narration, and checks every external claim against what the current demo actually does. LaunchLocal is for small businesses generally; clothing retailers and wholesalers are the current interview and validation cohort, not the product's industry limit.
+This document collects the seller story, interviews, demo script, roadshow and solo narration, and checks every external claim against what the current demo actually does. LaunchLocal is for Hong Kong micro-sellers. Clothing retailers and wholesalers are the current interview and validation cohort within that audience.
 
 ## Purpose of this document
 
@@ -18,7 +18,7 @@ This document brings together seller research, the demo story, a public-facing e
 
 ## Seller story
 
-Many small businesses do not lack a product. The problem starts when the product enters a new market and gets stuck between language, platform habits and repetitive enquiries. Owners spend their day answering price, stock, delivery and authenticity questions; when it is time to run a campaign, they switch back and forth between translation, copywriting, customer replies and performance tracking.
+Many Hong Kong micro-sellers do not lack a product. The problem starts when the product enters a new market and gets stuck between language, platform habits and repetitive enquiries. Owners spend their day answering price, stock, delivery and authenticity questions; when it is time to run a campaign, they switch back and forth between translation, copywriting, customer replies and performance tracking.
 
 LaunchLocal brings that workflow into one place: the owner provides product facts, the system generates platform-specific content and reply templates for the target market, the owner approves before anything is published, and enquiries and promo codes track what worked. The value is not replacing the owner's judgement; it is helping the owner finish scattered work faster.
 
@@ -48,23 +48,23 @@ Keep facts, exact quotes and inferences separate in the notes. Do not publish sh
 
 ## Solo narration script
 
-Hello everyone. LaunchLocal 朗初 helps small businesses bring their products to new markets. For many owners, the problem is not a bad product; it is language, platform habits and repetitive enquiries cutting their time into pieces.
+Hello everyone. LaunchLocal 朗初 helps Hong Kong micro-sellers bring their products to new markets. For many owners, the problem is not a bad product; it is language, platform habits and repetitive enquiries cutting their time into pieces.
 
 Today's demo product is a mother-of-pearl inlay solid-wood comb. We chose the mainland China market and prepared three platforms at once: Xiaohongshu, Douyin and Kuaishou. Xiaohongshu talks about aesthetics and meaning, Douyin about effect and conversion, Kuaishou about practicality and trust. One product, three ways of speaking, because customers on each platform care about different things.
 
 The owner does not need to understand every technical term first. The system organises product facts, prices, delivery and common questions, then generates copy and reply templates. Before publishing, the owner checks everything item by item. Prices are RMB 39, 69 and 99, with free shipping from RMB 69, and the copy never exaggerates a RMB 39 product into a master work.
 
-To be clear, what you are seeing is sample copy and sample results, not real sales data. Our next step is real seller interviews and a pilot, to verify whether this saves preparation time, reduces repetitive replies, and brings trackable enquiries. LaunchLocal's goal is simple: small shops should not be left behind by language and platform rules, and can take their products further, step by step.
+To be clear, what you are seeing is sample copy and sample results, not real sales data. Our next step is real seller interviews and a pilot, to verify whether this saves preparation time, reduces repetitive replies, and brings trackable enquiries. LaunchLocal's goal is simple: Hong Kong micro-sellers should not be left behind by language and platform rules, and can take their products further, step by step.
 
 ## Written explanation
 
-LaunchLocal 朗初 is a cross-market marketing workspace for small businesses. The owner enters product facts, and the system generates localised content, customer-service reply templates and compliance reminders for the target market and platform. The owner approves before publishing, and enquiries, keywords and promo codes track performance. The current demo uses sample data and does not yet represent real publishing or sales results.
+LaunchLocal 朗初 is a cross-market marketing workspace for Hong Kong micro-sellers. The owner enters product facts, and the system generates localised content, customer-service reply templates and compliance reminders for the target market and platform. The owner approves before publishing, and enquiries, keywords and promo codes track performance. The current demo uses sample data and does not yet represent real publishing or sales results.
 
 ## Claim check
 
 | Claim | Can we say it? | Note |
 |---|---|---|
-| For small businesses generally | Yes | Clothing is only the interview example |
+| For Hong Kong micro-sellers | Yes | Clothing retailers and wholesalers are the current interview cohort within that audience |
 | Mainland market; Douyin, Kuaishou, Xiaohongshu | Yes | Confirmed B2C demo |
 | RMB 39/69/99, free shipping from RMB 69 | Yes | Matches the demo product |
 | Already published to platforms for real | No | This is a demo only |
@@ -148,11 +148,13 @@ The same product must have different outputs on different platforms:
 
 ## The demo workflow, end to end
 
-The demo is one workflow, not a chat box and not a set of separate tools: **product facts → structured brief → market and platform routing → agent generation → validation and compliance → owner approval → tracking and attribution → memory for the next round.** A large language model (LLM) is involved inside each step as the understanding, generation, checking and memory layer, but it never acts alone: fixed schemas and templates hold the facts, rules check what can be checked mechanically, the owner approves anything external, and the system tracks what actually happened. The positioning is that the LLM is a localisation operations assistant that helps a small business be understood, enquired about and bought in a new market, not a copywriting tool bolted onto the side.
+The demo is one workflow, not a chat box and not a set of separate tools: **product facts → structured brief → market and platform routing → agent generation → validation and compliance → owner approval → tracking and attribution → memory for the next round.** A large language model (LLM) is involved inside each step as the understanding, generation, checking and memory layer, but it never acts alone: fixed schemas and templates hold the facts, rules check what can be checked mechanically, the owner approves anything external, and the system tracks what actually happened. The positioning is that the LLM is a localisation operations assistant that helps a Hong Kong micro-seller be understood, enquired about and bought in a new market, not a copywriting tool bolted onto the side.
 
 ### Agent division of labour inside the workflow
 
-The workflow is split across five agents. They are not five separate products: they run in sequence over one shared state (product brief, trend brief, generated versions, compliance flags, approval status and results), each agent reads the state, adds only its own output, and passes it on. A failed or flagged step can be retried on its own without restarting the flow, and the owner approval in step 5 still gates everything external.
+To be clear about the two counts: the **five product agents** below are software roles inside the product workflow, not people and not five separate products. The **six human owners** are the team members who build, design, research and present the product; they are named after the table. One human owner can look after more than one product agent or step, and one step can involve more than one human owner. The product agents are not manually controlled by the human owners behind the scenes: the human owners build and maintain the system, the product agents execute their steps inside the system workflow, and the seller approves anything external.
+
+The workflow is split across five product agents. They are not five separate products: they run in sequence over one shared state (product brief, trend brief, generated versions, compliance flags, approval status and results), each agent reads the state, adds only its own output, and passes it on. A failed or flagged step can be retried on its own without restarting the flow, and the owner approval in step 5 still gates everything external.
 
 | Agent | Where it works | Responsibility | Inputs | Outputs | Boundaries |
 |---|---|---|---|---|---|
@@ -162,7 +164,7 @@ The workflow is split across five agents. They are not five separate products: t
 | Compliance Agent | Step 4 | Second-pass risk check after mechanical rule checks: catch what rules cannot | Generated campaign package and reply templates, brief, banned-claim list, platform rules in the routing pack | Risk flags with reasons and suggested rewrites: exaggerated craft claims, efficacy promises, misleading pricing, platform-sensitive words, tone mismatch | Flags are a first pass, not a legal conclusion; it does not replace legal advice, and the owner accepts or rejects each rewrite |
 | Performance Agent | Steps 6-7 | Summarise measured results back into brand memory so the next round improves | Attribution results counted by the system (unique link, QR code, promo code, DM keyword), enquiries per version, FAQ frequency, compliance flags raised | Brand memory update: which version brought enquiries, which FAQ came up most, which tone worked, which claims were flagged; input for the next round's brief, routing and generation | Must not generate or invent sales figures or conversion rates; it only summarises numbers the system actually counted, and sample metrics stay labelled as samples |
 
-The human team division mirrors the same flow, so each agent and step has a named owner: Scott owns the seller form, progress, review and DM interface (steps 1, 3 and 5 surfaces); Nora owns generation, output validation and memory (steps 3, 4 and 7); Mark owns attribution, dashboard, trends and compliance data (steps 2, 4 and 6); Houlai owns the browser protocol, integration and deployment (the API/protocol layer and previews); Carina owns design and visual QA across every step's screens; and research and demo owns seller stories, interviews, demo scripts, narration and claim checks, verifying that everything said about the agents matches what the demo actually does. No agent output reaches a customer without the seller owner's approval, and no team member presents template captions or sample metrics as real generation, publishing or sales.
+The six human owners mirror the same flow, so each product agent and step has a named human owner: Scott owns the seller form, progress, review and DM interface (steps 1, 3 and 5 surfaces); Nora owns generation, output validation and memory (steps 3, 4 and 7); Mark owns attribution, dashboard, trends and compliance data (steps 2, 4 and 6); Houlai owns the browser protocol, integration and deployment (the API/protocol layer and previews); Carina owns design and visual QA across every step's screens; and research and demo owns seller stories, interviews, demo scripts, narration and claim checks, verifying that everything said about the agents matches what the demo actually does. No agent output reaches a customer without the seller owner's approval, and no team member presents template captions or sample metrics as real generation, publishing or sales.
 
 ### 1. Product facts become a structured brief
 
