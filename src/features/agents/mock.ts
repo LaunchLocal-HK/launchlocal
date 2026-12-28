@@ -1,11 +1,25 @@
+import { comb, combTrends } from "@/lib/comb.fixture";
+import { mockCampaign } from "@/lib/mock-campaign";
 import type { Brief } from "@/features/campaign/brief";
 
-export function draft({ productStory, targetMarket }: Brief) {
+export function draft(brief: Brief) {
+  const product = { ...comb, productStory: brief.productStory.trim() };
+  const campaign = mockCampaign(
+    product,
+    combTrends,
+    brief.trendBriefId,
+    brief.channel,
+    crypto.randomUUID(),
+  );
   return {
-    status: "needs_approval",
-    caption:
-      targetMarket === "TW"
-        ? `來自香港的小店分享｜${productStory}。歡迎私訊了解更多！`
-        : `香港小店上新｜${productStory}。想了解更多？欢迎留言！`,
+    mock: true as const,
+    status: "needs_approval" as const,
+    campaignId: campaign.campaignId,
+    input: campaign.input,
+    variants: campaign.variants.map(({ version, output }) => ({
+      version,
+      output,
+    })),
   };
 }
+export type Draft = ReturnType<typeof draft>;

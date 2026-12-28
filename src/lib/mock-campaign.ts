@@ -46,11 +46,14 @@ export function mockCampaign(
   trends: Record<string, TrendBrief>,
   trendBriefId: string,
   channel: Channel,
+  runId?: string,
 ) {
   if (!Object.hasOwn(trends, trendBriefId))
     throw new Error("Unknown trend brief");
   const trend = trends[trendBriefId];
-  const campaignId = `demo-${product.trackingCodePrefix}-${channel}-${trendBriefId}`;
+  const campaignId =
+    `demo-${product.trackingCodePrefix}-${channel}-${trendBriefId}` +
+    (runId ? `-${runId}` : "");
   const input: CampaignInput = {
     productStory: product.productStory,
     productFacts: [...product.productFacts],

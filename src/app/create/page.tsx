@@ -1,14 +1,20 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { readBrief, type Brief } from "@/features/campaign/brief";
+import {
+  readBrief,
+  channels,
+  trend,
+  initialBrief,
+  type Brief,
+} from "@/features/campaign/brief";
 
 export default function Create() {
   const [brief, setBrief] = useState<Brief | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setBrief(readBrief() ?? { productStory: "", targetMarket: "TW" });
+    setBrief(readBrief() ?? initialBrief);
   }, []);
 
   if (!brief) return <div role="status">Loading your brief…</div>;
@@ -19,7 +25,8 @@ export default function Create() {
       onSubmit={(event) => {
         event.preventDefault();
         try {
-          sessionStorage.removeItem("caption");
+          sessionStorage.removeItem("campaign");
+          sessionStorage.removeItem("approval");
           sessionStorage.setItem("brief", JSON.stringify(brief));
         } catch {
           setError(true);
@@ -29,14 +36,20 @@ export default function Create() {
       }}
     >
       <h1>Tell your story.</h1>
+      <aside>
+        Mock trend · {trend.trendHook}
+        <br />
+        {trend.publicSource} · {trend.capturedDate} · {trend.confidenceLevel}{" "}
+        confidence
+      </aside>
       <label>
-        Product story
+        Daily edition · Edit the sample story
         <input
           name="productStory"
           required
           maxLength={300}
           pattern=".*\S.*"
-          placeholder="手工帆布袋"
+
           value={brief.productStory}
           onChange={(e) => setBrief({ ...brief, productStory: e.target.value })}
           aria-describedby="story-hint"
@@ -47,20 +60,27 @@ export default function Create() {
         <span className="shrink-0">{brief.productStory.length} / 300</span>
       </div>
       <label>
-        Audience
+        Mainland China · Channel
         <select
-          name="targetMarket"
-          value={brief.targetMarket}
+          name="channel"
+          value={brief.channel}
           onChange={(e) =>
-            setBrief({ ...brief, targetMarket: e.target.value === "XHS" ? "XHS" : "TW" })
+            setBrief({ ...brief, channel: e.target.value as Brief["channel"] })
           }
         >
-          <option value="TW">Taiwan</option>
-          <option value="XHS">RedNote</option>
+          {Object.entries(channels).map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
         </select>
       </label>
-      {error && <div role="alert">Allow site storage to save your brief and try again.</div>}
-      <Button>Generate sample caption</Button>
+      {error && (
+        <div role="alert">
+          Allow site storage to save your brief and try again.
+        </div>
+      )}
+      <Button>Generate A/B drafts</Button>
     </form>
   );
 }

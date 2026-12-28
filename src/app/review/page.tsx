@@ -1,68 +1,114 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { readBrief } from "@/features/campaign/brief";
-
-type Draft = { caption: string; audience: string };
+import { readDraft } from "@/features/campaign/draft";
+import { channels, trend } from "@/features/campaign/brief";
+import type { Draft } from "@/features/agents/mock";
 
 export default function Review() {
   const [draft, setDraft] = useState<Draft | null>();
-  const [copyStatus, setCopyStatus] = useState("");
-
+  const [message, setMessage] = useState("");
   useEffect(() => {
-    const brief = readBrief();
-    const caption = brief && sessionStorage.getItem("caption");
-    setDraft(
-      brief && caption?.trim()
-        ? { caption, audience: brief.targetMarket === "TW" ? "Taiwan" : "RedNote" }
-        : null,
-    );
+    setDraft(readDraft());
   }, []);
-
   if (draft === undefined) return <div role="status">Loading your draft…</div>;
-  if (!draft) {
+  if (!draft)
     return (
       <>
         <h1>No saved draft.</h1>
-        <a className="mt-6 block underline" href="/create">Create a caption</a>
+        <a href="/create">Create a campaign</a>
       </>
     );
-  }
-
-  async function copyCaption(caption: string) {
-    try {
-      await navigator.clipboard.writeText(caption);
-      setCopyStatus("Caption copied.");
-    } catch {
-      setCopyStatus("Select the caption above and copy it manually.");
-    }
-  }
-
   return (
-    <div className="max-w-xl">
-      <h1>Review your draft.</h1>
-      <section className="mt-8 rounded-xl border border-primary/20 bg-white p-5">
-        <h2 className="text-sm font-semibold">Sample caption · {draft.audience}</h2>
-        <p className="break-words text-lg" lang={draft.audience === "Taiwan" ? "zh-Hant" : "zh-Hans"}>
-          {draft.caption}
-        </p>
-        <Button variant="outline" onClick={() => copyCaption(draft.caption)}>
-          Copy caption
-        </Button>
-        <div role="status" className="mt-2 text-sm">{copyStatus}</div>
-      </section>
-      <p>Approval opens fixed Taiwan sample results for both audiences. Nothing will be published.</p>
-      <div className="flex flex-wrap items-center gap-5">
-        <Button asChild className="h-auto whitespace-normal text-center">
-          <a href="/dashboard">Approve demo · View sample results</a>
-        </Button>
-        <a className="underline" href="/create">Edit brief</a>
-        <a
-          className="underline"
-          href="/create"
+    <div className="grid gap-6 break-words [overflow-wrap:anywhere]">
+      <h1>Review your drafts.</h1>
+      <div>
+        Mock · Mainland China · {channels[draft.input.channel]} ·{" "}
+        {trend.trendHook}
+      </div>
+      <aside className="rounded-xl border p-4">
+        <h2 className="font-semibold">
+          Manual review required · Sample risk checklist
+        </h2>
+        {draft.variants[0].output.complianceFlags.map((f) => (
+          <div key={f.rule}>
+            {f.rule} → {f.safeRewrite}
+          </div>
+        ))}
+      </aside>
+      <div className="grid gap-4 md:grid-cols-2">
+        {draft.variants.map(({ version, output: o }) => (
+          <section
+            key={version}
+            className="min-w-0 rounded-xl border bg-white p-5"
+          >
+            <h2 className="font-semibold">Version {version}</h2>
+            <p lang="zh-Hans">{o.caption}</p>
+            <Button
+              variant="outline"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(o.caption);
+                  setMessage("Caption copied. " + version);
+                } catch {
+                  setMessage("Select the caption and copy it manually.");
+                }
+              }}
+            >
+              Copy caption {version}
+            </Button>
+            <details className="mt-4">
+              <summary>Video, community & landing page</summary>
+              <p>{o.shortVideoScript}</p>
+              <p>{o.communityPost}</p>
+              <p>{o.landingPageCopy}</p>
+            </details>
+            <details className="mt-4">
+              <summary>DM replies</summary>
+              {(["price", "stock", "shipping", "authenticity"] as const).map(
+                (k) => (
+                  <p key={k}>
+                    {k} · {o.dmReplyTemplates[k]}
+                  </p>
+                ),
+              )}
+            </details>
+            <details className="mt-4">
+              <summary>Mock tracking assets</summary>
+              <p>Promo · {o.trackingAssets.promoCode}</p>
+              <p>DM · {o.trackingAssets.dmKeyword}</p>
+              <p>URL / QR payload · {o.trackingAssets.uniqueUrl}</p>
+            </details>
+          </section>
+        ))}
+      </div>
+      <div role="status">{message}</div>
+      <div>
+        Approve both samples for simulated results only. Nothing will be
+        published.
+      </div>
+      <div className="flex flex-wrap gap-5 items-center">
+        <Button
           onClick={() => {
-            sessionStorage.removeItem("brief");
-            sessionStorage.removeItem("caption");
+            try {
+              sessionStorage.setItem("approval", draft.campaignId);
+              location.assign("/dashboard");
+            } catch {
+              setMessage("Allow site storage and try again.");
+            }
+          }}
+        >
+          Approve demo · View results
+        </Button>
+        <a href="/create" className="underline">
+          Edit brief
+        </a>
+        <a
+          href="/create"
+          className="underline"
+          onClick={() => {
+            for (const key of ["brief", "campaign", "approval"])
+              sessionStorage.removeItem(key);
           }}
         >
           Start again
