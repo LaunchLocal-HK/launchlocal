@@ -100,13 +100,27 @@ npm run dev
 
 浏览器打开 http://localhost:3000 。已有本地仓库的同学不必重复克隆。先检查工作区，保留未提交改动。使用个人 GitHub 账号提交。
 
-确认工作区干净后，从最新主分支创建开发分支。下方分支名仅作示例。
+### 每个任务创建一个分支
+
+用 `feature/<任务简述>` 命名，英文小写，单词之间用连字符。以下是示例，分支尚未预建。
+
+| 成员 | 分支示例 |
+|---|---|
+| Houlai | `feature/protocol-integration` |
+| Scott | `feature/campaign-creation` |
+| Nora | `feature/agent-generation` |
+| Mark | `feature/tracking-dashboard` |
+| Kristine | `feature/demo-market-update` |
+| Carina | `feature/ui-redesign` |
+
+1. **检查仓库**。运行 `git remote -v` 和 `git status`。确认 origin 指向团队仓库，工作区干净。若在更新已有 PR，切换到该 PR 的原分支，跳过下一步。
+2. **新建分支**。把下面的示例名换成本次任务名。逐行执行，任何一步失败就停下。最后确认当前分支名。
 
 ```sh
-git status
 git switch main
-git pull --ff-only
-git switch -c feature/campaign-empty-state
+git pull --ff-only origin main
+git switch -c feature/campaign-creation
+git branch --show-current
 ```
 
 完成后按 Ctrl+C 停止开发服务，再执行检查。
@@ -132,7 +146,20 @@ git status --short
 
 先将方括号替换为本次任务的具体内容。可直接把本文件交给助手。
 
-### 开发任务
+### 复制给 Agent · 完成开发并提交 PR
+
+```text
+我是［姓名］，任务是［任务内容］，验收标准是［可验证的结果］。
+先读 README.md、AGENTS.md 和 docs/ 中的团队指南，核对分工和工作区。
+确认 origin 指向 LaunchLocal-HK/launchlocal。不要 Fork。权限不足、存在未提交改动或需跨模块修改时，先停下说明。
+新任务从最新 main 创建 feature/英文任务名 分支，更新已有 PR 时沿用原分支。
+仅修改任务相关文件，运行 npm run build、npm run typecheck 并验证验收标准。
+通过后仅提交相关文件，排除密钥和个人记录。推送任务分支，向 main 创建或更新 PR。
+返回分支名、检查结果、PR 和 Vercel 预览链接。预览未就绪时说明状态。
+等待另一名有写权限的队友批准。不要推送 main、强推、合并或手动部署。
+```
+
+### 仅本地开发，生成 PR 草稿
 
 ```text
 我是 LaunchLocal 的［姓名］，负责［模块］。

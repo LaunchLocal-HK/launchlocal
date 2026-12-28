@@ -100,14 +100,27 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). Stop the dev server with Ctrl+C before running a production build in the same checkout. If you already have a checkout, inspect git status and preserve any local work.
 
-### One task per pull request
+### Create one branch per task
 
-Start from an up-to-date main in a clean checkout. Replace the example branch name with your own task.
+Use `feature/<short-task>` with lowercase words separated by hyphens. These examples are not pre-created branches.
+
+| Teammate | Example branch |
+|---|---|
+| Houlai | `feature/protocol-integration` |
+| Scott | `feature/campaign-creation` |
+| Nora | `feature/agent-generation` |
+| Mark | `feature/tracking-dashboard` |
+| Kristine | `feature/demo-market-update` |
+| Carina | `feature/ui-redesign` |
+
+1. **Check the checkout.** Run `git remote -v` and `git status`. Confirm origin points to the team repository and the working tree is clean. For an existing PR, switch to its original branch and skip step 2.
+2. **Start a new task.** Replace the example name below. Run each command separately, stop on any error and verify the final branch name.
 
 ```sh
 git switch main
-git pull --ff-only
-git switch -c feature/campaign-empty-state
+git pull --ff-only origin main
+git switch -c feature/campaign-creation
+git branch --show-current
 ```
 
 After editing, run these checks and repeat the relevant demo steps.
@@ -133,7 +146,22 @@ git diff --check
 
 Replace the bracketed fields. Give the agent a specific task, exact files and an observable success condition. The role examples below are starting points, not assigned work.
 
-### Developer prompt
+### Copy to your agent · Implement and submit a PR
+
+```text
+I am [name]. My task is [task]. Success means [observable outcome].
+Read README.md, AGENTS.md and the team guide in docs/. Check ownership and git status.
+Verify origin is LaunchLocal-HK/launchlocal. Do not fork. Stop and report missing access,
+uncommitted work or changes that would cross module boundaries.
+For new work, branch from updated main using feature/<short-task>. Reuse the branch for an existing PR.
+Limit edits to this task. Run npm run build and npm run typecheck and verify the outcome.
+If checks pass, commit only task files, excluding secrets and personal notes.
+Push the task branch and open or update a PR targeting main.
+Return the branch name, check results, PR URL and Vercel preview URL or preview status.
+Leave approval to another teammate with Write access. Never push to main, force-push, merge or manually deploy.
+```
+
+### Local work with a PR draft only
 
 ```text
 Work on LaunchLocal as [name], responsible for [module].
