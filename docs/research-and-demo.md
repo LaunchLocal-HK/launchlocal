@@ -1,4 +1,4 @@
-# User Research and Demo
+# User Research, Demo Story and Claim Checks
 
 **English** · [简体中文](research-and-demo.zh-CN.md)
 
