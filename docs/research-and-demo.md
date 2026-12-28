@@ -1,141 +1,143 @@
-# 用戶研究與演示
+# User Research and Demo
 
-本文件整理商家故事、訪談、演示腳本、路演與單人旁白，並核對對外說法是否與目前 demo 相符。LaunchLocal 面向小型企業整體；服裝零售與批發經營者是目前訪談和驗證對象，不是產品的行業上限。
+**English** · [简体中文](research-and-demo.zh-CN.md)
 
-## 目前 demo 的真實邊界
+This document collects the seller story, interviews, demo script, roadshow and solo narration, and checks every external claim against what the current demo actually does. LaunchLocal is for small businesses generally; clothing retailers and wholesalers are the current interview and validation cohort, not the product's industry limit.
 
-- 目前公開 demo 使用模板生成文案，儀表板是固定示例數據。
-- 確認按鈕只開啟示例結果，不會真的發布內容，也不會記錄真實銷售。
-- 因此路演和影片必須說「示例文案」「示例結果」，不能說已產生真實訂單、真實轉化率或已完成平台發布。
-- B2C 演示商品已定為螺鈿鑲嵌實木梳，市場為中國內地，平台為小紅書、抖音、快手；價格為人民幣 39 元日常款、69 元禮盒款、99 元梳鏡套裝，滿 69 元包郵。
-- 在程式 fixture 完成遷移前，若畫面仍出現台灣或帆布袋示例，旁白要明確指出那是舊 fixture，不可把畫面內容講成新 demo 已上線。
+## The honest boundary of the current demo
 
-## 商家故事
+- The current public demo uses template-generated captions, and the dashboard shows fixed sample metrics.
+- The approval button only opens sample results. It does not publish anything and does not record real sales.
+- Roadshow and video narration must therefore say "sample captions" and "sample results", never real orders, real conversion rates, or completed platform publishing.
+- The B2C demo product is a mother-of-pearl inlay solid-wood comb. The market is mainland China; the platforms are Xiaohongshu, Douyin and Kuaishou. Prices are RMB 39 (daily version), RMB 69 (gift-box version) and RMB 99 (comb-and-mirror set), with free shipping from RMB 69.
+- Until the code fixture finishes migrating, if the screen still shows Taiwan or tote-bag examples, narration must call that an old fixture and must not present it as the new demo already live.
 
-許多小型企業不是沒有產品，而是產品進入新市場時，卡在語言、平台習慣和重複查詢之間。店主每天回覆價格、庫存、配送和真偽問題，已經耗盡時間；真正要做活動時，又要在翻譯、文案、客服回覆和成效追蹤之間來回切換。
+## Seller story
 
-LaunchLocal 把這條流程收攏成一步：店主提供產品事實，系統按市場和平台生成內容與回覆範本，店主確認後才發布，並以查詢和優惠碼等訊號追蹤成效。產品的價值不是取代店主判斷，而是讓店主更快完成原本分散的工作。
+Many small businesses do not lack a product. The problem starts when the product enters a new market and gets stuck between language, platform habits and repetitive enquiries. Owners spend their day answering price, stock, delivery and authenticity questions; when it is time to run a campaign, they switch back and forth between translation, copywriting, customer replies and performance tracking.
 
-## 訪談重點
+LaunchLocal brings that workflow into one place: the owner provides product facts, the system generates platform-specific content and reply templates for the target market, the owner approves before anything is published, and enquiries and promo codes track what worked. The value is not replacing the owner's judgement; it is helping the owner finish scattered work faster.
 
-訪談三位服裝經營者，涵蓋零售與批發。問題保持通俗，先問最近一次真實經歷，再問工具和付費意願。
+## Interview focus
 
-1. 最近一次想把產品賣到新地方時，你做了甚麼？哪一步最花時間？
-2. 顧客最常重複問甚麼？你每天花多少時間回覆？
-3. 遇到看不懂的平台規則、廣告字眼或交易條款時，你怎樣處理？
-4. 你如何知道一篇內容有沒有帶來查詢或訂單？
-5. 如果有工具幫你準備不同平台的文案和回覆，但發布前要你確認，你願意試嗎？
-6. 甚麼情況下你願意付費？每月多少才合理？
+Interview three clothing sellers, covering retail and wholesale. Keep questions plain, ask about the most recent real experience first, then tools and willingness to pay.
 
-記錄時分開事實、原話和推論。未經同意不公開店名、真實數字或可識別資料。
+1. The last time you tried to sell a product in a new place, what did you do? Which step took the most time?
+2. What do customers ask again and again? How much time do you spend replying each day?
+3. When you meet platform rules, advertising wording or trade terms you do not understand, what do you do?
+4. How do you know whether a post brought enquiries or orders?
+5. If a tool prepared copy and replies for different platforms, but you approved everything before publishing, would you try it?
+6. Under what conditions would you pay? How much per month would feel reasonable?
 
-## 演示腳本
+Keep facts, exact quotes and inferences separate in the notes. Do not publish shop names, real numbers or identifiable details without consent.
 
-1. 開場：這是一把結合非遺螺鈿工藝元素與日常用品的實木梳，石榴花圖案，日常款 39 元，禮盒款 69 元，梳鏡套裝 99 元。
-2. 市場：選擇中國內地，因為文化意象容易理解，短視頻、直播和種草生態成熟，配送與退換流程清楚。
-3. 平台分工：小紅書負責喜歡，講審美、寓意和生活方式；抖音負責想買，用前三秒鉤子和效果展示推動成交；快手負責可信，講實用、價格、信任感和送長輩場景。
-4. 生成：展示同一產品事實如何變成三種平台輸出，而不是同一段文案複製三次。
-5. 合規：39 元產品只說「螺鈿工藝元素」或「貝殼鑲嵌裝飾」，不誇大為全手工大師作品；避免絕對化、功效化和無法證明的宣稱。
-6. 確認：店主檢查價格、配送、退換和圖案寓意，確認後才發布。
-7. 回覆：展示真螺鈿、刮頭皮、水洗、包郵退換等常見問題的回覆範本。
-8. 結尾：目前畫面是示例結果；下一步以真實商家試點驗證準備時間、查詢量和付費意願。
+## Demo script
 
-## 單人旁白稿
+1. Opening: a solid-wood comb combining intangible-heritage mother-of-pearl inlay elements with an everyday product, pomegranate-flower pattern, RMB 39 daily version, RMB 69 gift-box version, RMB 99 comb-and-mirror set.
+2. Market: choose mainland China, because the cultural imagery is easy to understand, short-video, livestream and seeding ecosystems are mature, and delivery and returns are clear.
+3. Platform roles: Xiaohongshu is "like" — aesthetics, meaning and lifestyle; Douyin is "want to buy" — a first-three-seconds hook and visible effect driving conversion; Kuaishou is "trust" — practicality, price, credibility and gifting to elders.
+4. Generation: show how the same product facts become three different platform outputs, not one caption copied three times.
+5. Compliance: at RMB 39, say only "mother-of-pearl craft element" or "shell inlay decoration", never exaggerate it into a fully handmade master work; avoid absolute, efficacy or unprovable claims.
+6. Approval: the owner checks price, delivery, returns and pattern meaning, and approves before publishing.
+7. Replies: show reply templates for real mother-of-pearl, scalp scratching, washing, shipping and returns.
+8. Close: the screen shows sample results; the next step is a real-seller pilot measuring preparation time, enquiry volume and willingness to pay.
 
-大家好。LaunchLocal 朗初幫助小型企業把產品帶到新市場。很多店主的問題不是產品不好，而是語言、平台習慣和重複查詢把時間切碎了。
+## Solo narration script
 
-今天的演示商品是一把螺鈿鑲嵌實木梳。我們選擇中國內地市場，並同時準備小紅書、抖音和快手三個平台。小紅書講審美和寓意，抖音講效果和成交，快手講實用和信任。同一個產品，三種說法，因為每個平台的顧客在意的事情不同。
+Hello everyone. LaunchLocal 朗初 helps small businesses bring their products to new markets. For many owners, the problem is not a bad product; it is language, platform habits and repetitive enquiries cutting their time into pieces.
 
-店主不需要先懂所有術語。系統先整理產品事實、價格、配送和常見問題，再生成文案與回覆範本。發布前，店主逐項確認。價格是 39、69 和 99 元，滿 69 元包郵；文案不會把 39 元的產品誇大成大師作品。
+Today's demo product is a mother-of-pearl inlay solid-wood comb. We chose the mainland China market and prepared three platforms at once: Xiaohongshu, Douyin and Kuaishou. Xiaohongshu talks about aesthetics and meaning, Douyin about effect and conversion, Kuaishou about practicality and trust. One product, three ways of speaking, because customers on each platform care about different things.
 
-需要說明的是，現在看到的是示例文案和示例結果，不是真實銷售數據。我們的下一步，是用真實商家訪談和試點，驗證它能否節省準備時間、減少重複回覆，並帶來可追蹤的查詢。LaunchLocal 的目標很簡單：讓小店不被語言和平台規則落下，一步一步把產品賣到更遠的地方。
+The owner does not need to understand every technical term first. The system organises product facts, prices, delivery and common questions, then generates copy and reply templates. Before publishing, the owner checks everything item by item. Prices are RMB 39, 69 and 99, with free shipping from RMB 69, and the copy never exaggerates a RMB 39 product into a master work.
 
-## 文字說明
+To be clear, what you are seeing is sample copy and sample results, not real sales data. Our next step is real seller interviews and a pilot, to verify whether this saves preparation time, reduces repetitive replies, and brings trackable enquiries. LaunchLocal's goal is simple: small shops should not be left behind by language and platform rules, and can take their products further, step by step.
 
-LaunchLocal 朗初是面向小型企業的跨市場營銷工作台。店主輸入產品事實後，系統按目標市場和平台生成本地化內容、客服回覆範本和合規提醒，店主確認後才發布，並以查詢、關鍵詞和優惠碼追蹤成效。目前 demo 使用示例數據，尚未代表真實發布或銷售結果。
+## Written explanation
 
-## 說法核對表
+LaunchLocal 朗初 is a cross-market marketing workspace for small businesses. The owner enters product facts, and the system generates localised content, customer-service reply templates and compliance reminders for the target market and platform. The owner approves before publishing, and enquiries, keywords and promo codes track performance. The current demo uses sample data and does not yet represent real publishing or sales results.
 
-| 說法 | 是否可講 | 備註 |
+## Claim check
+
+| Claim | Can we say it? | Note |
 |---|---|---|
-| 面向小型企業 | 可以 | 服裝只是訪談例子 |
-| 內地市場、抖音快手小紅書 | 可以 | 已定為 B2C demo |
-| 39/69/99 元、滿 69 包郵 | 可以 | 與 demo 商品一致 |
-| 已真實發布到平台 | 不可以 | 目前只是 demo |
-| 已帶來真實銷售或轉化率 | 不可以 | 儀表板是示例數據 |
-| 全手工大師作品 | 不可以 | 39 元定位不符 |
-| 店主確認後才發布 | 可以 | 產品流程原則 |
+| For small businesses generally | Yes | Clothing is only the interview example |
+| Mainland market; Douyin, Kuaishou, Xiaohongshu | Yes | Confirmed B2C demo |
+| RMB 39/69/99, free shipping from RMB 69 | Yes | Matches the demo product |
+| Already published to platforms for real | No | This is a demo only |
+| Already brought real sales or conversion rates | No | Dashboard is sample data |
+| Fully handmade master work | No | Does not match the RMB 39 positioning |
+| Owner approves before publishing | Yes | Core workflow principle |
 
-## B2C demo 商品詳細資料
+## Detailed B2C demo product
 
-### 商品定位
+### Positioning
 
-一件結合中國歷史非遺工藝元素和現代日常用品的梳子：**螺鈿鑲嵌實木梳**。
+A comb combining Chinese historical intangible-heritage craft elements with a modern everyday product: the **mother-of-pearl inlay solid-wood comb**.
 
-### 產品事實
+### Product facts
 
-- 材質：天然實木梳身，表面以螺鈿工藝元素鑲嵌貝殼薄片。
-- 圖案：石榴花，寓意多子多福、日子紅火。
-- 功能：日常梳髮，減少靜電；寬齒設計適合長髮和易打結髮質；梳齒圓潤，可輕按頭皮。
-- 尺寸：約 18cm × 5cm，輕便，可放進日常包或旅行袋。
-- 清潔：用乾布或微濕軟布擦拭，不可長時間浸水。
-- 注意：天然木紋和貝殼光澤每件略有不同，是手工產品的正常差異。
-- 包裝：日常款為簡約包裝；禮盒款附禮盒和寓意小卡，適合送禮。
+- Material: natural solid-wood comb body, surface inlaid with shell pieces using mother-of-pearl craft elements.
+- Pattern: pomegranate flower, symbolising many children and good fortune, and a flourishing life.
+- Function: daily hair combing with reduced static; wide-tooth design suits long and tangle-prone hair; rounded teeth can lightly press the scalp.
+- Size: about 18cm × 5cm, light, fits in a daily bag or travel bag.
+- Care: wipe with a dry or slightly damp soft cloth; do not soak for a long time.
+- Note: natural wood grain and shell lustre differ slightly on each piece; this is normal for handmade products.
+- Packaging: daily version in simple packaging; gift-box version includes a gift box and meaning card, suitable for gifting.
 
-### 市場：中國內地
+### Market: mainland China
 
-- 非遺和國風文創在內地有天然文化認同，消費者容易理解螺鈿和石榴花的意象，教育成本低。
-- 內地消費者接受「日常用品加文化設計」；梳子既實用，也可作為生日、母親節、畢業和節日禮物。
-- 內地短視頻、直播和種草生態成熟，適合展示手工過程、貝殼光澤變化和送禮場景。
-- 配送、支付和退換貨在內地相對方便，demo 容易跑通完整交易流程。
+- Intangible heritage and Chinese-style cultural products have natural cultural recognition in mainland China; consumers understand mother-of-pearl inlay and pomegranate-flower imagery with low education cost.
+- Mainland consumers accept "everyday product plus cultural design"; a comb is practical and can be a birthday, Mother's Day, graduation or festival gift.
+- Mainland short-video, livestream and seeding ecosystems are mature and suit showing the handcraft process, shell lustre changes and gifting scenes.
+- Delivery, payment and returns are comparatively convenient in mainland China, so the demo can run a complete transaction flow.
 
-### 平台：抖音、快手、小紅書
+### Platforms: Douyin, Kuaishou, Xiaohongshu
 
-內地常用社交平台，分工是「喜歡－想買－可信」：
+Common mainland social platforms, divided as "like – want to buy – trust":
 
-- **小紅書（喜歡）**：負責種草和審美展示。用圖文或短視頻講工藝、寓意和日常梳妝儀式感，吸引喜歡國風、文創和送禮的年輕用戶。
-- **抖音（想買）**：負責短視頻爆發和直播成交。展示螺鈿在光線下變色、手工鑲嵌過程、梳髮前後對比，再導向商品鏈接。
-- **快手（可信）**：負責信任型成交。用戶更重視實用、價格和主播講解，可強調實木、防靜電、送長輩和性價比。
+- **Xiaohongshu (like)**: seeding and aesthetic display. Image/text or short video about craft, meaning and the daily grooming ritual, attracting young users who like Chinese style, cultural products and gifting.
+- **Douyin (want to buy)**: short-video breakout and livestream conversion. Show the shell colour changing under light, the inlay process, and before/after combing, then guide viewers to the product link.
+- **Kuaishou (trust)**: trust-based conversion. Users value practicality, price and host explanation; emphasise solid wood, anti-static, gifting to elders and value for money.
 
-### 價格方案
+### Pricing
 
-定價低一點，降低第一次購買門檻：
+Priced lower to reduce the first-purchase barrier:
 
-- 日常款：人民幣 39 元，自用款，適合學生和第一次購買，引流。
-- 禮盒款：人民幣 69 元，主推款，附禮盒和寓意卡，適合送禮，增加利潤。
-- 梳鏡套裝：人民幣 99 元，梳子加手持鏡，適合節日和送長輩，提升客單價。
+- Daily version: RMB 39, for self-use, suitable for students and first purchase, traffic-driving.
+- Gift-box version: RMB 69, the main version, with gift box and meaning card, suitable for gifting and better margin.
+- Comb-and-mirror set: RMB 99, comb plus handheld mirror, suitable for festivals and gifting to elders, raises basket size.
 
-### AI 文案提示
+### AI copy guardrail
 
-39 元的工藝不能講述得太奢侈，否則顧客會懷疑真假。文案應說「螺鈿工藝元素」或「貝殼鑲嵌裝飾」，不要誇大成全手工大師作品。
+At RMB 39, the craft must not be described as too luxurious, or customers will doubt authenticity. Copy should say "mother-of-pearl craft element" or "shell inlay decoration", and must not exaggerate it as a fully handmade master work.
 
-### 配送資料
+### Delivery
 
-- 發貨地：中國內地倉庫。
-- 發貨時間：付款後 48 小時內發貨，節假日順延。
-- 快遞：中通、圓通或順豐；禮盒款和套裝可選順豐。
-- 運費：滿 69 元包郵，未滿收 8 元，偏遠地區按平台規則。
-- 到貨時間：一般 2–5 天，偏遠地區 5–7 天。
-- 退換：7 天無理由退換，需保持包裝吊牌完整；天然木紋和貝殼色差不屬於質量問題。
-- 破損處理：收到後 48 小時內拍照聯繫客服，可補發或退款。
+- Dispatch location: mainland China warehouse.
+- Dispatch time: within 48 hours after payment; holidays deferred.
+- Couriers: ZTO, YTO or SF Express; gift-box and set versions can choose SF.
+- Shipping: free shipping from RMB 69; RMB 8 below RMB 69; remote areas follow platform rules.
+- Arrival: generally 2–5 days; remote areas 5–7 days.
+- Returns: 7-day no-reason returns, packaging and tag must remain complete; natural wood grain and shell colour difference are not quality defects.
+- Damage: photograph and contact customer service within 48 hours of receipt for replacement or refund.
 
-### 顧客最常問的問題
+### Customer FAQs
 
-1. 是真的螺鈿嗎？會不會掉？
-2. 梳子會不會刮頭皮？適合長髮、捲髮或敏感頭皮嗎？
-3. 木頭會不會開裂？可以水洗嗎？
-4. 圖案和圖片一樣嗎？每件會不會差很多？
-5. 適合送給媽媽、女朋友、老師或外國朋友嗎？
-6. 禮盒裡有什麼？可以寫祝福卡嗎？
-7. 多久發貨？包郵嗎？可以退換嗎？
-8. 和普通木梳比，為什麼值得買？
-9. 石榴花圖案有什麼寓意？
-10. 梳齒斷了或貝殼掉了怎麼辦？
+1. Is it real mother-of-pearl? Will it fall off?
+2. Will the comb scratch the scalp? Is it suitable for long, curly or sensitive hair/scalp?
+3. Will the wood crack? Can it be washed?
+4. Does the pattern match the photos? Does each piece differ much?
+5. Is it suitable for mother, girlfriend, teacher or foreign friends?
+6. What is in the gift box? Can a blessing card be written?
+7. How fast is dispatch? Is shipping free? Can it be returned or exchanged?
+8. Compared with an ordinary wooden comb, why is it worth buying?
+9. What does the pomegranate-flower pattern mean?
+10. What if a tooth breaks or shell falls off?
 
-### 不同平台要有不同輸出
+### Different outputs per platform
 
-同一個商品在不同平台要有不同輸出：
+The same product must have different outputs on different platforms:
 
-- 小紅書偏審美、寓意和生活方式。
-- 抖音偏前三秒鉤子、展示效果和成交話術。
-- 快手偏實用、價格、信任感和送長輩場景。
+- Xiaohongshu: aesthetics, meaning and lifestyle.
+- Douyin: first-three-seconds hook, visible effect and conversion language.
+- Kuaishou: practicality, price, trust and gifting-to-elders scenes.
