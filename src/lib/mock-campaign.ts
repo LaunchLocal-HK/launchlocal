@@ -46,11 +46,15 @@ export function mockCampaign(
   trends: Record<string, TrendBrief>,
   trendBriefId: string,
   channel: Channel,
+  runId?: string,
+  intent?: string,
 ) {
   if (!Object.hasOwn(trends, trendBriefId))
     throw new Error("Unknown trend brief");
   const trend = trends[trendBriefId];
-  const campaignId = `demo-${product.trackingCodePrefix}-${channel}-${trendBriefId}`;
+  const campaignId =
+    `demo-${product.trackingCodePrefix}-${channel}-${trendBriefId}` +
+    (runId ? `-${runId}` : "");
   const input: CampaignInput = {
     productStory: product.productStory,
     productFacts: [...product.productFacts],
@@ -65,7 +69,7 @@ export function mockCampaign(
   };
 
   function variant(version: Version) {
-    const hook = `${angles[channel][version]}｜${trend.trendHook}`;
+    const hook = `${angles[channel][version]}｜${intent ?? trend.trendHook}`;
     const caption = `${hook}。${input.productStory}，${input.price} 元。`;
     const uniqueUrl = `https://example.invalid/c/${encodeURIComponent(campaignId)}/${version}`;
     const output: CampaignOutput = {
