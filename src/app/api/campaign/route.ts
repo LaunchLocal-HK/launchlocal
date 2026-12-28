@@ -8,7 +8,7 @@ export async function POST(request: Request) {
     typeof story !== "string" ||
     !story.trim() ||
     story.length > 300 ||
-    !["TW", "XHS"].includes(market)
+    !["CN_XHS", "CN_DOUYIN", "CN_KUAISHOU"].includes(market)
   ) {
     return Response.json({ error: "Invalid demo brief" }, { status: 400 });
   }

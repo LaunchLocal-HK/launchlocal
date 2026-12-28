@@ -10,6 +10,7 @@ export default function Dashboard() {
           <tr>
             <th>Version</th>
             <th>Market</th>
+            <th>Platform</th>
             <th>Enquiries</th>
             <th>Sales</th>
           </tr>
@@ -19,6 +20,7 @@ export default function Dashboard() {
             <tr className="border-t" key={row.version}>
               <td className="py-4">{row.version}</td>
               <td>{row.market}</td>
+              <td>{row.platform}</td>
               <td>{row.qualifiedEnquiries}</td>
               <td>{row.codeAttributedSales}</td>
             </tr>

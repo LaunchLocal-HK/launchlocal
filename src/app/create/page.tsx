@@ -23,14 +23,15 @@ export default function Create() {
           required
           maxLength={300}
           pattern=".*\S.*"
-          placeholder="手工帆布袋"
+          placeholder="螺鈿鑲嵌實木梳，石榴花圖案"
         />
       </label>
       <label>
         Audience
         <select name="targetMarket">
-          <option value="TW">Taiwan</option>
-          <option value="XHS">RedNote</option>
+          <option value="CN_XHS">Mainland China · Xiaohongshu</option>
+          <option value="CN_DOUYIN">Mainland China · Douyin</option>
+          <option value="CN_KUAISHOU">Mainland China · Kuaishou</option>
         </select>
       </label>
       <Button>Generate sample caption</Button>
