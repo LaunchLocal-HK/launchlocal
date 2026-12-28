@@ -37,9 +37,9 @@ Keep facts, exact quotes and inferences separate in the notes. Do not publish sh
 
 ## Demo script
 
-1. Opening: a solid-wood comb combining intangible-heritage mother-of-pearl inlay elements with an everyday product, pomegranate-flower pattern, RMB 39 daily version, RMB 69 gift-box version, RMB 99 comb-and-mirror set.
+1. Opening: a solid-wood comb combining mother-of-pearl craft elements with an everyday product, pomegranate-flower pattern, RMB 39 daily version, RMB 69 gift-box version, RMB 99 comb-and-mirror set.
 2. Market: choose mainland China, because the cultural imagery is easy to understand, short-video, livestream and seeding ecosystems are mature, and delivery and returns are clear.
-3. Platform roles: Xiaohongshu is "like" — aesthetics, meaning and lifestyle; Douyin is "want to buy" — a first-three-seconds hook and visible effect driving conversion; Kuaishou is "trust" — practicality, price, credibility and gifting to elders.
+3. Platform formats: Xiaohongshu supports notes, image/text, video and livestream sharing; Douyin and Kuaishou support short video and livestream commerce. LaunchLocal adapts copy to each format and to published platform rules.
 4. Generation: show how the same product facts become three different platform outputs, not one caption copied three times.
 5. Compliance: at RMB 39, say only "mother-of-pearl craft element" or "shell inlay decoration", never exaggerate it into a fully handmade master work; avoid absolute, efficacy or unprovable claims.
 6. Approval: the owner checks price, delivery, returns and pattern meaning, and approves before publishing.
@@ -50,7 +50,7 @@ Keep facts, exact quotes and inferences separate in the notes. Do not publish sh
 
 Hello everyone. LaunchLocal 朗初 helps Hong Kong micro-sellers bring their products to new markets. For many owners, the problem is not a bad product; it is language, platform habits and repetitive enquiries cutting their time into pieces.
 
-Today's demo product is a mother-of-pearl inlay solid-wood comb. We chose the mainland China market and prepared three platforms at once: Xiaohongshu, Douyin and Kuaishou. Xiaohongshu talks about aesthetics and meaning, Douyin about effect and conversion, Kuaishou about practicality and trust. One product, three ways of speaking, because customers on each platform care about different things.
+Today's demo product is a mother-of-pearl inlay solid-wood comb. We chose the mainland China market and prepared three platforms at once: Xiaohongshu, Douyin and Kuaishou. The same product is prepared in three formats: Xiaohongshu notes/image-text or video, Douyin short video/livestream, and Kuaishou short video/livestream, each checked against published platform rules.
 
 The owner does not need to understand every technical term first. The system organises product facts, prices, delivery and common questions, then generates copy and reply templates. Before publishing, the owner checks everything item by item. Prices are RMB 39, 69 and 99, with free shipping from RMB 69, and the copy never exaggerates a RMB 39 product into a master work.
 
@@ -76,7 +76,7 @@ LaunchLocal 朗初 is a cross-market marketing workspace for Hong Kong micro-sel
 
 ### Positioning
 
-A comb combining Chinese historical intangible-heritage craft elements with a modern everyday product: the **mother-of-pearl inlay solid-wood comb**.
+A comb combining mother-of-pearl craft elements with a modern everyday product: the **mother-of-pearl inlay solid-wood comb**.
 
 ### Product facts
 
@@ -97,11 +97,11 @@ A comb combining Chinese historical intangible-heritage craft elements with a mo
 
 ### Platforms: Douyin, Kuaishou, Xiaohongshu
 
-Common mainland social platforms, divided as "like – want to buy – trust":
+Mainland platforms and verifiable format characteristics:
 
-- **Xiaohongshu (like)**: seeding and aesthetic display. Image/text or short video about craft, meaning and the daily grooming ritual, attracting young users who like Chinese style, cultural products and gifting.
-- **Douyin (want to buy)**: short-video breakout and livestream conversion. Show the shell colour changing under light, the inlay process, and before/after combing, then guide viewers to the product link.
-- **Kuaishou (trust)**: trust-based conversion. Users value practicality, price and host explanation; emphasise solid wood, anti-static, gifting to elders and value for money.
+- **Xiaohongshu**: notes, image/text, video and livestream sharing. Official community guidelines require real experience, sponsorship/promotion disclosure and no clickbait titles.
+- **Douyin**: short video and livestream commerce formats. Published e-commerce rules require truthful complete pricing, redeemable offers and no false exaggeration.
+- **Kuaishou**: short video and livestream formats. Published e-commerce rules prohibit fabricated activities, malicious hype, false promotions and false price claims.
 
 ### Pricing
 
@@ -143,8 +143,8 @@ At RMB 39, the craft must not be described as too luxurious, or customers will d
 The same product must have different outputs on different platforms:
 
 - Xiaohongshu: aesthetics, meaning and lifestyle.
-- Douyin: first-three-seconds hook, visible effect and conversion language.
-- Kuaishou: practicality, price, trust and gifting-to-elders scenes.
+- Douyin: short-video/livestream demonstration with price and purchase conditions stated clearly.
+- Kuaishou: short video/livestream explanation with price, delivery and after-sales conditions stated clearly.
 
 ## The demo workflow, end to end
 
@@ -172,7 +172,7 @@ The owner starts by telling the product story in natural language, with confirme
 
 ### 2. Market and platform routing sets the strategy
 
-The owner then chooses a market and platform, in the demo mainland China with Xiaohongshu, Douyin and Kuaishou. Each market/platform pair loads a routing pack: language, tone, content format, hook style, banned-claim list and output template. The LLM works inside that pack to adapt strategy rather than translate word for word, so the same comb is routed three different ways: Xiaohongshu towards aesthetics, meaning and lifestyle; Douyin towards a first-three-seconds hook, visible effect and conversion language; Kuaishou towards practicality, price, trust and gifting to elders. Trend input enters at this step too: the LLM summarises public trends, competitor content and customer questions into a trend brief that informs which angle each pack should use, with sources and dates attached. It must not pretend to have real-time data it does not have.
+The owner then chooses a market and platform, in the demo mainland China with Xiaohongshu, Douyin and Kuaishou. Each market/platform pair loads a routing pack: language, tone, content format, hook style, banned-claim list and output template. The LLM works inside that pack to adapt strategy rather than translate word for word, so the same comb is routed three different ways: Xiaohongshu towards note/image-text structure, Douyin towards short-video/livestream demonstration, and Kuaishou towards short-video/livestream explanation, each within published platform rules. Trend input enters at this step too: the LLM summarises public trends, competitor content and customer questions into a trend brief that informs which angle each pack should use, with sources and dates attached. It must not pretend to have real-time data it does not have.
 
 ### 3. Agents generate the campaign package
 
