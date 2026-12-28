@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
+import { comb } from "@/lib/comb.fixture";
 import { Button } from "@/components/ui/button";
 import {
   readBrief,
+  intents,
   channels,
   trend,
   initialBrief,
@@ -35,30 +37,31 @@ export default function Create() {
         location.assign("/running");
       }}
     >
-      <h1>Tell your story.</h1>
+      <h1>Choose your campaign.</h1>
       <aside>
         Mock trend · {trend.trendHook}
         <br />
         {trend.publicSource} · {trend.capturedDate} · {trend.confidenceLevel}{" "}
         confidence
       </aside>
-      <label>
-        Daily edition · Edit the sample story
-        <input
-          name="productStory"
-          required
-          maxLength={300}
-          pattern=".*\S.*"
-
-          value={brief.productStory}
-          onChange={(e) => setBrief({ ...brief, productStory: e.target.value })}
-          aria-describedby="story-hint"
-        />
-      </label>
-      <div id="story-hint" className="-mt-4 flex justify-between gap-3 text-sm">
-        <span>Use sample details only. Drafts stay in this tab.</span>
-        <span className="shrink-0">{brief.productStory.length} / 300</span>
+      <div>
+        Fixed demo product · {comb.productStory} · ¥{comb.price}
+        <p className="text-sm">Drafts stay in this tab.</p>
       </div>
+      <label>
+        Marketing focus
+        <select
+          name="intent"
+          value={brief.intent ?? intents[0]}
+          onChange={(e) =>
+            setBrief({ ...brief, intent: e.target.value as Brief["intent"] })
+          }
+        >
+          {intents.map((intent) => (
+            <option key={intent}>{intent}</option>
+          ))}
+        </select>
+      </label>
       <label>
         Mainland China · Channel
         <select

@@ -8,12 +8,14 @@ export const channels = {
 } satisfies Record<Channel, string>;
 export const trendId = "demo-comb";
 export const trend = combTrends[trendId];
+export const intents = ["日常自用", "节日送礼"] as const;
 export type Brief = Pick<
   CampaignInput,
   "productStory" | "targetMarket" | "channel" | "trendBriefId"
->;
+> & { intent?: (typeof intents)[number] };
 export const initialBrief: Brief = {
   productStory: comb.productStory,
+  intent: intents[0],
   targetMarket: trend.targetMarket,
   channel: "XHS",
   trendBriefId: trendId,
@@ -23,9 +25,8 @@ export function isBrief(value: unknown): value is Brief {
   if (!value || typeof value !== "object") return false;
   const b = value as Partial<Brief>;
   return (
-    typeof b.productStory === "string" &&
-    !!b.productStory.trim() &&
-    b.productStory.length <= 300 &&
+    b.productStory === comb.productStory &&
+    (b.intent === undefined || intents.includes(b.intent)) &&
     b.targetMarket === trend.targetMarket &&
     b.trendBriefId === trendId &&
     typeof b.channel === "string" &&

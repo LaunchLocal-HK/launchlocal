@@ -1,5 +1,6 @@
 import type { Draft } from "@/features/agents/mock";
-import { readBrief, type Brief } from "./brief";
+import { comb } from "@/lib/comb.fixture";
+import { intents, readBrief, type Brief } from "./brief";
 
 function text(value: unknown) {
   return typeof value === "string" && !!value.trim();
@@ -14,7 +15,9 @@ export function isDraft(value: unknown, brief: Brief): value is Draft {
     data.input?.channel === brief.channel &&
     data.input.targetMarket === brief.targetMarket &&
     data.input.trendBriefId === brief.trendBriefId &&
-    data.input.productStory === brief.productStory.trim() &&
+    data.input.productStory === comb.productStory &&
+    data.input.price === comb.price &&
+    data.intent === (brief.intent ?? intents[0]) &&
     Array.isArray(data.variants) &&
     data.variants.length === 2 &&
     data.variants.every((v, i) => {

@@ -1,17 +1,19 @@
 import { comb, combTrends } from "@/lib/comb.fixture";
 import { mockCampaign } from "@/lib/mock-campaign";
-import type { Brief } from "@/features/campaign/brief";
+import { intents, type Brief } from "@/features/campaign/brief";
 
 export function draft(brief: Brief) {
-  const product = { ...comb, productStory: brief.productStory.trim() };
+  const intent = brief.intent ?? intents[0];
   const campaign = mockCampaign(
-    product,
+    comb,
     combTrends,
     brief.trendBriefId,
     brief.channel,
     crypto.randomUUID(),
+    intent,
   );
   return {
+    intent,
     mock: true as const,
     status: "needs_approval" as const,
     campaignId: campaign.campaignId,

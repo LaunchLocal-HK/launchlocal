@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { comb } from "../src/lib/comb.fixture.ts";
 
 // Start Next.js and set MOCK_TEST_URL to its local origin for integration tests.
 const origin = process.env.MOCK_TEST_URL;
@@ -15,13 +16,15 @@ test("mock generation and tracking", { skip: !origin }, async () => {
       new URL("/api/tracking?campaignId=" + encodeURIComponent(id), origin),
     );
   const input = {
-    productStory: "木梳测试",
+    productStory: comb.productStory,
     targetMarket: "CN_MAINLAND",
     channel: "XHS",
     trendBriefId: "demo-comb",
   };
   for (const invalid of [
     null,
+    { productStory: "手工皮包" },
+    { intent: "手工皮包" },
     { productStory: " " },
     { productStory: "a".repeat(301) },
     { targetMarket: "TW" },
@@ -34,6 +37,12 @@ test("mock generation and tracking", { skip: !origin }, async () => {
     );
   }
   assert.equal((await track("unknown")).status, 400);
+  const gift = await (await create({
+    ...input, intent: "节日送礼", price: 1, productFacts: ["皮革"],
+  })).json();
+  assert.equal(gift.input.price, comb.price);
+  assert.deepEqual(gift.input.productFacts, comb.productFacts);
+  for (const v of gift.variants) assert.match(v.output.caption, /节日送礼/);
   const ids = new Set();
   for (const channel of ["XHS", "XHS", "DOUYIN", "KUAISHOU"]) {
     const draft = await (await create({ ...input, channel })).json();
@@ -51,6 +60,7 @@ test("mock generation and tracking", { skip: !origin }, async () => {
       assert.equal(row.campaignId, draft.campaignId);
       const v = draft.variants[i];
       assert.equal(row.version, v.version);
+      assert.match(v.output.caption, /日常自用/);
       assert.ok(v.output.caption.includes(input.productStory));
       assert.equal(
         v.output.trackingAssets.promoCode,
