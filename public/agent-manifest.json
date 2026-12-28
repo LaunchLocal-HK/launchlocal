@@ -6,7 +6,7 @@
       "front_man": "campaign_assistant",
       "hocon": "./launchlocal.network.json",
       "description": "Draft a local campaign for a Hong Kong shop.",
-      "sample_queries": ["Draft a RedNote post for my handmade tote."]
+      "sample_queries": ["Draft a Xiaohongshu post for a mainland-China demo product."]
     }
   ],
   "llm_router": {
