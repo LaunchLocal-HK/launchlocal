@@ -82,14 +82,14 @@ launchlocal/
 ## Choose your access level
 
 - **Try or review the product** — use the public site. No invitation needed.
-- **Develop with the team.** Accept the organization invitation and confirm **Write** access with Houlai. Create one branch per task in the shared repository. Do not fork or push directly to `main`.
+- **Develop with the team.** Accept the organization invitation and confirm **Write** access with Houlai. Do not fork or push directly to `main`.
 - **Already using a fork?** Check `origin` with `git remote -v`. If it points to your personal copy, keep your existing checkout and PR. Clone the team repository in a separate directory for new tasks.
 
 <a id="dev"></a>
 
 ## Developer setup and handoff
 
-Use Git, Node.js 24 and npm. Run the following once for a fresh checkout with shared repository access.
+Use Git, Node.js 24 and npm. Skip the first two commands if already in the team checkout.
 
 ```sh
 git clone https://github.com/LaunchLocal-HK/launchlocal.git
@@ -98,7 +98,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Stop the dev server with Ctrl+C before running a production build in the same checkout. If you already have a checkout, inspect git status and preserve any local work.
+Open [localhost:3000](http://localhost:3000). Stop the dev server with Ctrl+C before running a production build in the same checkout.
 
 ### Create one branch per task
 
@@ -137,53 +137,34 @@ git diff --check
 1. **Push your branch.** Stage only intended files and inspect `git diff --cached`. Commit, then run `git push -u origin HEAD` on your task branch.
 2. **Open a PR** targeting `main` in the team repository. Include the purpose, files, verification steps, risks and screenshots for UI changes.
 3. **Check the preview.** Share the URL from the Vercel PR comment with your reviewer. Ask Houlai for help if login or deployment approval is required. Existing fork PRs may still need authorization.
-4. **Ask one other teammate with Write access or higher** to review. Houlai is optional. After checking the changes, the reviewer selects **Files changed → Review changes → Approve → Submit review**. Authors cannot self-approve. Request another review after pushing code changes.
+4. **Ask one other teammate with Write access or higher** to review. After checking the changes, the reviewer selects **Files changed → Review changes → Approve → Submit review**. Authors cannot self-approve. Request another review after pushing code changes.
 5. **Merge and verify.** Keep the branch current, pass Build and typecheck, resolve discussions and obtain one valid approval. After merging into `main`, wait for Vercel to deploy and verify the production site.
 
 <a id="agent"></a>
 
 ## Copy into your AI coding agent
 
-Replace the bracketed fields. Give the agent a specific task, exact files and an observable success condition. The role examples below are starting points, not assigned work.
+Replace the bracketed fields and copy one prompt into an agent with repository access.
 
-### Copy to your agent · Implement and submit a PR
+### Implement and submit a PR
 
 ```text
-I am [name]. My task is [task]. Success means [observable outcome].
-Read README.md, AGENTS.md and the team guide in docs/. Check ownership and git status.
-Verify origin is LaunchLocal-HK/launchlocal. Do not fork. Stop and report missing access,
-uncommitted work or changes that would cross module boundaries.
-For new work, branch from updated main using feature/<short-task>. Reuse the branch for an existing PR.
-Limit edits to this task. Run npm run build and npm run typecheck and verify the outcome.
-If checks pass, commit only task files, excluding secrets and personal notes.
-Push the task branch and open or update a PR targeting main.
-Return the branch name, check results, PR URL and Vercel preview URL or preview status.
-Leave approval to another teammate with Write access. Never push to main, force-push, merge or manually deploy.
+I am [name]. Implement [task] in [files]. Verify [expected outcome].
+Follow README.md, AGENTS.md and the team guide. Ask before crossing module boundaries.
+Branch from updated main for new work. Reuse the branch for an existing PR. Do not fork.
+After build, typecheck and acceptance checks pass, push the branch and open or update its PR against main.
+Return the branch, test results, PR URL and preview URL or status.
+Leave review to a teammate. Do not merge or manually deploy.
 ```
 
 ### Local work with a PR draft only
 
 ```text
-Work on LaunchLocal as [name], responsible for [module].
-Read AGENTS.md and README.md first. Inspect git status, branch, relevant
-code and existing tests. Preserve other people's work.
-Task: [one user-visible outcome]
-Allowed files: [exact paths]
-Contract or design reference: [approved type, example or Figma link]
-Acceptance checks: [normal case and failure case]
-
-State assumptions and list planned edits before coding. Ask if the
-requirements conflict or if you need to touch files outside scope.
-Verify origin points to LaunchLocal-HK/launchlocal. Use a task branch
-in that repository. Do not fork or push to main. Report missing Write
-access. Make the smallest change that meets the checks.
-Reuse existing components. Keep routes thin. Treat public/runtime as
-vendored. Do not change shared contracts, tokens or dependencies without
-agreement. Keep secrets and real seller data out of code and test inputs.
-Run npm run build and npm run typecheck, then test the acceptance cases.
-Report changed files, evidence, failures, untested items and a draft PR
-description. Distinguish mock responses from live calls.
-Do not push, open a PR, merge or deploy unless I explicitly request it.
+I am [name]. Implement [task] in [files] using [contract or design].
+Read README.md, AGENTS.md and the team guide. Inspect git status and state assumptions and planned edits.
+Preserve existing work. Ask before resolving conflicts or expanding scope. Use fictional data.
+Run build and typecheck. Test [normal and failure cases]. Distinguish mocks from live calls.
+Return changes, evidence, failures, untested items and a PR draft. Do not push, open a PR, merge or deploy.
 ```
 
 ### Role-specific examples
