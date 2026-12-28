@@ -141,3 +141,58 @@ The same product must have different outputs on different platforms:
 - Xiaohongshu: aesthetics, meaning and lifestyle.
 - Douyin: first-three-seconds hook, visible effect and conversion language.
 - Kuaishou: practicality, price, trust and gifting-to-elders scenes.
+
+## How a large language model is involved
+
+In LaunchLocal, a large language model (LLM) is not only a copywriting tool. It is the understanding, generation, checking and memory layer of the whole workflow. The LLM handles understanding, generation, checking and memory; the owner approves; the system tracks results.
+
+### 1. Understanding seller input
+
+The owner describes the product in natural language. The LLM extracts a structured product brief: product facts, price, size, material, target customers, claims to avoid, delivery terms and common questions. "I sell a mother-of-pearl inlay comb" becomes data the system can reuse, instead of text the owner has to re-enter for every platform.
+
+### 2. Market and platform adaptation
+
+The LLM adapts strategy to the market and platform instead of translating word for word. For the same comb:
+
+- Xiaohongshu: aesthetics, meaning and lifestyle.
+- Douyin: first-three-seconds hook, visible effect and conversion language.
+- Kuaishou: practicality, price, trust and gifting to elders.
+
+### 3. Generating campaign versions bound to facts
+
+The LLM generates titles, image/text copy, short-video scripts, livestream talking points, landing-page copy and customer-service reply templates. Every version is bound to the confirmed product facts, so it cannot invent prices, materials or effects.
+
+### 4. Compliance and risk checking
+
+The LLM does a first-pass check: absolute or superlative wording, exaggerated craft claims, efficacy promises, misleading pricing and platform-sensitive words. A RMB 39 comb must not be written up as a master work; that kind of judgement is flagged by the LLM first, then confirmed by the owner.
+
+### 5. Customer reply templates, approved by the owner
+
+Common customer questions become reply templates the owner can approve: is it real mother-of-pearl, will it scratch the scalp, can it be washed, is shipping free, can it be returned. The LLM does not reply automatically; it prepares templates, and the owner approves them before use.
+
+### 6. Trend summaries with sources
+
+The LLM summarises public trends, competitor content and customer questions into a trend brief: which angles are working, which words help, which risks to avoid. Sources and dates must be attached; the system must not pretend to have real-time data it does not have.
+
+### 7. Memory and iteration
+
+After a campaign, the LLM summarises which version brought enquiries, which FAQ came up most, and which tone worked, and writes that into brand memory. The next round of generation does not start from zero.
+
+### 8. Agent division of labour
+
+The work can be split across LLM agents:
+
+- **Brand Story Agent**: understands the product and the owner's tone.
+- **Localisation Agent**: generates content per market and platform.
+- **DM Reply Agent**: prepares customer-service reply templates.
+- **Compliance Agent**: checks risk and claims to avoid.
+- **Performance Agent**: summarises results and suggests the next improvement.
+
+### Boundaries
+
+- The LLM must not publish directly.
+- The LLM must not promise prices or stock.
+- The LLM must not invent sales figures or conversion rates.
+- The LLM must not replace legal advice; compliance flags are a first pass, not a legal conclusion.
+
+Positioning: **the LLM is not a copy tool; it is a localisation operations assistant that helps a small business be understood, enquired about and bought in a new market.**
