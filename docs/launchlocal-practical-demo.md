@@ -1,6 +1,6 @@
 # LaunchLocal Practical Demo: Stories, Campaigns, Replies, Results
 
-**English** · [繁體中文](launchlocal-practical-demo.zh-TW.md)
+**English** · [繁體中文](launchlocal-practical-demo.zh-CN.md)
 
 This document collects the seller story, interviews, demo script, roadshow and solo narration, and checks every external claim against what the current demo actually does. LaunchLocal is for Hong Kong micro-sellers. Clothing retailers and wholesalers are the current interview and validation cohort within that audience.
 
