@@ -1,29 +1,73 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { readBrief } from "@/features/campaign/brief";
 
 export default function Running() {
-  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<"loading" | "missing" | "failed">("loading");
+
   useEffect(() => {
+    const brief = readBrief();
+    if (!brief) {
+      setState("missing");
+      return;
+    }
+
     const controller = new AbortController();
-    fetch("/api/campaign", {
-      method: "POST",
-      body: sessionStorage.getItem("brief"),
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-    })
-      .then(async (response) => {
+    const timer = setTimeout(() => {
+      controller.abort();
+      setState("failed");
+    }, 15000);
+
+    async function generate() {
+      try {
+        const response = await fetch("/api/campaign", {
+          method: "POST",
+          body: JSON.stringify(brief),
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+        });
         if (!response.ok) throw Error();
-        sessionStorage.setItem("caption", (await response.json()).caption);
+        const { caption } = await response.json();
+        if (controller.signal.aborted) return;
+        if (typeof caption !== "string" || !caption.trim()) throw Error();
+        sessionStorage.setItem("caption", caption);
         location.replace("/review");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setFailed(true);
-      });
-    return () => controller.abort();
-  }, []);
-  return failed ? (
-    <a href="/create">Could not create draft. Return to your brief →</a>
-  ) : (
-    <h1>Preparing your draft…</h1>
+      } catch {
+        if (!controller.signal.aborted) setState("failed");
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    void generate();
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [attempt]);
+
+  if (state === "loading") return <h1 aria-live="polite">Preparing your draft…</h1>;
+  if (state === "missing") {
+    return (
+      <>
+        <h1>No brief found.</h1>
+        <a className="mt-6 block underline" href="/create">Create a new brief</a>
+      </>
+    );
+  }
+  return (
+    <>
+      <h1>Couldn’t generate a caption.</h1>
+      <p role="alert">Your brief is still here. Try again or edit your details.</p>
+      <div className="flex flex-wrap items-center gap-5">
+        <Button onClick={() => {
+          setState("loading");
+          setAttempt((n) => n + 1);
+        }}>Try again</Button>
+        <a className="underline" href="/create">Edit brief</a>
+      </div>
+    </>
   );
 }
