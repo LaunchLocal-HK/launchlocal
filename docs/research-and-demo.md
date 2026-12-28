@@ -196,3 +196,67 @@ The work can be split across LLM agents:
 - The LLM must not replace legal advice; compliance flags are a first pass, not a legal conclusion.
 
 Positioning: **the LLM is not a copy tool; it is a localisation operations assistant that helps a small business be understood, enquired about and bought in a new market.**
+
+## Technical workflow in the demo
+
+The LLM involvement above sits inside a technical workflow. Each stage has a clear input, a clear output, and a clear boundary between what the system prepares and what the owner approves.
+
+### 1. Product brief structuring: schema plus LLM extraction
+
+- Input: the owner's natural-language product story, plus confirmed facts such as price, size, material, delivery and returns.
+- Process: a fixed schema defines the fields (product facts, price tiers, target customers, claims to avoid, delivery terms, FAQs); the LLM extracts and fills those fields from the owner's words.
+- Output: a structured product brief that every later stage reads from, so prices and facts stay consistent across platforms.
+- Boundary: missing or uncertain fields are flagged for the owner to confirm, not silently invented.
+
+### 2. Market and platform routing packs
+
+- Input: target market and platform, for the demo mainland China with Xiaohongshu, Douyin and Kuaishou.
+- Process: each market/platform pair loads a routing pack: language, tone, content format, hook style, banned-claim list and output template. Xiaohongshu routes to aesthetics and meaning, Douyin to hook and conversion, Kuaishou to practicality and trust.
+- Output: the same product brief rendered through three different packs, not one caption copied three times.
+
+### 3. Agent orchestration and state
+
+- Process: Brand Story, Localisation, DM Reply, Compliance and Performance agents run in sequence over shared state: product brief, trend brief, generated versions, compliance flags, approval status and results.
+- Each agent reads the shared state, adds its output, and passes the updated state on. A failed or flagged step can be retried without restarting the whole flow.
+- Output: one campaign object that carries every version, flag and decision, so the owner reviews a single coherent package.
+
+### 4. Template plus LLM hybrid generation
+
+- Templates fix the structure: title, hook, body, call to action, price and delivery lines, reply format.
+- The LLM fills the template with market- and platform-appropriate language, bound to the product brief.
+- This hybrid keeps output stable and reviewable, while still sounding local instead of machine-translated. In the current demo the captions are template-generated samples; the hybrid is the product direction.
+
+### 5. Validation: rules plus LLM
+
+- Rule checks run first: price matches the brief, free-shipping threshold is correct, required fields are present, banned absolute wording is absent.
+- The LLM then checks softer risks: exaggerated craft claims, tone that does not fit the platform, promises the product cannot support.
+- Output: pass, or a flag with a suggested rewrite for the owner to accept or reject.
+
+### 6. Approval workflow: draft versus publish-ready
+
+- States: draft, in review, approved, publish-ready.
+- The owner checks price, delivery, returns, pattern meaning and compliance flags item by item, and can edit before approving.
+- In the current demo, approval only opens sample results. Nothing is really published, and no real sales are recorded. Publish-ready means ready for the owner to publish, not auto-published by the system.
+
+### 7. Tracking and attribution
+
+- Each market, platform and version gets its own attribution asset: unique link, QR code, promo code or DM keyword.
+- Enquiries and code-attributed orders are counted per version, so the owner can see which platform and which wording actually worked.
+- In the current demo the dashboard shows fixed sample metrics. Real attribution starts with the seller pilot; sample numbers must never be presented as real conversion.
+
+### 8. Memory loop
+
+- After a campaign, results, frequent FAQs and compliance flags are summarised back into brand memory: what tone worked, which questions recur, which claims to avoid.
+- The next campaign starts from that memory instead of from zero, so version two is informed by version one.
+
+### 9. API and protocol manifest for the agentic web
+
+- A public manifest describes what the service does, what inputs it accepts and what outputs it returns, so other agents can discover and connect to it.
+- Campaign and tracking APIs expose the same structured brief, versions and attribution assets that the interface uses.
+- Boundary: discovery and connection do not grant publishing rights; owner approval still gates anything external.
+
+### 10. Frontend state and preview
+
+- The interface handles loading, error, retry and empty states explicitly, so a failed generation can be retried without losing the owner's brief.
+- Every pull request gets a Vercel preview, so the team reviews the real interface state, not screenshots, before anything merges.
+- Demo honesty rule: sample captions and sample metrics are labelled as samples in narration, video and written explanation.
