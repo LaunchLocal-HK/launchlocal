@@ -82,15 +82,14 @@ launchlocal/
 ## 如何找到和加入仓库
 
 - 只看网站或阅读公开代码，无需加入组织。登录 GitHub 后可在头像菜单中选择 **Your organizations**（你的组织），进入 **LaunchLocal-HK → Repositories → launchlocal**。也可收藏文首链接。
-- 需要直接推送开发分支，请把 GitHub 用户名发给 Houlai。收到邀请后在七天内接受。组织成员身份和仓库写权限需要分别确认。
-- 未获得写权限也能[创建个人副本](https://github.com/LaunchLocal-HK/launchlocal/fork)，在副本中开发，再向原仓库 main 提交合并请求。来自副本的预览可能需要授权。
-- 管理员在组织 **People → Invite member** 邀请成员，再到仓库 **Settings → Collaborators and teams** 核对权限。开发成员建议授予 Write。仅做体验或视觉反馈的成员不需要写权限。
+- **参与开发**。接受组织邀请后，向 Houlai 确认仓库的 **Write** 权限。直接在团队仓库创建分支，每个任务一个分支。不要 Fork 或直接推送 `main`。
+- **已有个人副本**。用 `git remote -v` 检查 `origin`。若指向个人副本，保留原目录和已有 PR，在另一个目录克隆团队仓库做新任务。
 
 <a id="dev"></a>
 
 ## 本地开发与提交
 
-安装 Git、Node.js 24 和 npm。以下命令适用于已获得写权限的新成员。使用个人副本时，把克隆地址里的组织名换成自己的用户名。
+安装 Git、Node.js 24 和 npm。在新目录中克隆团队仓库。
 
 ```sh
 git clone https://github.com/LaunchLocal-HK/launchlocal.git
@@ -119,11 +118,13 @@ git diff --check
 git status --short
 ```
 
-仅暂存本次任务涉及的文件，使用 git diff --cached 复核。提交并推送开发分支后，向主仓库 main 创建合并请求。写明修改原因、文件、测试步骤、风险和预览链接。界面改动附截图。
+### 从提交到上线
 
-Vercel 会在合并请求中提供独立预览链接。若要求登录，请联系 Houlai 获取预览权限。正式站只展示已部署的版本。
-
-主分支要求通过构建与类型检查、保持分支最新、解决讨论，并获得至少一名有资格的队友批准。作者不能批准自己的请求。推送新改动后需要重新审批。
+1. **提交并推送**。只暂存本次改动，用 `git diff --cached` 复核。提交后在任务分支运行 `git push -u origin HEAD`。
+2. **创建 PR**。在 GitHub 选择团队仓库的 `main` 作为目标。写明目的、改动文件、验证步骤和风险。界面改动附截图。
+3. **检查预览**。在 PR 的 Vercel 评论中找到预览链接，发给审核人。若需要登录或部署授权，请联系 Houlai。已有的 Fork PR 仍可能需要授权。
+4. **请一位队友审核**。任选一位拥有 Write 或更高权限的其他队友，无需指定 Houlai。审核人检查改动后，点击 **Files changed → Review changes → Approve → Submit review**。作者不能自批。推送新的代码改动后，请重新申请审核。
+5. **合并并验证**。确保分支与主分支同步、Build and typecheck 通过、讨论已解决且有一份有效批准。合并到 `main` 后，等待 Vercel 自动部署并在正式站复测。
 
 <a id="agent"></a>
 
@@ -142,7 +143,7 @@ Vercel 会在合并请求中提供独立预览链接。若要求登录，请联�
 验收条件为［正常情况］和［异常情况］。
 
 动手前列出假设、计划修改的文件和原因。若要求冲突或需要越界，先询问。
-在独立开发分支工作，保留其他人的改动。只做本次任务所需的最小修改。
+确认 origin 指向 LaunchLocal-HK/launchlocal。在团队仓库的任务分支工作，不要 Fork 或直接推送 main。若缺少 Write 权限，先报告。保留其他人的改动，只做本次任务所需的最小修改。
 复用共享组件。未经协调不要改变数据接口、设计规范、依赖或官方运行时。
 不使用真实商家数据，不提交密钥、环境文件或个人记录。
 执行 npm run build 和 npm run typecheck，并按验收条件测试。

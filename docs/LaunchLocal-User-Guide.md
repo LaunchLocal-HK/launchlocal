@@ -82,16 +82,14 @@ launchlocal/
 ## Choose your access level
 
 - **Try or review the product** — use the public site. No invitation needed.
-- **Contribute independently** — sign in to GitHub, [create a fork](https://github.com/LaunchLocal-HK/launchlocal/fork), work on a branch in your copy and open a pull request against LaunchLocal-HK/launchlocal main. This gives you control of your copy only. Fork previews may need approval.
-- **Push branches to the shared repository** — send Houlai your GitHub username in the team chat. Accept the individual invitation within seven days. Ask Houlai to confirm Write access to the repository. Organization membership alone may not include it.
-
-For a PR preview, open the Vercel comment on the PR. If Vercel requests authentication, ask Houlai for preview access. The production URL shows the released version only.
+- **Develop with the team.** Accept the organization invitation and confirm **Write** access with Houlai. Create one branch per task in the shared repository. Do not fork or push directly to `main`.
+- **Already using a fork?** Check `origin` with `git remote -v`. If it points to your personal copy, keep your existing checkout and PR. Clone the team repository in a separate directory for new tasks.
 
 <a id="dev"></a>
 
 ## Developer setup and handoff
 
-Use Git, Node.js 24 and npm. Run the following once for a fresh checkout with shared repository access. Fork users should replace LaunchLocal-HK with their own GitHub username in the clone URL.
+Use Git, Node.js 24 and npm. Run the following once for a fresh checkout with shared repository access.
 
 ```sh
 git clone https://github.com/LaunchLocal-HK/launchlocal.git
@@ -104,7 +102,7 @@ Open [localhost:3000](http://localhost:3000). Stop the dev server with Ctrl+C be
 
 ### One task per pull request
 
-Start from an up-to-date main in a clean checkout. Replace the example branch name with your own task. Fork users should sync their fork first.
+Start from an up-to-date main in a clean checkout. Replace the example branch name with your own task.
 
 ```sh
 git switch main
@@ -121,9 +119,13 @@ git status --short
 git diff --check
 ```
 
-Stage only your intended files. Inspect the staged diff, commit under your own account and push the feature branch. Open a PR targeting LaunchLocal-HK/launchlocal main. Include the purpose, files, checks, preview link, screenshots for UI work and remaining risks.
+### From commit to production
 
-**Merge requirements** — keep the branch current, pass Build and typecheck, resolve discussions and get one eligible teammate’s approval. Request a new review after pushing changes. Never force-push main. After merging, verify the production URL.
+1. **Push your branch.** Stage only intended files and inspect `git diff --cached`. Commit, then run `git push -u origin HEAD` on your task branch.
+2. **Open a PR** targeting `main` in the team repository. Include the purpose, files, verification steps, risks and screenshots for UI changes.
+3. **Check the preview.** Share the URL from the Vercel PR comment with your reviewer. Ask Houlai for help if login or deployment approval is required. Existing fork PRs may still need authorization.
+4. **Ask one other teammate with Write access or higher** to review. Houlai is optional. After checking the changes, the reviewer selects **Files changed → Review changes → Approve → Submit review**. Authors cannot self-approve. Request another review after pushing code changes.
+5. **Merge and verify.** Keep the branch current, pass Build and typecheck, resolve discussions and obtain one valid approval. After merging into `main`, wait for Vercel to deploy and verify the production site.
 
 <a id="agent"></a>
 
@@ -144,7 +146,9 @@ Acceptance checks: [normal case and failure case]
 
 State assumptions and list planned edits before coding. Ask if the
 requirements conflict or if you need to touch files outside scope.
-Use a feature branch. Make the smallest change that meets the checks.
+Verify origin points to LaunchLocal-HK/launchlocal. Use a task branch
+in that repository. Do not fork or push to main. Report missing Write
+access. Make the smallest change that meets the checks.
 Reuse existing components. Keep routes thin. Treat public/runtime as
 vendored. Do not change shared contracts, tokens or dependencies without
 agreement. Keep secrets and real seller data out of code and test inputs.
@@ -180,4 +184,4 @@ references as unverified. Finish with Done / Next / Blockers.
 
 Post three lines in the team chat. **Done** should include a PR or evidence. **Next** should name the next check. **Blockers** should say who can help and what decision is needed.
 
-[GitHub invitations](https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization) · [Fork workflow](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project) · [Vercel Git deployments](https://vercel.com/docs/git)
+[GitHub invitations](https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization) · [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) · [Vercel Git deployments](https://vercel.com/docs/git)
