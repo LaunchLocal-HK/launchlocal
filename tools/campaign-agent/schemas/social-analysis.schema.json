@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "available": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 12000
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "observedAt": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "url",
+          "observedAt"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 80
+    },
+    "insights": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "captured_at": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "trends": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "hooks": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "tone": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "customer_questions": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "competitor_positioning": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "captured_at",
+        "available",
+        "trends",
+        "hooks",
+        "tone",
+        "customer_questions",
+        "competitor_positioning",
+        "confidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "available",
+    "summary",
+    "reason",
+    "sources"
+  ],
+  "additionalProperties": false
+}

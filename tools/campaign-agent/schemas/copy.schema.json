@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "sourceFactIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "maxItems": 80
+    },
+    "missingInformation": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 4000
+      },
+      "maxItems": 80
+    }
+  },
+  "required": [
+    "text",
+    "sourceFactIds",
+    "missingInformation"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "productStory": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1
+    },
+    "platform": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "enum": [
+        "xiaohongshu",
+        "douyin",
+        "kuaishou"
+      ]
+    },
+    "market": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "locale": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "productFacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 80
+    },
+    "tracking": {
+      "type": "object",
+      "properties": {
+        "campaignId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "destinationUrl": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "campaignId",
+        "destinationUrl"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "productStory",
+    "platform"
+  ],
+  "additionalProperties": false
+}
