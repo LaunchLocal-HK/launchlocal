@@ -1,4 +1,4 @@
-# User Research, Demo Story and Claim Checks
+# User Research, Demo Story, Workflow and Claim Checks
 
 **English** · [简体中文](research-and-demo.zh-CN.md)
 
@@ -191,3 +191,5 @@ After a campaign, the Performance Agent summarises the results back into brand m
 ### How the workflow is exposed and operated
 
 Two technical layers support the whole flow. A public API and protocol manifest describes what the service does, what inputs it accepts and what outputs it returns, so other agents can discover and connect to it on the agentic web; campaign and tracking APIs expose the same structured brief, versions and attribution assets the interface uses. Discovery and connection do not grant publishing rights: owner approval in step 5 still gates anything external. On the frontend, loading, error, retry and empty states are handled explicitly so a failed generation can be retried without losing the owner's brief, and every pull request gets a Vercel preview so the team reviews the real interface state, not screenshots, before anything merges. The honesty rule runs through every step: sample captions and sample metrics are labelled as samples in narration, video and written explanation.
+
+The workflow is designed to be callable by other agents, and MCP (Model Context Protocol) is the natural way to expose and connect it: as an MCP server, LaunchLocal could offer tools such as creating a product brief, generating a campaign, checking compliance, drafting DM replies and reading campaign results; as an MCP client, it could connect to external trend data, platform rules, advertising-wording libraries, and a seller's product, order and customer-service systems. This is still in development: MCP support is a design direction, not a finished capability, so narration and written explanation must not claim that LaunchLocal already fully supports MCP. Any future agent call still passes through the same permission and owner-approval gates in step 5; being callable by agents never grants publishing, pricing, stock or auto-reply rights.
