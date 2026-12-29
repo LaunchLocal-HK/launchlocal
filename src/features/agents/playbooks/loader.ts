@@ -1,7 +1,7 @@
-import type { Playbook } from '../campaign/types.js';
-import { assertPlaybook } from '../campaign/input.js';
-import { AgentError } from '../campaign/errors.js';
-import { playbooks } from './index.js';
+import type { Playbook } from '../campaign/types.ts';
+import { assertPlaybook } from '../campaign/input.ts';
+import { AgentError } from '../campaign/errors.ts';
+import { playbooks } from './index.ts';
 
 // Current project uses TS objects, not YAML. Retain that source and fill absent fields only.
 export function loadPlaybook(platform: string, registry: Record<string, Partial<Playbook>> = playbooks): Playbook {

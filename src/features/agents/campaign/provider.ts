@@ -1,5 +1,5 @@
-import type { LLMProvider, ModelRequest } from './types.js';
-import { AgentError } from './errors.js';
+import type { LLMProvider, ModelRequest } from './types.ts';
+import { AgentError } from './errors.ts';
 
 // Inject a team-selected server-side SDK/router adapter here.
 // complete() must return parsed JSON and respect request.signal.

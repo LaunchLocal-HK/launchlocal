@@ -1,4 +1,4 @@
-import type { Playbook } from '../campaign/types.js';
+import type { Playbook } from '../campaign/types.ts';
 
 // Configuration from docs/playbooks/xiaohongshu-market-playbook.md (section 3).
 // Scope and mapping: docs/playbooks/README.md. Keep the JSON and this object in sync.

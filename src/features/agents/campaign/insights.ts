@@ -1,6 +1,6 @@
-import type { JsonSchema, SocialAnalysisProvider } from './types.js';
-import { assertSchema } from './schema-validation.js';
-import { AgentError } from './errors.js';
+import type { JsonSchema, SocialAnalysisProvider } from './types.ts';
+import { assertSchema } from './schema-validation.ts';
+import { AgentError } from './errors.ts';
 
 export type SocialInsights = {
   source: string; captured_at: string; available: boolean;

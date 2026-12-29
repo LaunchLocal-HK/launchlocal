@@ -1,5 +1,5 @@
 // Internal model, validation and playbook types. Public IO is in campaignInput/Output.ts.
-import type { NormalizedInput } from './campaignInput.js';
+import type { NormalizedInput } from './campaignInput.ts';
 
 export type JsonSchema = {
   type?: string; properties?: Record<string, JsonSchema>; required?: readonly string[];

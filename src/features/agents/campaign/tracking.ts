@@ -1,6 +1,6 @@
-import { AgentError } from './errors.js';
-import type { TrackingAssets } from './campaignOutput.js';
-import type { TrackingInput } from './campaignInput.js';
+import { AgentError } from './errors.ts';
+import type { TrackingAssets } from './campaignOutput.ts';
+import type { TrackingInput } from './campaignInput.ts';
 
 export function validateTracking(input?: TrackingInput): void {
   if (!input) return;

@@ -65,6 +65,26 @@ test("mock generation and tracking", { skip: !origin }, async () => {
       assert.equal(row.campaignId, draft.campaignId);
       const v = draft.variants[i];
       assert.equal(row.version, v.version);
+      const platform = { XHS: "xiaohongshu", DOUYIN: "douyin", KUAISHOU: "kuaishou" }[channel];
+      assert.equal(v.agent.platform, platform);
+      assert.equal(v.agent.market, "CN");
+      assert.equal(v.agent.mode, "fixture");
+      assert.equal(v.agent.socialAvailable, false);
+      assert.deepEqual(v.agent.stages, [
+        "brief", "platform_copy", "customer_replies", "tracking",
+      ]);
+      assert.equal(v.agent.compliance.outcome, "needs_review");
+      assert.equal(v.agent.compliance.assets.length, 6);
+      assert.ok(v.agent.compliance.assets.every(({ validation }) =>
+        validation.checks.some(c => c.status === "not_assessed")));
+      assert.deepEqual(v.agent.afterSales.missingInformation, ["售后政策"]);
+      assert.match(v.output.dmReplyTemplates.price, /39 元/);
+      assert.doesNotMatch(v.output.caption, /69 元|99 元/);
+      const { uniqueUrl, qrCode } = v.output.trackingAssets;
+      assert.equal(uniqueUrl, qrCode);
+      const params = new URL(uniqueUrl).searchParams;
+      assert.equal(params.get("utm_source"), platform);
+      assert.equal(params.get("utm_campaign"), draft.campaignId + "-" + v.version);
       assert.match(v.output.caption, /日常自用/);
       assert.ok(v.output.caption.includes(input.productStory));
       assert.equal(

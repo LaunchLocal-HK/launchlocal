@@ -1,5 +1,5 @@
-import type { CampaignOutput } from './campaignOutput.js';
-import { AgentError } from './errors.js';
+import type { CampaignOutput } from './campaignOutput.ts';
+import { AgentError } from './errors.ts';
 
 export type SellerApproval = { status: 'pending' | 'approved' | 'rejected'; reviewedAt: string; note: string };
 export function pendingApproval(): SellerApproval { return { status: 'pending', reviewedAt: '', note: '' }; }

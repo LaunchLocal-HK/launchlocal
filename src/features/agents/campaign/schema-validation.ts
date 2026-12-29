@@ -1,5 +1,5 @@
-import type { JsonSchema } from './types.js';
-import { AgentError } from './errors.js';
+import type { JsonSchema } from './types.ts';
+import { AgentError } from './errors.ts';
 
 // Dependency-free validator for the exported JSON Schema subset used in this package.
 // It is deliberately not advertised as a complete JSON Schema implementation.

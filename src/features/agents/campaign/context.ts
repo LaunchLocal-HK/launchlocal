@@ -1,7 +1,7 @@
-import type { NormalizedInput } from './campaignInput.js';
-import type { SocialAnalysis } from './campaignOutput.js';
-import type { Playbook } from './types.js';
-import { unavailableInsights } from './insights.js';
+import type { NormalizedInput } from './campaignInput.ts';
+import type { SocialAnalysis } from './campaignOutput.ts';
+import type { Playbook } from './types.ts';
+import { unavailableInsights } from './insights.ts';
 
 export function buildGenerationContext(input: NormalizedInput, playbook: Playbook, socialAnalysis: SocialAnalysis) {
   return structuredClone({

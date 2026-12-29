@@ -1,8 +1,8 @@
-import type { Audit, JsonSchema } from './types.js';
-import { replyTopics } from './campaignOutput.js';
-import { assertSchema } from './schema-validation.js';
-import { insightsSchema } from './insights.js';
-export { assertSchema } from './schema-validation.js';
+import type { Audit, JsonSchema } from './types.ts';
+import { replyTopics } from './campaignOutput.ts';
+import { assertSchema } from './schema-validation.ts';
+import { insightsSchema } from './insights.ts';
+export { assertSchema } from './schema-validation.ts';
 
 const text = (maxLength = 4000): JsonSchema => ({ type: 'string', maxLength });
 const list = (items: JsonSchema, maxItems = 80): JsonSchema => ({ type: 'array', items, maxItems });
