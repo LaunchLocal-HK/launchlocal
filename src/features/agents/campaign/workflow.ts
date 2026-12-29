@@ -1,19 +1,19 @@
-import { AgentError } from './errors.js';
-import { normalizeInput } from './input.js';
-import { loadPlaybook } from '../playbooks/loader.js';
-import { assertSchema, readAudit } from './schemas.js';
-import { validateText } from './validation.js';
-import { readInsights } from './insights.js';
-import { buildGenerationContext } from './context.js';
-import type { Audit, JsonSchema, LLMProvider, ModelStage, Playbook } from './types.js';
-import { playbooks } from '../playbooks/index.js';
-import { prompts } from './prompts.js';
-import { campaignInputSchema, campaignOutputSchema, socialAnalysisSchema, briefSchema, copyAssetSchema, repliesSchema, complianceAuditSchema } from './schemas.js';
-import { buildTracking, validateTracking } from './tracking.js';
-import type { CampaignInput } from './campaignInput.js';
-import type { SocialAnalysisProvider } from './types.js';
+import { AgentError } from './errors.ts';
+import { normalizeInput } from './input.ts';
+import { loadPlaybook } from '../playbooks/loader.ts';
+import { assertSchema, readAudit } from './schemas.ts';
+import { validateText } from './validation.ts';
+import { readInsights } from './insights.ts';
+import { buildGenerationContext } from './context.ts';
+import type { Audit, JsonSchema, LLMProvider, ModelStage, Playbook } from './types.ts';
+import { playbooks } from '../playbooks/index.ts';
+import { prompts } from './prompts.ts';
+import { campaignInputSchema, campaignOutputSchema, socialAnalysisSchema, briefSchema, copyAssetSchema, repliesSchema, complianceAuditSchema } from './schemas.ts';
+import { buildTracking, validateTracking } from './tracking.ts';
+import type { CampaignInput } from './campaignInput.ts';
+import type { SocialAnalysisProvider } from './types.ts';
 import { replyTopics, type CampaignPackage, type CopyAsset, type CustomerReplies,
-  type CampaignOutput, type SocialAnalysis, type StructuredBrief } from './campaignOutput.js';
+  type CampaignOutput, type SocialAnalysis, type StructuredBrief } from './campaignOutput.ts';
 
 export type CampaignDependencies = {
   llm: LLMProvider; social?: SocialAnalysisProvider;

@@ -1,6 +1,6 @@
-import { AgentError } from './errors.js';
-import { assertSchema } from './schema-validation.js';
-import type { JsonSchema, LLMProvider, ModelRequest } from './types.js';
+import { AgentError } from './errors.ts';
+import { assertSchema } from './schema-validation.ts';
+import type { JsonSchema, LLMProvider, ModelRequest } from './types.ts';
 
 // SDK transport is intentionally NOT implemented until the endpoint/model is chosen.
 // A future server-only transport reads secrets, calls the SDK, handles refusal/truncation,

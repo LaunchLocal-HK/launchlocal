@@ -1,4 +1,4 @@
-import type { Audit, CheckResult, Playbook, Validation } from './types.js';
+import type { Audit, CheckResult, Playbook, Validation } from './types.ts';
 
 export function validateText(text: string, book: Playbook, audit: Audit): Validation {
   const warnings: string[] = [];

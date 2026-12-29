@@ -1,6 +1,6 @@
 // Complete five-part campaign response, including review diagnostics and provenance.
-import type { LLMProvider, ModelStage, Playbook, Validation } from './types.js';
-import type { SocialInsights } from './insights.js';
+import type { LLMProvider, ModelStage, Playbook, Validation } from './types.ts';
+import type { SocialInsights } from './insights.ts';
 
 export type SocialAnalysis = {
   available: boolean; summary: string; reason: string;

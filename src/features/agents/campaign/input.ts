@@ -1,7 +1,7 @@
-import type { CampaignInput, NormalizedInput } from './campaignInput.js';
-import type { Playbook } from './types.js';
-import { assertSchema, campaignInputSchema } from './schemas.js';
-import { AgentError } from './errors.js';
+import type { CampaignInput, NormalizedInput } from './campaignInput.ts';
+import type { Playbook } from './types.ts';
+import { assertSchema, campaignInputSchema } from './schemas.ts';
+import { AgentError } from './errors.ts';
 
 export function normalizeInput(raw: unknown, registry: Record<string, Playbook>): NormalizedInput {
   assertSchema(raw, campaignInputSchema);

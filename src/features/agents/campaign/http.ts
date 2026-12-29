@@ -1,5 +1,5 @@
-import { AgentError } from './errors.js';
-import { runCampaign, type CampaignDependencies } from './workflow.js';
+import { AgentError } from './errors.ts';
+import { runCampaign, type CampaignDependencies } from './workflow.ts';
 const MAX_BODY_BYTES = 64 * 1024;
 async function readJson(request: Request): Promise<unknown> {
   if (!request.headers.get('content-type')?.toLowerCase().includes('application/json'))
