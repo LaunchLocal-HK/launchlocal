@@ -6,7 +6,10 @@
       "front_man": "campaign_assistant",
       "hocon": "./launchlocal.network.json",
       "description": "Draft a local campaign for a Hong Kong shop.",
-      "sample_queries": ["Draft a RedNote post for my handmade tote."]
+      "sample_queries": [
+        "What is the demo product and how much does it cost?",
+        "Preview two Xiaohongshu drafts for holiday gifting."
+      ]
     }
   ],
   "llm_router": {
@@ -15,5 +18,15 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [],
-  "peer_policy": { "mode": "closed" }
+  "peer_policy": {
+    "mode": "closed"
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_demo_product",
+      "preview_campaign"
+    ]
+  }
 }

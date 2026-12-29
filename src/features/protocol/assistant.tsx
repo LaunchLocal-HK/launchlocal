@@ -5,8 +5,8 @@ export function Assistant() {
     <details className="mt-12 border-t pt-5">
       <summary>Campaign assistant · Bring your own key</summary>
       <p>
-        Your chat goes to the model provider you select. This session is
-        separate from the demo.
+        Your selected model provider receives your chat and sample tool results.
+        Previews do not save, approve or publish drafts.
       </p>
       <div id="agent-app" />
       <Script type="module" id="launchlocal-runtime">{`

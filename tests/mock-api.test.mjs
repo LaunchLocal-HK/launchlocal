@@ -37,9 +37,14 @@ test("mock generation and tracking", { skip: !origin }, async () => {
     );
   }
   assert.equal((await track("unknown")).status, 400);
-  const gift = await (await create({
-    ...input, intent: "节日送礼", price: 1, productFacts: ["皮革"],
-  })).json();
+  const gift = await (
+    await create({
+      ...input,
+      intent: "节日送礼",
+      price: 1,
+      productFacts: ["皮革"],
+    })
+  ).json();
   assert.equal(gift.input.price, comb.price);
   assert.deepEqual(gift.input.productFacts, comb.productFacts);
   for (const v of gift.variants) assert.match(v.output.caption, /节日送礼/);
@@ -70,3 +75,40 @@ test("mock generation and tracking", { skip: !origin }, async () => {
   }
   assert.equal(ids.size, 4);
 });
+
+test(
+  "public assistant can only preview demo campaigns",
+  { skip: !origin },
+  async () => {
+    const url = new URL("/api/campaign", origin);
+    const info = await (await fetch(url)).json();
+    assert.equal(info.mock, true);
+    assert.deepEqual(info.product, comb);
+    for (const channel of Object.keys(info.channels)) {
+      for (const intent of info.intents) {
+        url.search = new URLSearchParams({ channel, intent });
+        const data = await (await fetch(url)).json();
+        assert.equal(data.status, "needs_approval");
+        assert.equal(data.mock, true);
+        assert.equal(data.campaignId, undefined);
+        assert.deepEqual(
+          data.variants.map((v) => v.version),
+          ["A", "B"],
+        );
+        for (const v of data.variants) {
+          assert.ok(v.caption.includes(intent));
+          assert.ok(v.caption.includes(comb.productStory));
+          assert.equal(v.trackingAssets, undefined);
+        }
+      }
+    }
+    for (const query of [
+      "channel=XHS",
+      "channel=XHS&intent=bad",
+      "channel=bad&intent=日常自用",
+    ]) {
+      url.search = query;
+      assert.equal((await fetch(url)).status, 400);
+    }
+  },
+);

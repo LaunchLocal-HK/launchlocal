@@ -1,5 +1,7 @@
 {
-  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
   "max_steps": 6,
   "tools": [
     {
@@ -8,12 +10,29 @@
         "description": "Draft localized marketing copy",
         "parameters": {
           "type": "object",
-          "properties": { "request": { "type": "string" } },
-          "required": ["request"]
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
         }
       },
-      "instructions": "Help Hong Kong sellers draft localized posts. Ask for the product and audience. Use only facts supplied by the seller. Never claim to publish or track a post.",
-      "tools": []
+      "instructions": "Use website_get_demo_product for sample facts. Ask for a channel and focus if missing. Use website_preview_campaign for sample A/B captions. Label all results as simulated. Never claim live trends, approvals, publication or sales. Direct sellers to /create for manual review. Never ask for keys or personal information.",
+      "tools": [
+        "website_get_demo_product",
+        "website_preview_campaign"
+      ]
+    },
+    {
+      "name": "website_get_demo_product",
+      "toolbox": "website_get_demo_product"
+    },
+    {
+      "name": "website_preview_campaign",
+      "toolbox": "website_preview_campaign"
     }
   ]
 }
