@@ -1,0 +1,700 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "needs_approval"
+      ]
+    },
+    "caption": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "platform": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "market": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "locale": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "fixture",
+        "live"
+      ]
+    },
+    "socialAnalysis": {
+      "type": "object",
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "observedAt": {
+                "type": "string",
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "url",
+              "observedAt"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 80
+        },
+        "insights": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "captured_at": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "available": {
+              "type": "boolean"
+            },
+            "trends": {
+              "type": "array",
+              "maxItems": 80,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "hooks": {
+              "type": "array",
+              "maxItems": 80,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "tone": {
+              "type": "array",
+              "maxItems": 80,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "customer_questions": {
+              "type": "array",
+              "maxItems": 80,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "competitor_positioning": {
+              "type": "array",
+              "maxItems": 80,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "unknown",
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          },
+          "required": [
+            "source",
+            "captured_at",
+            "available",
+            "trends",
+            "hooks",
+            "tone",
+            "customer_questions",
+            "competitor_positioning",
+            "confidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "available",
+        "summary",
+        "reason",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "generation": {
+          "type": "string",
+          "enum": [
+            "fixture",
+            "live"
+          ]
+        },
+        "social": {
+          "type": "string",
+          "enum": [
+            "fixture",
+            "live",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "generation",
+        "social"
+      ],
+      "additionalProperties": false
+    },
+    "playbook": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "ready"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "brief": {
+          "type": "object",
+          "properties": {
+            "objective": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "audienceHypothesis": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "contentAngle": {
+              "type": "string",
+              "maxLength": 4000
+            },
+            "sourceFactIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 80
+            },
+            "missingInformation": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "maxItems": 80
+            }
+          },
+          "required": [
+            "objective",
+            "audienceHypothesis",
+            "contentAngle",
+            "sourceFactIds",
+            "missingInformation"
+          ],
+          "additionalProperties": false
+        },
+        "platformCopy": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "sourceFactIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 80
+            },
+            "missingInformation": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "maxItems": 80
+            }
+          },
+          "required": [
+            "text",
+            "sourceFactIds",
+            "missingInformation"
+          ],
+          "additionalProperties": false
+        },
+        "customerReplies": {
+          "type": "object",
+          "properties": {
+            "price": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "sourceFactIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 80
+                },
+                "missingInformation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "maxItems": 80
+                }
+              },
+              "required": [
+                "text",
+                "sourceFactIds",
+                "missingInformation"
+              ],
+              "additionalProperties": false
+            },
+            "stock": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "sourceFactIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 80
+                },
+                "missingInformation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "maxItems": 80
+                }
+              },
+              "required": [
+                "text",
+                "sourceFactIds",
+                "missingInformation"
+              ],
+              "additionalProperties": false
+            },
+            "shipping": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "sourceFactIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 80
+                },
+                "missingInformation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "maxItems": 80
+                }
+              },
+              "required": [
+                "text",
+                "sourceFactIds",
+                "missingInformation"
+              ],
+              "additionalProperties": false
+            },
+            "authenticity": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "sourceFactIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 80
+                },
+                "missingInformation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "maxItems": 80
+                }
+              },
+              "required": [
+                "text",
+                "sourceFactIds",
+                "missingInformation"
+              ],
+              "additionalProperties": false
+            },
+            "afterSales": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "sourceFactIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 80
+                },
+                "missingInformation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "maxItems": 80
+                }
+              },
+              "required": [
+                "text",
+                "sourceFactIds",
+                "missingInformation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "price",
+            "stock",
+            "shipping",
+            "authenticity",
+            "afterSales"
+          ],
+          "additionalProperties": false
+        },
+        "compliance": {
+          "type": "object",
+          "properties": {
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "needs_review",
+                "blocked"
+              ]
+            },
+            "assets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "validation": {
+                    "type": "object",
+                    "properties": {
+                      "outcome": {
+                        "type": "string",
+                        "enum": [
+                          "needs_review",
+                          "blocked"
+                        ]
+                      },
+                      "checks": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 100
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "not_assessed"
+                              ]
+                            },
+                            "severity": {
+                              "type": "string",
+                              "enum": [
+                                "error",
+                                "warning"
+                              ]
+                            },
+                            "evidence": {
+                              "type": "string",
+                              "maxLength": 20000
+                            },
+                            "note": {
+                              "type": "string",
+                              "maxLength": 4000
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "status",
+                            "severity",
+                            "evidence",
+                            "note"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 80
+                      },
+                      "warnings": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "maxItems": 80
+                      }
+                    },
+                    "required": [
+                      "outcome",
+                      "checks",
+                      "warnings"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "validation"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 6
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "maxItems": 80
+            }
+          },
+          "required": [
+            "outcome",
+            "assets",
+            "warnings"
+          ],
+          "additionalProperties": false
+        },
+        "tracking": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ready",
+                "needs_configuration"
+              ]
+            },
+            "campaignId": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "url": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "utm": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "medium": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "campaign": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "source",
+                "medium",
+                "campaign"
+              ],
+              "additionalProperties": false
+            },
+            "suggestedEvents": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "maxItems": 80
+            },
+            "missingInformation": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "maxItems": 80
+            }
+          },
+          "required": [
+            "status",
+            "campaignId",
+            "url",
+            "utm",
+            "suggestedEvents",
+            "missingInformation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "brief",
+        "platformCopy",
+        "customerReplies",
+        "compliance",
+        "tracking"
+      ],
+      "additionalProperties": false
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "social_fetch",
+              "brief",
+              "platform_copy",
+              "customer_replies",
+              "compliance",
+              "tracking"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "model",
+              "external_api",
+              "code"
+            ]
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "stage",
+          "kind",
+          "durationMs"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "status",
+    "caption",
+    "platform",
+    "market",
+    "locale",
+    "mode",
+    "socialAnalysis",
+    "provenance",
+    "playbook",
+    "package",
+    "trace"
+  ],
+  "additionalProperties": false
+}

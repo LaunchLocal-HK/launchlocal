@@ -1,0 +1,17 @@
+{
+  "name": "launchlocal-campaign-agent-tools",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs && node --test tests/*.test.mjs",
+    "demo": "node scripts/build.mjs && node examples/demo.mjs",
+    "demo:social": "node scripts/build.mjs && node --env-file-if-exists=.env examples/social-demo.mjs",
+    "schemas": "node scripts/build.mjs && node scripts/export-schemas.mjs",
+    "import:insights": "node scripts/build.mjs && node --env-file-if-exists=.env scripts/import-insights.mjs"
+  }
+}

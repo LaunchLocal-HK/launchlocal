@@ -1,0 +1,5 @@
+platform,source,captured_at,category,text,confidence
+xiaohongshu,synthetic-demo-not-a-real-platform-export,2026-12-28T09:00:00Z,trends,测试观察：可尝试礼物使用场景叙事；不是已验证趋势,low
+xiaohongshu,synthetic-demo-not-a-real-platform-export,2026-12-28T09:00:00Z,hooks,测试开场方向：介绍礼盒包含什么,low
+xiaohongshu,synthetic-demo-not-a-real-platform-export,2026-12-28T09:00:00Z,tone,测试建议：清楚说明事实和限制,low
+xiaohongshu,synthetic-demo-not-a-real-platform-export,2026-12-28T09:00:00Z,customer_questions,测试问题：礼盒里包含哪些物品？,low

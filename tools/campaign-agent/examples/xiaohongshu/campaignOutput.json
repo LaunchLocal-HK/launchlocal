@@ -1,0 +1,793 @@
+{
+  "status": "needs_approval",
+  "caption": "石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
+  "platform": "xiaohongshu",
+  "market": "CN",
+  "locale": "zh-CN",
+  "mode": "fixture",
+  "socialAnalysis": {
+    "available": false,
+    "summary": "",
+    "sources": [],
+    "reason": "No external social analysis provider is configured."
+  },
+  "provenance": {
+    "generation": "fixture",
+    "social": "unavailable"
+  },
+  "playbook": {
+    "id": "xiaohongshu",
+    "version": "0.2.0-source-draft",
+    "status": "draft"
+  },
+  "package": {
+    "brief": {
+      "objective": "介绍礼盒产品（演示建议）",
+      "audienceHypothesis": "有礼物需求的人群（待验证假设）",
+      "contentAngle": "展示礼盒内容",
+      "sourceFactIds": [
+        "product-story"
+      ],
+      "missingInformation": [
+        "平台playbook为草案，现行规则和真实模型质量待验证"
+      ]
+    },
+    "platformCopy": {
+      "text": "石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
+      "sourceFactIds": [
+        "product-story"
+      ],
+      "missingInformation": []
+    },
+    "customerReplies": {
+      "price": {
+        "text": "礼盒款69元，包含梳子、礼盒和寓意卡。",
+        "sourceFactIds": [
+          "product-story"
+        ],
+        "missingInformation": []
+      },
+      "stock": {
+        "text": "",
+        "sourceFactIds": [],
+        "missingInformation": [
+          "商家尚未提供该项资料"
+        ]
+      },
+      "shipping": {
+        "text": "",
+        "sourceFactIds": [],
+        "missingInformation": [
+          "商家尚未提供该项资料"
+        ]
+      },
+      "authenticity": {
+        "text": "",
+        "sourceFactIds": [],
+        "missingInformation": [
+          "商家尚未提供该项资料"
+        ]
+      },
+      "afterSales": {
+        "text": "",
+        "sourceFactIds": [],
+        "missingInformation": [
+          "商家尚未提供该项资料"
+        ]
+      }
+    },
+    "compliance": {
+      "outcome": "blocked",
+      "assets": [
+        {
+          "id": "platformCopy",
+          "validation": {
+            "outcome": "needs_review",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "pass"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "customerReplies.price",
+          "validation": {
+            "outcome": "needs_review",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "pass"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "customerReplies.stock",
+          "validation": {
+            "outcome": "blocked",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "fail"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "customerReplies.shipping",
+          "validation": {
+            "outcome": "blocked",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "fail"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "customerReplies.authenticity",
+          "validation": {
+            "outcome": "blocked",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "fail"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "customerReplies.afterSales",
+          "validation": {
+            "outcome": "blocked",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "fail"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        }
+      ],
+      "warnings": [
+        "Merchant review is required. These checks do not certify legal compliance.",
+        "External social analysis is unavailable; no live trend claims are supported.",
+        "Some product or campaign information is missing; review the missingInformation fields."
+      ]
+    },
+    "tracking": {
+      "status": "ready",
+      "campaignId": "gift_box_demo",
+      "url": "https://example.com/products/comb?variant=gift&utm_source=xiaohongshu&utm_medium=social&utm_campaign=gift_box_demo#details",
+      "utm": {
+        "source": "xiaohongshu",
+        "medium": "social",
+        "campaign": "gift_box_demo"
+      },
+      "suggestedEvents": [
+        "campaign_link_click",
+        "product_view",
+        "purchase"
+      ],
+      "missingInformation": []
+    }
+  },
+  "trace": [
+    {
+      "stage": "brief",
+      "kind": "model",
+      "durationMs": 0
+    },
+    {
+      "stage": "platform_copy",
+      "kind": "model",
+      "durationMs": 1
+    },
+    {
+      "stage": "customer_replies",
+      "kind": "model",
+      "durationMs": 0
+    },
+    {
+      "stage": "compliance",
+      "kind": "model",
+      "durationMs": 1
+    },
+    {
+      "stage": "tracking",
+      "kind": "code",
+      "durationMs": 1
+    }
+  ]
+}

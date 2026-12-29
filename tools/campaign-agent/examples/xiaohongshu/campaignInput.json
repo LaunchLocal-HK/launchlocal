@@ -1,0 +1,10 @@
+{
+  "productStory": "石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
+  "platform": "xiaohongshu",
+  "market": "CN",
+  "locale": "zh-CN",
+  "tracking": {
+    "campaignId": "gift_box_demo",
+    "destinationUrl": "https://example.com/products/comb?variant=gift#details"
+  }
+}
