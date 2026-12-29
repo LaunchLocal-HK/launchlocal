@@ -1,3 +1,4 @@
+import { offlineCampaign } from "@/features/protocol/offline-campaign";
 import { draft } from "@/features/agents/mock";
 import { comb } from "@/lib/comb.fixture";
 import {
@@ -11,7 +12,11 @@ export async function POST(request: Request) {
   const brief = await request.json().catch(() => null);
   if (!isBrief(brief))
     return Response.json({ error: "Invalid demo brief" }, { status: 400 });
-  return Response.json(draft(brief));
+  try {
+    return Response.json(await offlineCampaign(draft(brief), request.signal));
+  } catch {
+    return Response.json({ error: "Offline generation failed" }, { status: 422 });
+  }
 }
 
 // Public demo data only. Never return merchant or session data here.
