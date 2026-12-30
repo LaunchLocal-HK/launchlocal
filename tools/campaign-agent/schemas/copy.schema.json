@@ -2,7 +2,23 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
-    "text": {
+    "hook": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "caption": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "shortVideoScript": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "communityPost": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "landingPageCopy": {
       "type": "string",
       "maxLength": 20000
     },
@@ -21,12 +37,50 @@
         "maxLength": 4000
       },
       "maxItems": 80
+    },
+    "decodedTradeTerms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1
+          },
+          "sourceFactIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "maxItems": 80
+          }
+        },
+        "required": [
+          "term",
+          "explanation",
+          "sourceFactIds"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20
     }
   },
   "required": [
-    "text",
+    "hook",
+    "caption",
+    "shortVideoScript",
+    "communityPost",
+    "landingPageCopy",
     "sourceFactIds",
-    "missingInformation"
+    "missingInformation",
+    "decodedTradeTerms"
   ],
   "additionalProperties": false
 }

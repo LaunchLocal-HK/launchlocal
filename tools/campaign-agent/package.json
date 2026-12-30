@@ -12,6 +12,8 @@
     "demo": "node scripts/build.mjs && node examples/demo.mjs",
     "demo:social": "node scripts/build.mjs && node --env-file-if-exists=.env examples/social-demo.mjs",
     "schemas": "node scripts/build.mjs && node scripts/export-schemas.mjs",
-    "import:insights": "node scripts/build.mjs && node --env-file-if-exists=.env scripts/import-insights.mjs"
+    "import:insights": "node scripts/build.mjs && node --env-file-if-exists=.env scripts/import-insights.mjs",
+    "demo:ab": "node scripts/build.mjs && node examples/ab-demo.mjs",
+    "demo:independent": "node scripts/build.mjs && node examples/independent-demo.mjs"
   }
 }

@@ -3,6 +3,10 @@
   "platform": "xiaohongshu",
   "market": "CN",
   "locale": "zh-CN",
+  "outputProfile": "complete",
+  "brandTone": "亲切、具体，不虚构使用经历",
+  "claimsToAvoid": ["保证防脱发", "大师全手工制作"],
+  "campaignGoal": "帮助商家准备木梳礼盒的营销素材",
   "tracking": {
     "campaignId": "gift_box_demo",
     "destinationUrl": "https://example.com/products/comb?variant=gift#details"

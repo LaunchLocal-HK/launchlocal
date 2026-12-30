@@ -12,6 +12,35 @@
       "type": "string",
       "maxLength": 20000
     },
+    "outputProfile": {
+      "type": "string",
+      "enum": [
+        "legacy",
+        "complete"
+      ]
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "angle": {
+          "type": "string",
+          "maxLength": 1000,
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "angle"
+      ],
+      "additionalProperties": false
+    },
     "platform": {
       "type": "string",
       "maxLength": 80
@@ -256,7 +285,23 @@
         "platformCopy": {
           "type": "object",
           "properties": {
-            "text": {
+            "hook": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "caption": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "shortVideoScript": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "communityPost": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "landingPageCopy": {
               "type": "string",
               "maxLength": 20000
             },
@@ -275,12 +320,55 @@
                 "maxLength": 4000
               },
               "maxItems": 80
+            },
+            "decodedTradeTerms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "term": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "maxLength": 4000,
+                    "minLength": 1
+                  },
+                  "sourceFactIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "maxItems": 80
+                  }
+                },
+                "required": [
+                  "term",
+                  "explanation",
+                  "sourceFactIds"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 20
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000
             }
           },
           "required": [
-            "text",
+            "hook",
+            "caption",
+            "shortVideoScript",
+            "communityPost",
+            "landingPageCopy",
             "sourceFactIds",
-            "missingInformation"
+            "missingInformation",
+            "decodedTradeTerms",
+            "text"
           ],
           "additionalProperties": false
         },
@@ -548,7 +636,7 @@
                 ],
                 "additionalProperties": false
               },
-              "maxItems": 6
+              "maxItems": 30
             },
             "warnings": {
               "type": "array",
@@ -557,12 +645,112 @@
                 "maxLength": 4000
               },
               "maxItems": 80
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "assetId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "rule": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "riskLevel": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high_requires_native_review"
+                    ]
+                  },
+                  "safeRewrite": {
+                    "type": "string",
+                    "maxLength": 20000
+                  },
+                  "sourceFactIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "maxItems": 80
+                  },
+                  "rewriteStatus": {
+                    "type": "string",
+                    "enum": [
+                      "not_provided",
+                      "needs_review",
+                      "blocked"
+                    ]
+                  },
+                  "rewriteChecks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pass",
+                            "fail",
+                            "not_assessed"
+                          ]
+                        },
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "error",
+                            "warning"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "string",
+                          "maxLength": 20000
+                        },
+                        "note": {
+                          "type": "string",
+                          "maxLength": 4000
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "status",
+                        "severity",
+                        "evidence",
+                        "note"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 80
+                  }
+                },
+                "required": [
+                  "assetId",
+                  "rule",
+                  "riskLevel",
+                  "safeRewrite",
+                  "sourceFactIds",
+                  "rewriteStatus",
+                  "rewriteChecks"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 3000
             }
           },
           "required": [
             "outcome",
             "assets",
-            "warnings"
+            "warnings",
+            "flags"
           ],
           "additionalProperties": false
         },
@@ -622,6 +810,26 @@
                 "maxLength": 4000
               },
               "maxItems": 80
+            },
+            "uniqueUrl": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "qrCode": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "promoCode": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "dmKeyword": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "utmUrl": {
+              "type": "string",
+              "maxLength": 20000
             }
           },
           "required": [
@@ -630,7 +838,12 @@
             "url",
             "utm",
             "suggestedEvents",
-            "missingInformation"
+            "missingInformation",
+            "uniqueUrl",
+            "qrCode",
+            "promoCode",
+            "dmKeyword",
+            "utmUrl"
           ],
           "additionalProperties": false
         }
@@ -686,6 +899,7 @@
   "required": [
     "status",
     "caption",
+    "outputProfile",
     "platform",
     "market",
     "locale",

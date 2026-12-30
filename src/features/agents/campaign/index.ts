@@ -1,5 +1,5 @@
-export type { CampaignInput, Fact, TrackingInput } from './campaignInput.js';
-export type { CampaignOutput, CampaignPackage } from './campaignOutput.js';
+export type { CampaignInput, CampaignVariant, Fact, TrackingInput, AssignedTrackingAssets } from './campaignInput.js';
+export type { CampaignOutput, CampaignPackage, PlatformContent, PlatformCopy } from './campaignOutput.js';
 export type { LLMProvider, SocialAnalysisProvider, Playbook } from './types.js';
 export { runCampaign, type CampaignDependencies } from './workflow.js';
 export { createCampaignPost } from './http.js';

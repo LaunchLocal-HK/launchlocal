@@ -2,17 +2,17 @@ import { AgentError } from './errors.js';
 import { normalizeInput } from './input.js';
 import { loadPlaybook } from '../playbooks/loader.js';
 import { assertSchema, readAudit } from './schemas.js';
-import { validateText } from './validation.js';
+import { checkAsset, buildComplianceFlags, type AssetAudit } from './compliance.js';
 import { readInsights } from './insights.js';
 import { buildGenerationContext } from './context.js';
-import type { Audit, JsonSchema, LLMProvider, ModelStage, Playbook } from './types.js';
+import type { JsonSchema, LLMProvider, ModelStage, Playbook } from './types.js';
 import { playbooks } from '../playbooks/index.js';
 import { prompts } from './prompts.js';
-import { campaignInputSchema, campaignOutputSchema, socialAnalysisSchema, briefSchema, copyAssetSchema, repliesSchema, complianceAuditSchema } from './schemas.js';
+import { campaignInputSchema, campaignOutputSchema, socialAnalysisSchema, briefSchema, copyAssetSchema, platformContentSchema, repliesSchema, complianceAuditSchema } from './schemas.js';
 import { buildTracking, validateTracking } from './tracking.js';
 import type { CampaignInput } from './campaignInput.js';
 import type { SocialAnalysisProvider } from './types.js';
-import { replyTopics, type CampaignPackage, type CopyAsset, type CustomerReplies,
+import { contentFields, replyTopics, type CampaignPackage, type CopyAsset, type PlatformContent, type PlatformCopy, type CustomerReplies,
   type CampaignOutput, type SocialAnalysis, type StructuredBrief } from './campaignOutput.js';
 
 export type CampaignDependencies = {
@@ -118,7 +118,17 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
     return structuredClone(value);
   }
   const brief = state.brief = await model('brief', briefSchema, value => facts(value as StructuredBrief, 'brief'));
-  const platformCopy = state.platformCopy = await model('platform_copy', copyAssetSchema, value => facts(value as CopyAsset, 'platform_copy'));
+  const platformCopy: PlatformCopy = state.platformCopy = input.outputProfile === 'complete'
+    ? await model('platform_copy', platformContentSchema, value => {
+      const content = facts(value as PlatformContent, 'platform_copy');
+      for (const term of content.decodedTradeTerms) facts(term, 'platform_copy');
+      return { ...content, text: content.caption };
+    })
+    : await model('platform_copy', copyAssetSchema, value => {
+      const copy = facts(value as CopyAsset, 'platform_copy');
+      return { ...copy, caption: copy.text, hook: '', shortVideoScript: '', communityPost: '', landingPageCopy: '', decodedTradeTerms: [],
+        missingInformation: [...copy.missingInformation, 'Legacy output profile: additional campaign assets were not requested.'] };
+    });
   const customerReplies = state.customerReplies = await model('customer_replies', repliesSchema, value => {
     const replies = value as CustomerReplies;
     for (const topic of replyTopics) facts(replies[topic], 'customer_replies');
@@ -126,24 +136,39 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
   });
   const assets = [
     { id: 'platformCopy', text: platformCopy.text },
+    ...(input.outputProfile === 'complete' ? [
+      ...contentFields.filter(field => field !== 'caption').map(field => ({ id: `platformCopy.${field}`, text: platformCopy[field] })),
+      ...platformCopy.decodedTradeTerms.map((term, i) => ({ id: `platformCopy.decodedTradeTerms.${i}`, text: `${term.term}：${term.explanation}` }))
+    ] : []),
     ...replyTopics.map(topic => ({ id: `customerReplies.${topic}`, text: customerReplies[topic].text }))
   ];
-  const audit = deps.llmJudge === false ? [] : await model('compliance', complianceAuditSchema, value => {
-    const rows = (value as { assets: { id: string; audit: Audit }[] }).assets;
+  const deterministicChecks = assets.map(asset => ({ id: asset.id, validation: checkAsset(asset.text, book, input.claimsToAvoid) }));
+  const audit: AssetAudit[] = deps.llmJudge === false ? [] : await model('compliance', complianceAuditSchema, value => {
+    const rows = (value as { assets: AssetAudit[] }).assets;
     if (new Set(rows.map(row => row.id)).size !== rows.length || rows.some(row => !assets.some(asset => asset.id === row.id)))
       throw new AgentError('INVALID_MODEL_OUTPUT', 'Compliance returned duplicate or unknown asset IDs.', 502, 'compliance');
-    return rows.map(row => ({ id: row.id, audit: readAudit(row.audit) }));
-  }, { assets, checklist: book.checklist.filter(rule => rule.enabled && rule.configured && rule.kind === 'semantic') });
+    for (const row of rows) {
+      const rewrites = row.rewrites ?? [];
+      if (new Set(rewrites.map(rewrite => rewrite.ruleId)).size !== rewrites.length
+        || rewrites.some(rewrite => !deterministicChecks.find(asset => asset.id === row.id)?.validation.checks.some(check => check.id === rewrite.ruleId)))
+        throw new AgentError('INVALID_MODEL_OUTPUT', 'Rewrite references duplicate or unknown rule IDs.', 502, 'compliance');
+      for (const rewrite of rewrites) facts(rewrite, 'compliance');
+    }
+    return rows.map(row => ({ id: row.id, audit: readAudit(row.audit), rewrites: row.rewrites ?? [] }));
+  }, { assets, deterministicChecks, checklist: book.checklist.filter(rule => rule.enabled && rule.configured && rule.kind === 'semantic') });
   const checked = assets.map(asset => ({
     id: asset.id,
-    validation: validateText(asset.text, book, audit.find(row => row.id === asset.id)?.audit ?? { checklistResults: [] })
+    validation: checkAsset(asset.text, book, input.claimsToAvoid, audit.find(row => row.id === asset.id)?.audit)
   }));
   const briefIncomplete = !brief.objective.trim() || !brief.audienceHypothesis.trim() || !brief.contentAngle.trim();
   const compliance = state.compliance = {
     outcome: checked.some(asset => asset.validation.outcome === 'blocked') || briefIncomplete ? 'blocked' as const : 'needs_review' as const,
     assets: checked,
+    flags: buildComplianceFlags(checked, audit, book, input.claimsToAvoid),
     warnings: [
       'Merchant review is required. These checks do not certify legal compliance.',
+      'Suggested rewrites are not applied automatically; semantic checks on rewrites remain unassessed until rerun or human review.',
+      ...(input.outputProfile === 'legacy' ? ['Legacy profile produces caption only; other campaign text slots are empty.'] : []),
       ...(!socialAnalysis.available ? ['External social analysis is unavailable; no live trend claims are supported.'] : []),
       ...(briefIncomplete ? ['Structured brief is incomplete. Missing fields were not invented.'] : []),
       ...(brief.missingInformation.length || platformCopy.missingInformation.length || replyTopics.some(topic => customerReplies[topic].missingInformation.length)
@@ -152,10 +177,11 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
   };
   if (parentSignal?.aborted) throw new AgentError('ABORTED', 'Request cancelled.', 499, 'tracking');
   const started = Date.now();
-  const trackingAssets = state.tracking = buildTracking(input.platform, trackingInput);
+  const trackingAssets = state.tracking = buildTracking(input.platform, trackingInput, input.variant?.version);
   trace.push({ stage: 'tracking', kind: 'code', durationMs: Date.now() - started });
   const output: CampaignOutput = {
     status: 'needs_approval', caption: platformCopy.text, platform: input.platform, market: input.market, locale: input.locale,
+    outputProfile: input.outputProfile, ...(input.variant ? { variant: input.variant } : {}),
     mode: deps.llm.mode === 'fixture' || social?.mode === 'fixture' ? 'fixture' : 'live',
     socialAnalysis, provenance: { generation: deps.llm.mode, social: social?.mode ?? 'unavailable' },
     playbook: { id: book.id, version: book.version, status: book.status },

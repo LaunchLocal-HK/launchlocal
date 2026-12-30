@@ -1,9 +1,10 @@
 {
   "status": "needs_approval",
-  "caption": "石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
+  "caption": "看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
   "platform": "xiaohongshu",
   "market": "CN",
   "locale": "zh-CN",
+  "outputProfile": "complete",
   "mode": "fixture",
   "socialAnalysis": {
     "available": false,
@@ -17,12 +18,12 @@
   },
   "playbook": {
     "id": "xiaohongshu",
-    "version": "0.2.0-source-draft",
+    "version": "0.3.1-source-draft",
     "status": "draft"
   },
   "package": {
     "brief": {
-      "objective": "介绍礼盒产品（演示建议）",
+      "objective": "帮助商家准备木梳礼盒的营销素材",
       "audienceHypothesis": "有礼物需求的人群（待验证假设）",
       "contentAngle": "展示礼盒内容",
       "sourceFactIds": [
@@ -33,11 +34,19 @@
       ]
     },
     "platformCopy": {
-      "text": "石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
+      "hook": "看看这款木梳礼盒包含什么",
+      "caption": "看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
+      "shortVideoScript": "镜头建议：展示商品与礼盒。口播：看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
+      "communityPost": "看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。 想了解哪项已确认的商品信息？",
+      "landingPageCopy": "商品介绍：石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。\n本版介绍重点：礼盒内容。配送、库存和售后待商家补充。",
+      "decodedTradeTerms": [],
       "sourceFactIds": [
         "product-story"
       ],
-      "missingInformation": []
+      "missingInformation": [
+        "库存、配送、售后未提供；术语无可用依据，未生成解释"
+      ],
+      "text": "看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。"
     },
     "customerReplies": {
       "price": {
@@ -181,6 +190,481 @@
                 "evidence": "",
                 "note": "Missing or duplicate semantic audit result.",
                 "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "platformCopy.hook",
+          "validation": {
+            "outcome": "needs_review",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "pass"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "platformCopy.shortVideoScript",
+          "validation": {
+            "outcome": "needs_review",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "pass"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "platformCopy.communityPost",
+          "validation": {
+            "outcome": "needs_review",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "pass"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
+              }
+            ],
+            "warnings": [
+              "Playbook is a draft: platform-specific quality has not been established.",
+              "Some checklist items were not assessed; human review is required."
+            ]
+          }
+        },
+        {
+          "id": "platformCopy.landingPageCopy",
+          "validation": {
+            "outcome": "needs_review",
+            "checks": [
+              {
+                "id": "text_present",
+                "severity": "error",
+                "evidence": "",
+                "note": "Presence check only; missing text was not filled.",
+                "status": "pass"
+              },
+              {
+                "id": "length",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Rule is not configured.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "restricted_wording",
+                "severity": "warning",
+                "evidence": "",
+                "note": "No configured term matched.",
+                "status": "pass"
+              },
+              {
+                "id": "native_tone",
+                "severity": "warning",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "fact_consistency",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "claims_evidence",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "absolute_and_health_claims",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "price_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "advertising_disclosure",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "citation_and_metrics",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "faq_boundaries",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "unresolved_placeholders",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_real_experience",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "xhs_title_and_promotion",
+                "severity": "error",
+                "evidence": "",
+                "note": "Missing or duplicate semantic audit result.",
+                "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
               }
             ],
             "warnings": [
@@ -291,6 +775,13 @@
                 "evidence": "",
                 "note": "Missing or duplicate semantic audit result.",
                 "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
               }
             ],
             "warnings": [
@@ -401,6 +892,13 @@
                 "evidence": "",
                 "note": "Missing or duplicate semantic audit result.",
                 "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
               }
             ],
             "warnings": [
@@ -511,6 +1009,13 @@
                 "evidence": "",
                 "note": "Missing or duplicate semantic audit result.",
                 "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
               }
             ],
             "warnings": [
@@ -621,6 +1126,13 @@
                 "evidence": "",
                 "note": "Missing or duplicate semantic audit result.",
                 "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
               }
             ],
             "warnings": [
@@ -731,6 +1243,13 @@
                 "evidence": "",
                 "note": "Missing or duplicate semantic audit result.",
                 "status": "not_assessed"
+              },
+              {
+                "id": "merchant_claims_to_avoid",
+                "status": "pass",
+                "severity": "error",
+                "evidence": "",
+                "note": "No merchant-prohibited wording matched."
               }
             ],
             "warnings": [
@@ -740,8 +1259,1127 @@
           }
         }
       ],
+      "flags": [
+        {
+          "assetId": "platformCopy",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.hook",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.shortVideoScript",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.communityPost",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "platformCopy.landingPageCopy",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.price",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "text_present",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.stock",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "text_present",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.shipping",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "text_present",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.authenticity",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "text_present",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "length",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "native_tone",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "fact_consistency",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "claims_evidence",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "absolute_and_health_claims",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "price_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "advertising_disclosure",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "citation_and_metrics",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "faq_boundaries",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "unresolved_placeholders",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "xhs_real_experience",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        },
+        {
+          "assetId": "customerReplies.afterSales",
+          "rule": "xhs_title_and_promotion",
+          "riskLevel": "high_requires_native_review",
+          "safeRewrite": "",
+          "sourceFactIds": [],
+          "rewriteStatus": "not_provided",
+          "rewriteChecks": []
+        }
+      ],
       "warnings": [
         "Merchant review is required. These checks do not certify legal compliance.",
+        "Suggested rewrites are not applied automatically; semantic checks on rewrites remain unassessed until rerun or human review.",
         "External social analysis is unavailable; no live trend claims are supported.",
         "Some product or campaign information is missing; review the missingInformation fields."
       ]
@@ -755,6 +2393,11 @@
         "medium": "social",
         "campaign": "gift_box_demo"
       },
+      "uniqueUrl": "https://example.com/products/comb?variant=gift&utm_source=xiaohongshu&utm_medium=social&utm_campaign=gift_box_demo#details",
+      "qrCode": "https://example.com/products/comb?variant=gift&utm_source=xiaohongshu&utm_medium=social&utm_campaign=gift_box_demo#details",
+      "promoCode": "gift_box_demo",
+      "dmKeyword": "咨询-gift_box_demo",
+      "utmUrl": "https://example.com/products/comb?variant=gift&utm_source=xiaohongshu&utm_medium=social&utm_campaign=gift_box_demo#details",
       "suggestedEvents": [
         "campaign_link_click",
         "product_view",
@@ -787,7 +2430,7 @@
     {
       "stage": "tracking",
       "kind": "code",
-      "durationMs": 1
+      "durationMs": 0
     }
   ]
 }

@@ -115,7 +115,7 @@ test('playbook loader fills absent fields without discarding configured rules or
   const book = loadPlaybook('test', { test: {} });
   assert.equal(book.defaultMarket, 'CN'); assert.equal(book.status, 'draft'); assert.ok(book.checklist.length);
   const existing = loadPlaybook('xiaohongshu');
-  assert.equal(existing.version, '0.2.0-source-draft'); assert.equal(existing.checklist.length, 14);
+  assert.equal(existing.version, '0.3.1-source-draft'); assert.equal(existing.checklist.length, 14);
   assert.throws(() => loadPlaybook('test', { test: { status: 'ready' } }), { code: 'INVALID_PLAYBOOK' });
 });
 

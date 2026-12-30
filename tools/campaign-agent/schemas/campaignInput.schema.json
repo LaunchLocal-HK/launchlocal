@@ -59,11 +59,93 @@
         "destinationUrl": {
           "type": "string",
           "maxLength": 2000
+        },
+        "codePrefix": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "assets": {
+          "type": "object",
+          "properties": {
+            "uniqueUrl": {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 1
+            },
+            "qrCode": {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 1
+            },
+            "promoCode": {
+              "type": "string",
+              "maxLength": 160,
+              "minLength": 1
+            },
+            "dmKeyword": {
+              "type": "string",
+              "maxLength": 180,
+              "minLength": 1
+            }
+          },
+          "required": [
+            "uniqueUrl",
+            "qrCode",
+            "promoCode",
+            "dmKeyword"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
         "campaignId",
         "destinationUrl"
+      ],
+      "additionalProperties": false
+    },
+    "outputProfile": {
+      "type": "string",
+      "enum": [
+        "legacy",
+        "complete"
+      ]
+    },
+    "brandTone": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "claimsToAvoid": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "maxItems": 80
+    },
+    "campaignGoal": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "angle": {
+          "type": "string",
+          "maxLength": 1000,
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "angle"
       ],
       "additionalProperties": false
     }

@@ -1,74 +1,48 @@
 # campaignInput / campaignOutput
 
-主目录现在只有一套公开输入输出：文件采用campaignInput.ts、campaignOutput.ts，类型采用CampaignInput、CampaignOutput。原AgentInput/AgentOutput、PackageInput/PackageOutput及旧schema都已归档，不再出现在运行时代码中。通用类型在types.ts，不再依赖原项目Brief的reference副本。
+文件名采用campaignInput.ts、campaignOutput.ts，类型采用CampaignInput、CampaignOutput。它们是内部五部分工作流接口，不直接等于团队src/lib/contracts.ts。共享契约来自[PR #5](https://github.com/LaunchLocal-HK/launchlocal/pull/5)，网站适配工作见[PR #12](https://github.com/LaunchLocal-HK/launchlocal/pull/12)。
 
-## 输入 CampaignInput
+## 输入
 
-定义：[campaignInput.ts](../../../src/features/agents/campaign/campaignInput.ts)。JSON约束：[campaignInput.schema.json](../schemas/campaignInput.schema.json)。
-
-| 字段 | 当前要求 |
+| 字段 | 要求 |
 | --- | --- |
 | productStory | 必填，1–300字符，不可全空白 |
 | platform | 必填，xiaohongshu / douyin / kuaishou |
-| market | 可选，默认来自playbook，当前为CN |
-| locale | 可选，默认来自playbook，当前为zh-CN |
-| productFacts | 可选，最多80条{id,text}；ID唯一，product-story由程序保留 |
-| tracking | 可选；若提供则需campaignId和destinationUrl |
+| market / locale | 可选，默认取playbook |
+| productFacts | 最多80条{id,text}；ID唯一；product-story由程序从商品故事创建 |
+| outputProfile | 可选；legacy兼容旧Provider（默认），complete启用完整素材组 |
+| campaignGoal / brandTone | 可选，传入活动目标和品牌语气 |
+| claimsToAvoid | 可选，商家禁用说法；空白项拒绝；程序逐资产检查 |
+| variant | 可选，{version:'A'或'B',angle:非空角度}；缺省为单版本 |
+| tracking | 可选；{campaignId,destinationUrl,codePrefix?,assets?} |
 
-商品价格、库存、配送、售后目前在商家事实文字中表达，没有结构化SKU/金额锁定。禁止为缺项补造事实。campaignId只允许1–100个字母/数字/下划线/短横线，目标地址必须是无用户名密码的绝对HTTPS地址；程序不访问地址，也不检查实际商品页面是否存在。
+campaignId只允许1–100个字母/数字/下划线/短横线，codePrefix允许1–40个同类字符。目标URL必须是无用户名密码的绝对HTTPS地址；程序不访问目标页，不证明它可用。价格等事实仍需来自商家输入，输入无独立SKU或价格字段。未知字段被Schema拒绝。
 
-旧targetMarket=XHS/TW输入兼容路径已随旧流程移到备用目录。当前必须提供platform，地区用market；不把平台当地区。未知字段被schema拒绝，不会悄悄忽略。团队共享契约的新targetMarket含义不同，不能未经适配直接传入。
+可选`tracking.assets`由Runtime传入完整四项`{uniqueUrl,qrCode,promoCode,dmKeyword}`。四项原样返回，`tracking.url`等于传入的uniqueUrl；不添加A/B后缀、不改写为UTM链接。URL必须为无凭据HTTPS，qrCode必须等于uniqueUrl，两个标识不得全空白。缺项或非法值拒绝，不偷偷重新生成。独立`utmUrl`根据destinationUrl生成；不传assets保留原有生成方式。此字段应由可信适配层分配；Agent不验证资产是否真实注册、也不能代替Mark的campaign/version归属校验。见[追踪兼容说明](TRACKING_COMPATIBILITY.md)。
 
-## 输出 CampaignOutput
+## 输出
 
-定义：[campaignOutput.ts](../../../src/features/agents/campaign/campaignOutput.ts)。JSON约束：[campaignOutput.schema.json](../schemas/campaignOutput.schema.json)。
-
-| 字段 | 内容与来源 |
+| 字段 | 内容 |
 | --- | --- |
-| status | 程序固定needs_approval，不代表已批准 |
-| caption | platformCopy.text的便利镜像，保留现有新版返回方式 |
-| platform / market / locale | 规范化后的输入上下文 |
-| mode / provenance | 生成与社媒适配器fixture/live标识；任一fixture则总体fixture |
-| socialAnalysis | 社媒结果/来源，未配置时available=false；新增可选insights，兼容原有字段 |
-| playbook | 本次规则的id/version/status |
-| package.brief | 目标、受众假设、角度、事实ID、missingInformation |
-| package.platformCopy | 一段平台文案、事实ID、missingInformation |
-| package.customerReplies | price/stock/shipping/authenticity/afterSales，每项含正文、事实ID和缺失项 |
-| package.compliance | needs_review/blocked、逐资产checks和warnings |
-| package.tracking | UTM链接、活动ID、配置状态、建议事件和缺失项 |
-| trace | 已完成阶段的名称、执行类型和耗时 |
+| status | 固定needs_approval；不自动批准或发布 |
+| outputProfile / variant | 本次模式和可选版本方向，由程序复制输入 |
+| caption | package.platformCopy.caption的镜像 |
+| platform / market / locale | 规范化上下文 |
+| mode / provenance / socialAnalysis / playbook / trace | fixture/live来源、外部资料可用性、规则版本及阶段记录 |
+| package.brief | 目标、受众假设、内容角度、事实ID、缺失信息 |
+| package.platformCopy | hook/caption/shortVideoScript/communityPost/landingPageCopy、相关术语及事实引用；text保留为caption别名 |
+| package.customerReplies | 价格、库存、配送、真伪、售后五类；每项text、sourceFactIds、missingInformation |
+| package.compliance | needs_review/blocked、逐资产checks、warnings、flags与待审核改写建议 |
+| package.tracking | 原始追踪资产、独立utmUrl、UTM元数据、QR载荷、归因码、DM关键词、事件建议和配置状态 |
 
-逐条CheckResult含id/status/severity/evidence/note；状态为pass/fail/not_assessed。每条语义结论有对应资产内的连续原句证据才可认定pass/fail，缺证据为not_assessed。没有独立“自动批准”结论。
+complete模型阶段必须返回全部槽位；缺少键会失败，空白文字会被审核阻挡。无相关术语时允许[]。legacy模型仍返回旧CopyAsset，其caption映射到新结构，其他素材为空并注明未生成。单次工作流只返回一个平台、一个版本的package。
 
-本次移除了旧caption专用coverage观察机制；当前审核返回不再有空coverage/missing数组，业务资料缺失继续保存在brief、文案、客服、tracking的missingInformation中。四个生成/审核阶段的schema是brief、copy、replies、compliance-audit，另有social-analysis和新增social-insights，共8份导出schema（含输入输出）。最终组装的CampaignOutput同样执行Schema校验。
+模型不能生成状态或追踪资产。程序预检在judge之前执行，新文案和术语均进入审核。改写不自动替换原文、不自动清除阻挡；没有依据的safeRewrite为空，需网站集成层支持待修改状态。
 
-`socialAnalysis.insights` 的固定字段为source、captured_at、available、trends、hooks、tone、customer_questions、competitor_positioning、confidence。缺数据时available=false、内容数组清空，不补造趋势。独立SellerApproval与本地memory不改变CampaignOutput.status，详见 [Provider预留说明](PROVIDER_SLOTS.md)。
+## Schema与Provider
 
-## 与团队main共享契约的差异
+schemas/包含8份导出：campaignInput、campaignOutput、brief、copy（complete素材组）、replies、compliance-audit、social-analysis、social-insights。阶段请求自带responseSchema，旧Provider兼容模式使用copyAssetSchema。不要把complete的copy.schema.json用于legacy响应。
 
-名称统一不代表接口已经兼容。以下对照基于上一轮读取的 [main/src/lib/contracts.ts](https://github.com/LaunchLocal-HK/launchlocal/blob/main/src/lib/contracts.ts)，本次没有重新拉取或修改团队仓库。
+运行时使用本项目轻量Schema子集校验器，另检查事实ID、审核证据和URL。事实ID存在不等于事实真实；Schema通过不等于合规通过。模型transport、供应商结构化输出和外部HTTP目前仍未连接。阶段错误按现有结构化HTTP错误路径返回，不伪装成fixture成功。
 
-| 团队契约 | 当前本地契约 | 待做 |
-| --- | --- | --- |
-| channel: XHS/DOUYIN/KUAISHOU | platform的小写平台名 | 映射 |
-| targetMarket / language | market / locale | 映射 |
-| productFacts: string[] | {id,text}[] | 分配稳定ID或扩展契约 |
-| price / brandTone / claimsToAvoid | 暂无同名输入字段 | 确定结构化事实与逐请求约束处理 |
-| trendBriefId | 通过服务端social适配器取分析 | 定义ID检索与无资料状态 |
-| trackingCodePrefix | tracking.campaignId和destinationUrl | 定义编号分配、地址来源，不能用前缀替代完整资产 |
-| 多个文案槽位 | 一段platformCopy.text | 确认P1实际必需的hook/脚本/社区帖/落地页范围 |
-| 四类dmReplyTemplates字符串 | 五类customerReplies对象 | 映射正文并保留缺失项/售后 |
-| complianceFlags及safeRewrite | 逐条检查，没有自动改写 | 对齐风险、证据、未评估和阻挡状态 |
-| QR/promoCode/dmKeyword | 目前只实现UTM与事件建议 | 后续追踪模块扩展；不让模型编造 |
-| AgentStatus多状态 | 成功固定needs_approval，失败为HTTP错误；本地Demo独立记录审批 | 未实现团队运行状态映射及服务端审批集成 |
-| 无独立brief/来源模式字段 | 本地具备 | 商定扩展共享契约或运行结果包装 |
-
-在完成适配前，不要将当前CampaignInput当作团队src/lib/contracts.ts的同名类型直接互换，也不要仅写类型别名绕过字段差异。
-
-## 接模型
-
-服务端通过createProvider实现一个LLMProvider，complete接收stage/system/payload/responseSchema/signal并返回解析后的JSON。四个stage共用一个模型即可；不需要五个模型账号。未配置默认503；真实SDK拒绝、截断、限流需转成异常，不能用fixture替代成功。
-
-外部SocialAnalysisProvider可选，analyze接收规范化input和signal。新增InsightsProvider扩展该接口，支持get_insights(platform, query, signal?)；文件分析可将来源与时间放在insights中，原sources保留兼容。读取失败、无数据或超时降级为available=false，取消请求仍终止。结构校验不证明来源真实性或新鲜度。
-
-OpenAI与外部HTTP目前仅为预留接口；未连接真实服务。`generate_package` 是现有阶段请求的校验/重试封装，不是第二套整包工作流；整包入口仍为runCampaign。模型名、额度及供应商原生response_format能力待后续接入验证。
+共享契约的channel/targetMarket/language仍需映射为platform/market/locale；string[]事实需分配ID，price转为商家事实，trendBriefId由外部分析层解析。AgentStatus生命周期归Runtime管理。详细代码调用、A/B、兼容边界和改动清单见[完整输出与A/B说明](PACKAGE_COMPLETION_AB.md)。
