@@ -1,5 +1,7 @@
 # LaunchLocal
 
+**Team guide** · [English](docs/LaunchLocal-User-Guide.md) · [简体中文](docs/LaunchLocal-User-Guide.zh-CN.md)
+
 Campaign studio for Hong Kong micro-sellers. Use Node 24 and npm.
 
 ```sh
