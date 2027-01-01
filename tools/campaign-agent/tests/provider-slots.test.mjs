@@ -115,7 +115,7 @@ test('playbook loader fills absent fields without discarding configured rules or
   const book = loadPlaybook('test', { test: {} });
   assert.equal(book.defaultMarket, 'CN'); assert.equal(book.status, 'draft'); assert.ok(book.checklist.length);
   const existing = loadPlaybook('xiaohongshu');
-  assert.equal(existing.version, '0.2.0-source-draft'); assert.equal(existing.checklist.length, 14);
+  assert.equal(existing.version, '0.3.1-source-draft'); assert.equal(existing.checklist.length, 14);
   assert.throws(() => loadPlaybook('test', { test: { status: 'ready' } }), { code: 'INVALID_PLAYBOOK' });
 });
 
@@ -124,10 +124,10 @@ test('rules-only compliance skips LLM judge and marks semantics unassessed', asy
   const output = await runCampaign(campaignInput, { llm, llmJudge: false });
   assert.deepEqual(llm.calls.map(call => call.stage), ['brief', 'platform_copy', 'customer_replies']);
   assert.equal(output.package.compliance.assets[0].validation.checks.find(row => row.id === 'fact_consistency').status, 'not_assessed');
-  assert.equal(output.package.compliance.outcome, 'blocked');
+  assert.equal(output.package.compliance.outcome, 'needs_review');
 });
 
-test('local results memory records pending decisions and refuses approving blocked output', async () => {
+test('local results memory records pending decisions and refuses approving unresolved replies', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'launchlocal-memory-'));
   const memory = createResultsMemory(directory);
   const output = await runCampaign(campaignInput, { llm: fixtureProvider() });

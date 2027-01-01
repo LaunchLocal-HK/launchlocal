@@ -8,6 +8,7 @@ export function assertSchema(value: unknown, schema: JsonSchema, path = '$'): vo
   if (schema.enum && !schema.enum.includes(value)) fail();
   if (schema.type === 'string') {
     if (typeof value !== 'string') return fail();
+    if (schema.pattern && !new RegExp(schema.pattern, 'u').test(value)) fail();
     if (value.length < (schema.minLength ?? 0) || value.length > (schema.maxLength ?? Infinity)) fail();
   } else if (schema.type === 'boolean') {
     if (typeof value !== 'boolean') fail();

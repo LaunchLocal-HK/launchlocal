@@ -1,46 +1,33 @@
-# Campaign Agent 配套资料与离线测试
+# Campaign Agent output update
 
-本目录配合仓库 [campaign源码](../../src/features/agents/campaign/) 和 [playbooks源码](../../src/features/agents/playbooks/) 使用，不复制核心源码。依赖 PR #9 的23个TS文件；后续源码变化时需同步复核测试及导出Schema。
+This update covers the five-part campaign package, complete copy assets, compliance checks, A/B direction, tracking compatibility and draft playbook source coverage. It does not add social-data acquisition, analysis pipelines or OpenAI integration.
 
-## 内容
+Core sources: [campaign](../../src/features/agents/campaign/) and [playbooks](../../src/features/agents/playbooks/). The existing LLMProvider remains an injected dependency; fixture tests do not call a real model. Previously delivered provider placeholders and local tools remain unchanged.
 
-| 目录 | 内容 |
-| --- | --- |
-| [docs/CONTRACTS.md](docs/CONTRACTS.md) | Agent输入输出与团队共享契约差异，尚未完成转换层 |
-| [docs/PROVIDER_SLOTS.md](docs/PROVIDER_SLOTS.md) | API占位接口、校验、降级、审批和Memory边界 |
-| [docs/playbooks/](docs/playbooks/) | 三平台规则文档，所有规则配置仍为draft |
-| [schemas/](schemas/) | 8份导出JSON Schema，定义源在campaign/schemas.ts及insights.ts |
-| [examples/xiaohongshu/](examples/xiaohongshu/) | 同一木梳fixture的输入、完整输出、摘要和固定响应 |
-| [examples/social/](examples/social/) | 合成CSV和无数据JSON，非真实平台导出 |
-| tests/ | 40项模块测试，不调用真实模型或社媒API |
-| scripts/ | 编译Agent源码、导出Schema、导入分析文件及本地结果记录 |
+Use `outputProfile: 'complete'` for hook, caption, video script, community post, landing-page copy and relevant trade-term explanations. Omitted profile retains legacy behavior. Social evidence is optional; absence of evidence is not converted into claimed trends or frequent customer questions.
 
-## 运行
+## Run
 
-Node 24。先在团队仓库根目录执行 npm ci，然后：
+Use Node 24 and the team's installed TypeScript. At repository root, install its existing dependencies, then:
 
 ```sh
-cd tools/campaign-agent
-npm run typecheck
-npm test
-npm run demo
-npm run demo:social
-npm run schemas
-npm run import:insights -- examples/social/trial-export.fixture.csv xiaohongshu .local/imported-insights.json
+npm --prefix tools/campaign-agent run typecheck
+npm --prefix tools/campaign-agent test
+npm --prefix tools/campaign-agent run demo:independent
+npm --prefix tools/campaign-agent run demo:ab
+npm --prefix tools/campaign-agent run schemas
 ```
 
-也可从仓库根目录执行 npm --prefix tools/campaign-agent test。工具复用仓库安装的TypeScript，不需要在此目录再次安装依赖。TYPESCRIPT_CLI可指向本机已有编译器，便于离线验证。
+The independent demo uses the handwritten wooden-comb fixture to exercise three platforms × A/B with no social provider. Outputs under `.local/` must not be committed. Missing stock, shipping or after-sales facts remain missing and can block approval. This is structural verification, not real model output or proof of platform copy quality.
 
-独立tsconfig仅编译已提交的campaign与playbooks，输出到本目录dist/；不编译或清理网站产物。这里的package.json、tsconfig.json属于配套工具，不替换团队根目录配置。
+Preserve repository build scripts and tsconfig, including PR #12's Next.js compatibility changes if merged. Root website build/typecheck and integration checks must be run on the actual PR branch; module checks alone do not establish website compatibility.
 
-上述模块检查不代替团队根目录的 npm run build 和 npm run typecheck，也没有自动接入CI。若希望PR自动执行这40项测试，需在后续CI改动中显式添加命令。
+## Review
 
-## 示例及配置边界
+- [Submission scope](docs/OUTPUT_ONLY_SCOPE.md)
+- [Input/output contract](docs/CONTRACTS.md)
+- [Complete package and A/B](docs/PACKAGE_COMPLETION_AB.md)
+- [Tracking compatibility](docs/TRACKING_COMPATIBILITY.md)
+- [Playbook source coverage](docs/playbooks/SOURCE_COVERAGE.md)
 
-demo运行会更新 examples/xiaohongshu/campaignOutput.json 与 summary.md。demo:social将两条路径的输出、上下文及pending记录写入 .local/demo-social/。示例生成使用固定响应，不证明模型质量；木梳例子缺库存、配送等事实，合规结果blocked属于预期。
-
-导入脚本要求标准列映射，不会识别任意供应商CSV；不覆盖已有目标文件。运行demo:social后.local目录已创建。再次导入需更换目标文件名。
-
-.env.example仅提供空密钥配置。真实.env、.local、dist、node_modules由本目录.gitignore忽略。填入变量不会自动接通OpenAI或社媒HTTP，这些transport尚未实现；不包含真实密钥、不注册网站路由、不发布内容。
-
-本地Memory仅为单进程Demo工具，审批需要可信调用方负责身份验证。现有Mock页面行为不变；实际网站集成、共享契约转换、真实API及线上存储均待完成。
+Runtime must explicitly select complete mode, use its response schema, project shared fields and preserve extra diagnostics. Empty safeRewrite requires manual action. Pass tracking.assets to preserve assigned identifiers; utmUrl is a separate derivative. Playbooks remain draft. Real model transport, social-data processing, website UI/contract integration, production storage and approval authorization are outside this submission.

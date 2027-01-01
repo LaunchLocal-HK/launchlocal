@@ -14,6 +14,8 @@ export function normalizeInput(raw: unknown, registry: Record<string, Playbook>)
   const locale = v.locale ?? book.defaultLocale;
   if (!market.trim() || !locale.trim()) throw new AgentError('INVALID_INPUT', 'market and locale cannot be blank.');
   const facts = v.productFacts ?? [];
+  if (v.variant && !v.variant.angle.trim()) throw new AgentError('INVALID_INPUT', 'A/B angle must not be blank.');
+  if (v.claimsToAvoid?.some(term => !term.trim())) throw new AgentError('INVALID_INPUT', 'Avoided claims must not be blank.');
   const ids = new Set(['product-story']);
   for (const fact of facts) {
     if (!fact.id.trim() || !fact.text.trim() || ids.has(fact.id))
@@ -22,7 +24,10 @@ export function normalizeInput(raw: unknown, registry: Record<string, Playbook>)
   }
   return {
     productStory: v.productStory.trim(), platform, market, locale,
-    productFacts: [{ id: 'product-story', text: v.productStory.trim() }, ...facts]
+    productFacts: [{ id: 'product-story', text: v.productStory.trim() }, ...facts],
+    outputProfile: v.outputProfile ?? 'legacy', brandTone: v.brandTone?.trim() ?? '',
+    claimsToAvoid: v.claimsToAvoid?.map(term => term.trim()) ?? [], campaignGoal: v.campaignGoal?.trim() ?? '',
+    ...(v.variant ? { variant: { version: v.variant.version, angle: v.variant.angle.trim() } } : {})
   };
 }
 

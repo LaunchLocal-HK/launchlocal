@@ -72,9 +72,9 @@ test('missing tracking and merchant facts stay visibly incomplete without invent
   const output = await runCampaign(input, { llm: fixtureProvider() });
   assert.equal(output.package.tracking.status, 'needs_configuration');
   assert.equal(output.package.tracking.url, '');
-  assert.equal(output.package.customerReplies.stock.text, '');
+  assert.match(output.package.customerReplies.stock.text, /多少件？$/);
   assert.ok(output.package.customerReplies.stock.missingInformation.length);
-  assert.equal(output.package.compliance.outcome, 'blocked');
+  assert.equal(output.package.compliance.outcome, 'needs_review');
 });
 
 test('invalid tracking, injected analysis/approval, and platform conflicts fail before paid calls', async () => {
@@ -119,7 +119,9 @@ test('compliance audits customer replies too and checks evidence per asset', asy
   const registry = structuredClone(playbooks);
   Object.assign(registry.xiaohongshu.checklist.find(rule => rule.id === 'restricted_wording'), { configured: true, severity: 'error', terms: ['包邮'] });
   const replies = Object.fromEntries(['price', 'stock', 'shipping', 'authenticity', 'afterSales'].map(topic => [topic, copy(topic === 'shipping' ? '全国包邮' : '请确认资料')]));
-  const output = await runCampaign(campaignInput, {
+  // Give the shipping claim a source so the independent playbook check is exercised.
+  replies.shipping.sourceFactIds = ['shipping'];
+  const output = await runCampaign({ ...campaignInput, productFacts: [{id:'shipping',text:'全国包邮'}] }, {
     playbooks: registry,
     llm: fixtureProvider({ customer_replies: replies, compliance: { assets: [{
       id: 'customerReplies.shipping', audit: { checklistResults: [{ id: 'fact_consistency', status: 'pass', evidence: campaignInput.productStory, note: '' }] }

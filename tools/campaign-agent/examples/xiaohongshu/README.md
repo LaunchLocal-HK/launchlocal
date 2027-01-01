@@ -1,41 +1,20 @@
-# 唯一维护的小红书木梳案例
+# 小红书木梳完整素材案例
 
-先看 [summary.md](summary.md)，需要接口全貌再看 [campaignOutput.json](campaignOutput.json)。它们展示的是同一次离线结果，不是两个不同案例。
+先看[summary.md](summary.md)，接口全貌见[campaignOutput.json](campaignOutput.json)。这是同一份结果的两种视图。
 
-| 文件 | 来源与用途 |
+| 文件 | 来源 |
 | --- | --- |
-| [campaignInput.json](campaignInput.json) | 从之前的小红书packageRequest迁移，现为Demo唯一输入源；包含礼盒69元文字与example.com示例链接，不是已核验商家资料 |
-| [fixture-provider.mjs](fixture-provider.mjs) | 人工编写的固定测试响应；读取输入JSON，并提供四个阶段响应，无网络请求 |
-| [campaignOutput.json](campaignOutput.json) | `examples/demo.mjs`调用真实workflow＋fixture适配器后组装，含五部分结果和全部审核细节 |
-| [summary.md](summary.md) | 同一Demo从campaignOutput自动投影出的阅读摘要；不能替代完整API输出 |
-| 本README | 来源说明及限制，不参与模型调用 |
+| campaignInput.json | 手写69元礼盒案例，启用outputProfile=complete；不是已核实商家资料 |
+| fixture-provider.mjs | 手写四阶段响应，无网络请求；完整模式提供五种文案，legacy仍返回旧单文案 |
+| campaignOutput.json | 工作流+fixture的真实本地执行产物，不是真实模型输出 |
+| summary.md | demo.mjs根据同一个输出生成的阅读摘要 |
 
-## 各部分到底来自哪里
+brief和营销文字来自fixture，价格回复来自固定69元礼盒示例；库存、配送、真伪和售后没有依据，继续留空。语义审核返回空结果，标not_assessed；程序规则照常检查，所以当前案例仍blocked。没有相关且有依据的术语，decodedTradeTerms为空；没有编造安全改写。
 
-| 输出内容 | 实际来源 |
-| --- | --- |
-| product-story事实ID | input.ts根据productStory自动生成 |
-| brief目标、受众、角度 | fixture-provider.mjs中的预设测试文字，不是真实市场结论 |
-| 平台文案 | fixture直接回传本次请求的productStory；没有进行真实本地化写作 |
-| 价格回复 | fixture中硬编码的69元礼盒回复，适用于这个固定案例，不能作为任意商品生成器 |
-| 库存/配送/真伪/售后 | fixture返回空正文及缺失信息；原输入没有提供这些资料 |
-| 小红书14条规则 | src/features/agents/playbooks/xiaohongshu.ts，对应docs/playbooks标准文档 |
-| 非空/词表检查 | validation.ts实际执行的程序判断 |
-| 语义审核 | fixture仅返回空checklistResults，程序将这些项记为not_assessed；并无真实LLM审核结论 |
-| 社媒不可用状态 | workflow在未注入social服务时生成；无社媒请求 |
-| UTM、事件建议 | tracking.ts根据输入活动ID/地址生成，事件名为代码建议，不是已采集数据 |
-| 状态、来源模式、规则版本、trace | workflow根据配置与执行情况组装；trace耗时不是供应商延迟 |
+完整模式分别审核五种文案与五类客服回复，术语非空时也审核。每份资产都有多项规则与风险标记，所以完整JSON较长；这不代表有很多案例或很多次模型调用。默认四个fixture阶段，真实模型请求0次。
 
-## 为什么原来的完整输出有805行
+tracking.ts生成UTM、二维码编码载荷、归因码和DM关键词，不代表已经产生二维码图片、优惠资格、订单或ROI。example.com是示例地址。
 
-旧文件含6份资产报告：1份平台文案＋5类客服回复。每份14项规则，因此共有84条检查记录，每项又包含ID、状态、严重度、证据、说明，加上JSON缩进和各处警告，行数自然很多。它不是805行广告内容，也不是调用了84次模型。
+运行npm run demo会从同一输入重新生成输出和摘要。npm run demo:ab使用同一商品事实和两个不同表达角度，结果写到.local/demo-ab/。A/B是fixture重放，仅证明输入传递与追踪隔离，不证明真实模型质量。
 
-整合后仍保留84条审核记录，避免漏掉失败或未评估状态；只去掉新版流程从未使用的旧coverage观察数组，阅读时用summary.md即可。实际调用fixture的阶段仍为4次，真实LLM调用为0次。
-
-完整结构不代表内容齐备：当前4类客服回复为空，因此总结果blocked；这表明资料不足，不是对商品违法的认定。所有规则仍为draft，空审核结果不能当作通过。example.com不是上线页面，没有真实订单、点击、QR、优惠码、DM关键词或ROI。
-
-## 如何重新生成
-
-在仓库的 tools/campaign-agent 目录执行 `npm run demo`。它读取本目录的campaignInput.json，并覆盖本目录campaignOutput.json和summary.md。输入是唯一来源，不再维护第二份独立导出快照。价格回复等fixture预设值若要改，需同时核对fixture-provider.mjs；真实商品生成应接真实模型，不能把这个fixture当生产provider。
-
-本目录只包含当前木梳fixture案例，历史备份不随本次资料包提交。
+旧案例保留在_backup，未修改。向团队repo接入时要沿用当前选中SKU的事实，不能把本例69元礼盒覆盖到网站39元日常款。

@@ -50,7 +50,8 @@ test('broad word matching warns, while an evidenced semantic error blocks', () =
   for (const book of Object.values(playbooks)) {
     const ordinary = validateText('最近想了解这款木梳。', book, { checklistResults: [] });
     const hint = ordinary.checks.find(check => check.id === 'restricted_wording');
-    assert.equal(hint.status, 'fail'); assert.equal(hint.severity, 'warning');
+    assert.equal(hint.status, 'pass');
+    assert.equal(validateText('最近见过最好的木梳',book,{checklistResults:[]}).checks.find(c=>c.id==='restricted_wording').status,'fail'); assert.equal(hint.severity, 'warning');
     assert.equal(ordinary.outcome, 'needs_review');
     const claim = '保证有效，买了一定好运。';
     const blocked = validateText(claim, book, { checklistResults: [{ id: 'absolute_and_health_claims', status: 'fail', evidence: claim, note: 'Fixture risk.' }] });

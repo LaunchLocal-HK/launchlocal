@@ -8,7 +8,7 @@
 | 抖音 | [douyin-market-playbook.md](douyin-market-playbook.md) | [douyin.ts](../../../../src/features/agents/playbooks/douyin.ts) |
 | 快手 | [kuaishou-market-playbook.md](kuaishou-market-playbook.md) | [kuaishou.ts](../../../../src/features/agents/playbooks/kuaishou.ts) |
 
-来源：用户提供的 `README(1).md` 和三个 `*-market-playbook(1).md`。来源负责人标为Kristine，文档版本/查阅记录为2026-12-28。本次只做整理与代码映射，没有重新联网核验引用的法规或平台页面。附录保留源文摘录，尤其保留征求意见稿、类目范围、日期冲突和未知项。
+来源：用户提供的 `README(1).md` 和三个 `*-market-playbook(1).md`。来源负责人标为Kristine，文档版本/查阅记录为2026-12-28。本次只做整理与代码映射，没有重新联网核验引用的法规或平台页面。四份原文已完整保存在[sources/](sources/)，逐节落点及能力缺口见[SOURCE_COVERAGE.md](SOURCE_COVERAGE.md)。原附录仍保留法规等摘录。征求意见稿、类目范围、日期冲突和未知项均不删除。
 
 ## 统一文档结构
 
@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | `id` | string | xiaohongshu / douyin / kuaishou，与注册表一致 |
 | `displayName` | string | 小红书 / 抖音 / 快手 |
-| `version` | string | `0.2.0-source-draft`，是配置版本，不是官方规则版本 |
+| `version` | string | `0.3.1-source-draft`，是配置版本，不是官方规则版本 |
 | `status` | draft / ready | 全部为draft；真实效果和现行规则尚未核验 |
 | `defaultMarket` | string | CN；服务对象在香港不等于目标市场是香港 |
 | `defaultLocale` | string | zh-CN；运行时仍可显式指定其他语言 |
@@ -55,16 +55,16 @@
 | product_name / product_facts | productStory / productFacts[{id,text}] | 没有单独商品名、来源日期、可信度、验证状态字段；事实ID仅可追溯 |
 | variants / shipping / returns_policy / care_instructions | 商家确认的事实可分条写入productFacts | 没有结构化价格、币种、SKU、物流政策字段；未知项不要作为已确认事实传入 |
 | claims_under_review | 暂无独立输入字段 | 不应混入已确认productFacts作卖点；需另增待审声明契约 |
-| trend_brief含日期、样本、可信度 | package流程的socialAnalysis摘要、来源URL、observedAt、可用性 | 缺样本定义/可信度等结构字段；当前从服务端social适配器取得，不接受客户端直接注入trendBrief |
+| trend_brief含日期、样本、可信度 | socialAnalysis及insights的source/captured_at/confidence | 已有来源、日期、可信度；没有专门样本定义字段，真实资料仍待外部适配器接入 |
 | 无趋势资料为null | socialAnalysis.available=false、空summary/sources、reason | 沿用当前契约；旧caption流程已移入备用目录 |
-| 平台标题、正文/脚本、CTA | package.platformCopy.text | 当前一段text，无拆分字段；按需组织内容，不机械填满 |
+| 平台标题、正文/脚本、CTA | package.platformCopy | complete模式分为hook、caption、shortVideoScript、communityPost、landingPageCopy；text为caption兼容镜像，legacy保留单文案 |
 | 客服模板与FAQ | package.customerReplies的price/stock/shipping/authenticity/afterSales | 无独立FAQ列表、养护/适用性槽位或requiresHumanReview字段 |
 | 无事实时待确认回复 | text为空、missingInformation列出缺口 | 延续当前生成指令；UI可展示待确认提示，不自动增加客服承诺 |
-| reviewItems主题/严重度/行动/blockPublish | package.compliance.assets[].validation.checks及总outcome | 不是同名契约；有id/status/severity/evidence/note，暂无独立action/blockPublish字段 |
+| reviewItems主题/严重度/行动/blockPublish | checks、flags、safeRewrite和总outcome | 只部分表达；无完整同名reviewItems和逐项action/blockPublish，改写可能为空且待审核 |
 | 硬事实由模板/程序锁定 | 事实ID检查＋LLM语义审核 | 未实现结构化金额/政策的确定性锁定，不保证LLM不会改写事实 |
-| link / QR / promo code / DM keyword | package.tracking的UTM URL及suggestedEvents | 只实现UTM组装；不自动生成QR、优惠码、DM关键词，不保证campaignId全局唯一 |
+| link / QR / promo code / DM keyword | tracking的URL、QR载荷、归因码和DM关键词 | 已有确定性标识，可区分文案A/B；无图片生成、优惠券兑换或事件采集；调用方保证campaignId唯一 |
 | 追踪未接入为null | tracking.status=needs_configuration、空url及missingInformation | 不改当前schema；URL ready也不代表事件采集已部署 |
-| draft / awaiting_human / approved | 顶层status固定needs_approval | 无批准记录或发布状态机，不映射为已批准 |
+| draft / awaiting_human / approved | 顶层needs_approval＋独立SellerApproval | 已有本地pending/approved/rejected记录函数；未接正式审批UI和发布，不直接等于原文enum |
 | reference_example / mock / live_model | 顶层mode=fixture/live及provenance | 不是同名enum；原文占位结构不应标成live_model或approvedExample |
 | 营销效果反馈 | 当前只有追踪资产准备 | 没有曝光/点击/订单等实际数据时不生成效果结论 |
 
@@ -83,10 +83,16 @@
 1. 已将对应文档第3节的完整JSON对象写入 `src/features/agents/playbooks/<platform>.ts`，以 `const playbook: Playbook` 约束并默认导出；原注册表无需更改，主流程会取得新的配置。调用方仍可通过 `deps.playbooks` 注入替代配置。
 2. 后续修改文档第3节JSON时，应同步对应TS对象并运行编译/测试。运行时只加载TS对象，正文来源说明仍保存在文档中；不要将来源附录当作已确认商品事实传给模型。
 3. 保持draft直到完成适用范围、来源版本、真实模型质量及团队规则核对；ready还要求所有enabled规则已configured并有toneGuidelines。未设置max的length规则不能仅通过改status绕过校验，应先配置或明确停用该项。
-4. 将结果用于商家审核。当前检查覆盖平台文案和客服回复，brief没有独立语义合规审查；警告或not_assessed不能视为审核通过。生成、批准、发布仍是不同步骤。
+4. 将结果用于商家审核。当前完整模式检查覆盖五种文案、客服回复及术语解释，brief没有独立语义合规审查；警告或not_assessed不能视为审核通过。生成、批准、发布仍是不同步骤。
 
 配置接入不等于真实模型联调完成。三个配置继续保持draft，规则中的enabled/configured控制实际检查；draft不表示整份配置被停用。
 
 ## 接入验证
 
 配置最初接入时通过TypeScript 7.1.2编译和41项离线测试；整合后的验证见主README。另已逐平台核对编译后的配置与文档JSON完全相同，确认campaign四个模型角色均收到对应配置，合规调用只收到enabled且configured的语义规则；快手店名/美妆限定规则未进入执行清单。当前只维护一套小红书离线案例，来源模式仍为fixture，没有真实模型请求。
+
+## 本次原文完整性复核
+
+原文54个单元（4个开头＋50个二级章节）均已列入[source-coverage.json](source-coverage.json)，四份快照与原附件逐字节相同。已补充赠送条件、SKU/运费细节、顾客问题来源、FAQ逐项审核、硬事实锁定目标、广告归档和结果反馈要求；后几项仍有接口或运营缺口，见覆盖表，不能只靠配置文字宣称实现。
+
+完整素材字段来自团队契约，A/B来自workflow设计，不写成平台官方要求。平台配置保留原文标题、正文/脚本、CTA结构；具体字段由生成阶段Schema决定。商品variants与文案A/B已明确区分。

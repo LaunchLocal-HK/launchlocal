@@ -7,7 +7,8 @@ export function pendingApproval(): SellerApproval { return { status: 'pending', 
 export function decideApproval(output: CampaignOutput, decision: 'approved' | 'rejected', note: string): SellerApproval {
   if (!['approved', 'rejected'].includes(decision) || !note.trim() || note.length > 4000)
     throw new AgentError('INVALID_APPROVAL', 'An explicit seller decision and review note are required.');
-  if (decision === 'approved' && output.package.compliance.outcome === 'blocked')
-    throw new AgentError('APPROVAL_BLOCKED', 'Resolve blocked content and rerun checks before approval.', 409);
+  if (decision === 'approved' && (output.package.compliance.outcome === 'blocked'
+    || Object.values(output.package.customerReplies).some(reply => reply.missingInformation.length)))
+    throw new AgentError('APPROVAL_BLOCKED', 'Resolve blocked content and missing reply details and rerun checks before approval.', 409);
   return { status: decision, reviewedAt: new Date().toISOString(), note };
 }

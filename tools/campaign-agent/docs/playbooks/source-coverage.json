@@ -1,0 +1,659 @@
+{
+  "sourceDate": "2026-12-28",
+  "configurationVersion": "0.3.1-source-draft",
+  "externalSourcesReverified": false,
+  "documents": [
+    {
+      "originalFilename": "README(1).md",
+      "snapshot": "sources/README.md",
+      "platform": null,
+      "byteLength": 1904,
+      "entries": [
+        {
+          "heading": "(文档开头与范围)",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "defaultMarket",
+            "defaultLocale",
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "保留负责人、受众、目标市场和来源日期；日期是原作者记录，不是本次独立核验。"
+        },
+        {
+          "heading": "證據規則（防 AI slop／幻覺）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "toneGuidelines"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "citation_and_metrics"
+          ],
+          "note": "要求完整保留；Fact只有id/text，逐事实来源、日期、可信度及验证状态仍需结构化接口。"
+        },
+        {
+          "heading": "修訂記錄",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "原文四条修订记录完整保留。"
+        }
+      ]
+    },
+    {
+      "originalFilename": "xiaohongshu-market-playbook(1).md",
+      "snapshot": "sources/xiaohongshu-market-playbook.md",
+      "platform": "xiaohongshu",
+      "byteLength": 16062,
+      "entries": [
+        {
+          "heading": "(文档开头与范围)",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "defaultMarket",
+            "defaultLocale",
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "保留负责人、受众、目标市场和来源日期；日期是原作者记录，不是本次独立核验。"
+        },
+        {
+          "heading": "本指南的角色",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "输入、规则、生成及检查已存在；发布、效果反馈和自动更新指南尚未实现。"
+        },
+        {
+          "heading": "證據規則（防 AI slop／幻覺）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "toneGuidelines"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "citation_and_metrics"
+          ],
+          "note": "要求完整保留；Fact只有id/text，逐事实来源、日期、可信度及验证状态仍需结构化接口。"
+        },
+        {
+          "heading": "平台特點與內部寫作選擇",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "toneGuidelines",
+            "contentPatterns"
+          ],
+          "ruleIds": [
+            "native_tone"
+          ],
+          "note": "保留三平台不同写作侧重，只标内部选择，不声称效果已验证。"
+        },
+        {
+          "heading": "輸入佔位符（生成時填入，本指南不預填）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "claims_evidence"
+          ],
+          "note": "完整清单保留；SKU、运费、政策、待审声明、顾客问题及样本定义没有完整结构化输入。"
+        },
+        {
+          "heading": "輸出結構（LaunchLocal API 按此生成）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "contentPatterns",
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "完整文案与追踪字段已扩展；独立FAQ/requiresHumanReview、完整reviewItems和原文状态枚举仍未直接实现。"
+        },
+        {
+          "heading": "寫作規則（內部規則，非平台官方原文）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "toneGuidelines",
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "claims_evidence",
+            "absolute_and_health_claims",
+            "price_promotion",
+            "advertising_disclosure"
+          ],
+          "note": "写作约束和语义规则已配置；template/程序锁定金额与政策尚未实现，不能用提示词替代。"
+        },
+        {
+          "heading": "結構示範（佔位符，非真實帖子）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "contentPatterns"
+          ],
+          "ruleIds": [],
+          "note": "占位结构保留，approvedExamples为空；variant_a/b指商品款式，不等于文案A/B。"
+        },
+        {
+          "heading": "禁用示範（不得發布）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "avoidExamples"
+          ],
+          "ruleIds": [],
+          "note": "保留三个不应发布的示例；不作为经批准的营销内容。"
+        },
+        {
+          "heading": "內部禁用清單（非官方完整詞表）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "checklist"
+          ],
+          "ruleIds": [
+            "restricted_wording",
+            "absolute_and_health_claims"
+          ],
+          "note": "保留内部清单和简繁变体；子串命中仅warning，不能称为官方完整词表。"
+        },
+        {
+          "heading": "FAQ 回答邊界（結構）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "faq_boundaries"
+          ],
+          "note": "五种边界均保留；现有回复覆盖部分用途，无独立养护/适用性FAQ及逐条人工审核字段。"
+        },
+        {
+          "heading": "中國內地法規法則（可驗證來源，2026-12-28 查閱）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "price_promotion",
+            "advertising_disclosure",
+            "citation_and_metrics",
+            "faq_boundaries"
+          ],
+          "note": "保留全部法条摘要、日期与URL；赠送条件/主体展示纳入语义边界，广告归档、售后履约属运营核实，未验证法律执行。"
+        },
+        {
+          "heading": "官方詞表／用語示例（2026-12-28 查閱）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "checklist"
+          ],
+          "ruleIds": [
+            "xhs_real_experience",
+            "xhs_title_and_promotion"
+          ],
+          "note": "原文全部词例和范围保留，平台特定规则按适用范围配置；快手两项受限范围规则关闭，抖音征求稿不当现行禁令。"
+        },
+        {
+          "heading": "平台公開規則（可驗證）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "checklist"
+          ],
+          "ruleIds": [
+            "xhs_real_experience",
+            "xhs_title_and_promotion"
+          ],
+          "note": "原文链接和版本保留；平台准入、类别资质、保证金与现行后台规则仍需发布前核实。"
+        },
+        {
+          "heading": "未知／待驗證（生成時逐項處理）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "claims_evidence",
+            "citation_and_metrics"
+          ],
+          "note": "保留缺证据不作卖点、不虚构效果；未实现所有未知项的独立reviewItems记录。"
+        },
+        {
+          "heading": "稅務／海關／資質核實（2026-12-28 查閱，公開來源摘要，不是法律／稅務意見）",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "原文税率、限额、依据、所需证据逐字存档；仅保留条件核实提示，不默认适用于当前商家，不执行税费计算。"
+        },
+        {
+          "heading": "2026-12-28 現行規則複核確認",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "保留原作者复核范围及限制；本次没有重新联网核实法规或平台规则。"
+        }
+      ]
+    },
+    {
+      "originalFilename": "douyin-market-playbook(1).md",
+      "snapshot": "sources/douyin-market-playbook.md",
+      "platform": "douyin",
+      "byteLength": 16497,
+      "entries": [
+        {
+          "heading": "(文档开头与范围)",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "defaultMarket",
+            "defaultLocale",
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "保留负责人、受众、目标市场和来源日期；日期是原作者记录，不是本次独立核验。"
+        },
+        {
+          "heading": "本指南的角色",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "输入、规则、生成及检查已存在；发布、效果反馈和自动更新指南尚未实现。"
+        },
+        {
+          "heading": "證據規則（防 AI slop／幻覺）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "toneGuidelines"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "citation_and_metrics"
+          ],
+          "note": "要求完整保留；Fact只有id/text，逐事实来源、日期、可信度及验证状态仍需结构化接口。"
+        },
+        {
+          "heading": "平台特點與內部寫作選擇",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "toneGuidelines",
+            "contentPatterns"
+          ],
+          "ruleIds": [
+            "native_tone"
+          ],
+          "note": "保留三平台不同写作侧重，只标内部选择，不声称效果已验证。"
+        },
+        {
+          "heading": "輸入佔位符（生成時填入，本指南不預填）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "claims_evidence"
+          ],
+          "note": "完整清单保留；SKU、运费、政策、待审声明、顾客问题及样本定义没有完整结构化输入。"
+        },
+        {
+          "heading": "輸出結構（LaunchLocal API 按此生成）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "contentPatterns",
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "完整文案与追踪字段已扩展；独立FAQ/requiresHumanReview、完整reviewItems和原文状态枚举仍未直接实现。"
+        },
+        {
+          "heading": "寫作規則（內部規則，非平台官方原文）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "toneGuidelines",
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "claims_evidence",
+            "absolute_and_health_claims",
+            "price_promotion",
+            "advertising_disclosure"
+          ],
+          "note": "写作约束和语义规则已配置；template/程序锁定金额与政策尚未实现，不能用提示词替代。"
+        },
+        {
+          "heading": "結構示範（佔位符，非真實帖子）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "contentPatterns"
+          ],
+          "ruleIds": [],
+          "note": "占位结构保留，approvedExamples为空；variant_a/b指商品款式，不等于文案A/B。"
+        },
+        {
+          "heading": "禁用示範（不得發布）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "avoidExamples"
+          ],
+          "ruleIds": [],
+          "note": "保留三个不应发布的示例；不作为经批准的营销内容。"
+        },
+        {
+          "heading": "內部禁用清單（非官方完整詞表）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "checklist"
+          ],
+          "ruleIds": [
+            "restricted_wording",
+            "absolute_and_health_claims"
+          ],
+          "note": "保留内部清单和简繁变体；子串命中仅warning，不能称为官方完整词表。"
+        },
+        {
+          "heading": "FAQ 回答邊界（結構）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "faq_boundaries"
+          ],
+          "note": "五种边界均保留；现有回复覆盖部分用途，无独立养护/适用性FAQ及逐条人工审核字段。"
+        },
+        {
+          "heading": "中國內地法規法則（可驗證來源，2026-12-28 查閱）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "price_promotion",
+            "advertising_disclosure",
+            "citation_and_metrics",
+            "faq_boundaries"
+          ],
+          "note": "保留全部法条摘要、日期与URL；赠送条件/主体展示纳入语义边界，广告归档、售后履约属运营核实，未验证法律执行。"
+        },
+        {
+          "heading": "官方詞表／用語示例（2026-12-28 查閱）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "checklist"
+          ],
+          "ruleIds": [
+            "douyin_misleading_marketing",
+            "douyin_charity_draft_review"
+          ],
+          "note": "原文全部词例和范围保留，平台特定规则按适用范围配置；快手两项受限范围规则关闭，抖音征求稿不当现行禁令。"
+        },
+        {
+          "heading": "平台公開規則（可驗證）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "checklist"
+          ],
+          "ruleIds": [
+            "douyin_misleading_marketing",
+            "douyin_charity_draft_review"
+          ],
+          "note": "原文链接和版本保留；平台准入、类别资质、保证金与现行后台规则仍需发布前核实。"
+        },
+        {
+          "heading": "未知／待驗證（生成時逐項處理）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "claims_evidence",
+            "citation_and_metrics"
+          ],
+          "note": "保留缺证据不作卖点、不虚构效果；未实现所有未知项的独立reviewItems记录。"
+        },
+        {
+          "heading": "稅務／海關／資質核實（2026-12-28 查閱，公開來源摘要，不是法律／稅務意見）",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "原文税率、限额、依据、所需证据逐字存档；仅保留条件核实提示，不默认适用于当前商家，不执行税费计算。"
+        },
+        {
+          "heading": "2026-12-28 現行規則複核確認",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "保留原作者复核范围及限制；本次没有重新联网核实法规或平台规则。"
+        }
+      ]
+    },
+    {
+      "originalFilename": "kuaishou-market-playbook(1).md",
+      "snapshot": "sources/kuaishou-market-playbook.md",
+      "platform": "kuaishou",
+      "byteLength": 16290,
+      "entries": [
+        {
+          "heading": "(文档开头与范围)",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "defaultMarket",
+            "defaultLocale",
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "保留负责人、受众、目标市场和来源日期；日期是原作者记录，不是本次独立核验。"
+        },
+        {
+          "heading": "本指南的角色",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "输入、规则、生成及检查已存在；发布、效果反馈和自动更新指南尚未实现。"
+        },
+        {
+          "heading": "證據規則（防 AI slop／幻覺）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "toneGuidelines"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "citation_and_metrics"
+          ],
+          "note": "要求完整保留；Fact只有id/text，逐事实来源、日期、可信度及验证状态仍需结构化接口。"
+        },
+        {
+          "heading": "平台特點與內部寫作選擇",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "toneGuidelines",
+            "contentPatterns"
+          ],
+          "ruleIds": [
+            "native_tone"
+          ],
+          "note": "保留三平台不同写作侧重，只标内部选择，不声称效果已验证。"
+        },
+        {
+          "heading": "輸入佔位符（生成時填入，本指南不預填）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "claims_evidence"
+          ],
+          "note": "完整清单保留；SKU、运费、政策、待审声明、顾客问题及样本定义没有完整结构化输入。"
+        },
+        {
+          "heading": "輸出結構（LaunchLocal API 按此生成）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "contentPatterns",
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "完整文案与追踪字段已扩展；独立FAQ/requiresHumanReview、完整reviewItems和原文状态枚举仍未直接实现。"
+        },
+        {
+          "heading": "寫作規則（內部規則，非平台官方原文）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "toneGuidelines",
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "claims_evidence",
+            "absolute_and_health_claims",
+            "price_promotion",
+            "advertising_disclosure"
+          ],
+          "note": "写作约束和语义规则已配置；template/程序锁定金额与政策尚未实现，不能用提示词替代。"
+        },
+        {
+          "heading": "結構示範（佔位符，非真實帖子）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "contentPatterns"
+          ],
+          "ruleIds": [],
+          "note": "占位结构保留，approvedExamples为空；variant_a/b指商品款式，不等于文案A/B。"
+        },
+        {
+          "heading": "禁用示範（不得發布）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "avoidExamples"
+          ],
+          "ruleIds": [],
+          "note": "保留三个不应发布的示例；不作为经批准的营销内容。"
+        },
+        {
+          "heading": "內部禁用清單（非官方完整詞表）",
+          "runtimeSupport": "configured",
+          "configFields": [
+            "checklist"
+          ],
+          "ruleIds": [
+            "restricted_wording",
+            "absolute_and_health_claims"
+          ],
+          "note": "保留内部清单和简繁变体；子串命中仅warning，不能称为官方完整词表。"
+        },
+        {
+          "heading": "FAQ 回答邊界（結構）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "faq_boundaries"
+          ],
+          "note": "五种边界均保留；现有回复覆盖部分用途，无独立养护/适用性FAQ及逐条人工审核字段。"
+        },
+        {
+          "heading": "中國內地法規法則（可驗證來源，2026-12-28 查閱）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "fact_consistency",
+            "price_promotion",
+            "advertising_disclosure",
+            "citation_and_metrics",
+            "faq_boundaries"
+          ],
+          "note": "保留全部法条摘要、日期与URL；赠送条件/主体展示纳入语义边界，广告归档、售后履约属运营核实，未验证法律执行。"
+        },
+        {
+          "heading": "官方詞表／用語示例（2026-12-28 查閱）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "checklist"
+          ],
+          "ruleIds": [
+            "kuaishou_unfair_marketing",
+            "kuaishou_shop_name_scope",
+            "kuaishou_cosmetics_scope"
+          ],
+          "note": "原文全部词例和范围保留，平台特定规则按适用范围配置；快手两项受限范围规则关闭，抖音征求稿不当现行禁令。"
+        },
+        {
+          "heading": "平台公開規則（可驗證）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes",
+            "checklist"
+          ],
+          "ruleIds": [
+            "kuaishou_unfair_marketing",
+            "kuaishou_shop_name_scope",
+            "kuaishou_cosmetics_scope"
+          ],
+          "note": "原文链接和版本保留；平台准入、类别资质、保证金与现行后台规则仍需发布前核实。"
+        },
+        {
+          "heading": "未知／待驗證（生成時逐項處理）",
+          "runtimeSupport": "partial",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [
+            "claims_evidence",
+            "citation_and_metrics"
+          ],
+          "note": "保留缺证据不作卖点、不虚构效果；未实现所有未知项的独立reviewItems记录。"
+        },
+        {
+          "heading": "稅務／海關／資質核實（2026-12-28 查閱，公開來源摘要，不是法律／稅務意見）",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "原文税率、限额、依据、所需证据逐字存档；仅保留条件核实提示，不默认适用于当前商家，不执行税费计算。"
+        },
+        {
+          "heading": "2026-12-28 現行規則複核確認",
+          "runtimeSupport": "documented",
+          "configFields": [
+            "culturalNotes"
+          ],
+          "ruleIds": [],
+          "note": "保留原作者复核范围及限制；本次没有重新联网核实法规或平台规则。"
+        }
+      ]
+    }
+  ]
+}

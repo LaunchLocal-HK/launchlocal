@@ -51,6 +51,46 @@
             },
             "required": [],
             "additionalProperties": false
+          },
+          "rewrites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ruleId": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 20000
+                },
+                "sourceFactIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 80
+                },
+                "missingInformation": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "maxItems": 80
+                }
+              },
+              "required": [
+                "ruleId",
+                "text",
+                "sourceFactIds",
+                "missingInformation"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
           }
         },
         "required": [
@@ -59,7 +99,7 @@
         ],
         "additionalProperties": false
       },
-      "maxItems": 6
+      "maxItems": 30
     }
   },
   "required": [
