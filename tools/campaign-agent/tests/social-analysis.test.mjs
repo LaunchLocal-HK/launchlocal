@@ -258,3 +258,43 @@ test('CLI imports and reviews explicitly; unconfigured analysis returns a saved 
   assert.ok(['PROVIDER_NOT_CONFIGURED', 'EXPIRED_ANALYSIS'].includes(result.error));
   assert.equal((await readAnalysisBundle(batchDir, result.reportId)).response.observations.length, 0);
 });
+
+test('permanent SDK and gateway errors stop both model paths after one request',async()=>{
+  const {AgentError}=await import('../dist/features/agents/campaign/errors.js');
+  const batch=await prepared();
+  for (const failure of [new AgentError('MODEL_REFUSAL','sensitive-error',502),
+    {status:401},{status:402},{status:403},{status:400},{status:422},
+    {status:429,error:{code:'insufficient_quota'}},{status:429,error:{type:'insufficient_credits'}},
+    {code:'billing_hard_limit_reached'},{status:429,headers:new Headers({'Retry-After':'120'})}]) {
+    const stages=[];
+    const shared=createSharedOpenAIProviders({model:'offline',mode:'fixture',transport:async request=>{
+      stages.push(request.stage);throw failure;
+    }});
+    await assert.rejects(runCampaign(campaignInput,{llm:shared.llm}),{code:'MODEL_ERROR'});
+    const result=await shared.analyze(batch,{reportId:'failure',now});
+    assert.equal(result.attempts,1);
+    assert.equal(result.error,'ANALYSIS_ERROR');
+    assert.deepEqual(stages,['brief','social_analysis']);
+    assert.ok(!JSON.stringify(result).includes('sensitive-error'));
+  }
+});
+
+test('temporary rate limits back off, recover, or stop when the stage expires',async()=>{
+  const {retryDelay}=await import('../dist/features/agents/campaign/retry-policy.js');
+  assert.equal(retryDelay({status:429,headers:new Headers({'Retry-After':'2'})},1),2000);
+  assert.equal(retryDelay({status:503},2),1000);
+  assert.equal(retryDelay({status:503},3),null);
+  const batch=await prepared();
+  let calls=0;
+  const limited=async request=>{
+    if (++calls===1) throw {status:429,code:'rate_limit_exceeded'};
+    return transport(request);
+  };
+  const result=await analyzeSocialBatch(batch,{reportId:'recover',model:'offline',now,transport:limited});
+  assert.equal(result.status,'ready');
+  assert.equal(result.attempts,2);
+  calls=0;
+  const timed=await analyzeSocialBatch(batch,{reportId:'stop',model:'offline',now,transport:limited,timeoutMs:40});
+  assert.equal(timed.error,'ANALYSIS_TIMEOUT');
+  assert.equal(calls,1);
+});

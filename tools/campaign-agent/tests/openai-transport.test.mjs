@@ -43,6 +43,6 @@ test('refusal, truncation and malformed JSON cannot return a campaign or multipl
     let calls = 0;
     const {llm} = createServerOpenAI(sdk(async () => {calls++; return response;}), env);
     await assert.rejects(runCampaign(campaignInput,{llm}), {stage:'brief'});
-    assert.equal(calls,3);
+    assert.equal(calls,response.output ? 1 : 3);
   }
 });

@@ -1,3 +1,4 @@
+import { retryDelay, waitForRetry } from './retry-policy.js';
 import type { JsonSchema } from './types.js';
 import { assertSchema } from './schema-validation.js';
 import { AgentError } from './errors.js';
@@ -123,7 +124,12 @@ export async function analyzeSocialBatch(raw: unknown, options: {
         if (options.signal?.aborted || error instanceof AgentError && error.code === 'ABORTED') throw new AgentError('ABORTED', 'Analysis cancelled.', 499);
         if (controller.signal.aborted) return finish('ANALYSIS_TIMEOUT');
         if (error instanceof AgentError && error.code === 'PROVIDER_NOT_CONFIGURED') return finish('PROVIDER_NOT_CONFIGURED');
-        if (attempt === 3) return finish(error instanceof AgentError ? 'INVALID_ANALYSIS_OUTPUT' : 'ANALYSIS_ERROR');
+        const delay = retryDelay(error, attempt);
+        if (delay === null) return finish(error instanceof AgentError && error.code !== 'MODEL_REFUSAL'
+          ? 'INVALID_ANALYSIS_OUTPUT' : 'ANALYSIS_ERROR');
+        await waitForRetry(delay, controller.signal);
+        if (options.signal?.aborted) throw new AgentError('ABORTED', 'Analysis cancelled.', 499);
+        if (controller.signal.aborted) return finish('ANALYSIS_TIMEOUT');
       }
     }
     return finish('ANALYSIS_ERROR');

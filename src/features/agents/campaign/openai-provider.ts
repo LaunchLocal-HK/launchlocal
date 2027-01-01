@@ -1,3 +1,4 @@
+import { retryDelay, waitForRetry } from './retry-policy.js';
 import { AgentError } from './errors.js';
 import { assertSchema } from './schema-validation.js';
 import type { JsonSchema, LLMProvider, ModelRequest } from './types.js';
@@ -27,10 +28,12 @@ export async function generate_package(
       if (cancelled) return { ok: false, data: null, attempts, error: { code: 'ABORTED', stage } };
       if (error instanceof AgentError && error.code === 'PROVIDER_NOT_CONFIGURED')
         return { ok: false, data: null, attempts, error: { code: error.code, stage } };
-      if (attempts === 3) return {
+      const delay = retryDelay(error, attempts);
+      if (delay === null) return {
         ok: false, data: null, attempts,
         error: { code: error instanceof AgentError && error.code === 'INVALID_SCHEMA' ? 'INVALID_MODEL_OUTPUT' : 'MODEL_ERROR', stage }
       };
+      await waitForRetry(delay, generation_context.signal);
     }
   }
   throw new Error('Unreachable retry state.');
