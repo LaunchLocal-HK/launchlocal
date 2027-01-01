@@ -1,6 +1,6 @@
 # Campaign Agent output update
 
-This update covers the five-part campaign package, complete copy assets, compliance checks, A/B direction, tracking compatibility and draft playbook source coverage. It does not add social-data acquisition, analysis pipelines or OpenAI integration.
+This update covers the five-part campaign package, complete copy assets, compliance checks, A/B direction, tracking compatibility and draft playbook source coverage. The [local integration guide](docs/LIVE.md) covers ZXKOL collection, evidence review and the server-side OpenAI Responses adapter. The website remains on its existing runtime.
 
 Core sources: [campaign](../../src/features/agents/campaign/) and [playbooks](../../src/features/agents/playbooks/). The existing LLMProvider remains an injected dependency; fixture tests do not call a real model. Previously delivered provider placeholders and local tools remain unchanged.
 
@@ -8,10 +8,12 @@ Use `outputProfile: 'complete'` for hook, caption, video script, community post,
 
 ## Run
 
-Use Node 24 and the team's installed TypeScript. At repository root, install its existing dependencies, then:
+Use Node 24. Install the root dependencies with npm ci, then install the isolated SDK and run the checks from the repository root.
 
 ```sh
+npm --prefix tools/campaign-agent ci
 npm --prefix tools/campaign-agent run typecheck
+npm --prefix tools/campaign-agent run demo:comb
 npm --prefix tools/campaign-agent test
 npm --prefix tools/campaign-agent run demo:independent
 npm --prefix tools/campaign-agent run demo:ab
@@ -30,4 +32,4 @@ Preserve repository build scripts and tsconfig, including PR #12's Next.js compa
 - [Tracking compatibility](docs/TRACKING_COMPATIBILITY.md)
 - [Playbook source coverage](docs/playbooks/SOURCE_COVERAGE.md)
 
-Runtime must explicitly select complete mode, use its response schema, project shared fields and preserve extra diagnostics. Empty safeRewrite requires manual action. Pass tracking.assets to preserve assigned identifiers; utmUrl is a separate derivative. Playbooks remain draft. Real model transport, social-data processing, website UI/contract integration, production storage and approval authorization are outside this submission.
+Runtime must explicitly select complete mode, use its response schema, project shared fields and preserve extra diagnostics. Empty safeRewrite requires manual action. Pass tracking.assets to preserve assigned identifiers; utmUrl is a separate derivative. Playbooks remain draft. Website UI and contract integration, production storage, quota management and approval authorization belong to the runtime. Real samples require documented permission and two review steps. Never commit .env or .local files.

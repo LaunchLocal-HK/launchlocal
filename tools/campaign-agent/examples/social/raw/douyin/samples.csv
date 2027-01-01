@@ -1,0 +1,6 @@
+sourceId,platform,kind,parentId,category,authorRole,title,text,publishedAt,nickname,email
+post-1,douyin,post,,wooden-comb,merchant,送礼时看看礼盒里有什么,合成样例：展示木梳、礼盒和卡片。,2026-12-28T10:00:00Z,虚构商家,merchant@example.test
+comment-1,douyin,comment,post-1,wooden-comb,consumer,,合成样例：礼盒里面有卡片吗？联系 demo@example.test,2026-12-28T11:00:00Z,虚构消费者,demo@example.test
+comment-2,douyin,comment,post-1,wooden-comb,consumer,,合成样例：想知道能不能写祝福。,2026-12-28T12:00:00Z,,
+other-1,douyin,post,,other-category,merchant,无关品类,合成样例：杯子。,2026-12-28T10:00:00Z,,
+post-1,douyin,post,,wooden-comb,merchant,送礼时看看礼盒里有什么,合成样例：展示木梳、礼盒和卡片。,2026-12-28T10:00:00Z,虚构商家,merchant@example.test

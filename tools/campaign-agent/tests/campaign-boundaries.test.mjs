@@ -75,3 +75,29 @@ test('only documented reply gaps receive clarification and still require seller 
   const {decideApproval}=await import('../dist/features/agents/campaign/approval.js');
   for(const result of [blank,output]) assert.throws(()=>decideApproval(result,'approved','checked'),{code:'APPROVAL_BLOCKED'});
 });
+
+test('unsupported promises, denials and disguised policies fail before review',async()=>{
+  for (const caption of ['支持七天无理由退换货','终身保修','不满意全额退款','本商品不退不换',
+    '免费维修','破损包赔','假一赔十','正品保证','官方认证','品牌授权','终身售后保障',
+    '支持退\u200b 款','無理由退換貨','Lifetime warranty','保证退款吗？','退差价']) {
+    await assert.rejects(run({platform_copy:{...content,caption}}),{code:'UNSUPPORTED_FACT_CLAIM'},caption);
+  }
+  for (const caption of ['售后政策请向客服咨询。','库存与售后请向客服咨询。','温馨提醒：材质、尺寸、库存与售后等细节请参见店铺页或向客服咨询。'])
+    await run({platform_copy:{...content,caption}});
+  await assert.rejects(run({platform_copy:{...content,caption:'库存与售后请向客服咨询，包退包换。'}}),{code:'UNSUPPORTED_FACT_CLAIM'});
+});
+test('policies require the correct reference and complete conditions, even in replies and rewrites',async()=>{
+  const text='仅限未拆封礼盒，可七天退货；定制款除外';
+  const input={productFacts:[{id:'returns',text}]};
+  const copy={...content,caption:text,sourceFactIds:['product-story','returns']};
+  await run({platform_copy:copy},input);
+  for (const bad of [{...copy,sourceFactIds:['product-story']},{...copy,caption:'可七天退货'},
+    {...copy,caption:'仅限未拆封礼盒，可七天退货'}]) {
+    await assert.rejects(run({platform_copy:bad},input),{code:'UNSUPPORTED_FACT_CLAIM'});
+  }
+  const bad=asset('免费换货');
+  const replies=Object.fromEntries(replyTopics.map(t=>[t,t==='afterSales'?bad:asset('木梳')]));
+  for(const overrides of [{customer_replies:replies},
+    {compliance:{assets:[{id:'platformCopy',audit:{},rewrites:[{ruleId:'fact_consistency',...bad}]}]}}])
+    await assert.rejects(run(overrides),{code:'UNSUPPORTED_FACT_CLAIM'});
+});

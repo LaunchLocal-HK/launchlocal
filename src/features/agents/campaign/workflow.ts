@@ -1,4 +1,4 @@
-import { checkFactClaims } from './fact-guard.js';
+import { createFactRepair } from './fact-repair.js';
 import { AgentError } from './errors.js';
 import { normalizeInput } from './input.js';
 import { loadPlaybook } from '../playbooks/loader.js';
@@ -115,17 +115,17 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
       responseSchema: structuredClone(schema), signal
     }), value => { assertSchema(value, schema); return parse(value); });
   }
-  function facts<T extends { sourceFactIds: string[] }>(value: T, stage: ModelStage): T {
+  const repair = createFactRepair(input.productFacts);
+  function facts<T extends { sourceFactIds: string[] }>(value: T, stage: ModelStage, path: string = stage): T {
     if (value.sourceFactIds.some(id => !input.productFacts.some(fact => fact.id === id)))
       throw new AgentError('UNKNOWN_FACT_REFERENCE', 'Output cited an unknown product fact.', 502, stage);
-    checkFactClaims(value, input.productFacts, stage);
-    return structuredClone(value);
+    return structuredClone(repair.verify(value, stage, path));
   }
   const brief = state.brief = await model('brief', briefSchema, value => facts(value as StructuredBrief, 'brief'));
   const platformCopy: PlatformCopy = state.platformCopy = input.outputProfile === 'complete'
     ? await model('platform_copy', platformContentSchema, value => {
       const content = facts(value as PlatformContent, 'platform_copy');
-      for (const term of content.decodedTradeTerms) facts(term, 'platform_copy');
+      content.decodedTradeTerms = content.decodedTradeTerms.map((term,i) => facts(term, 'platform_copy', 'decodedTradeTerms.' + i));
       return { ...content, text: content.caption };
     })
     : await model('platform_copy', copyAssetSchema, value => {
@@ -147,19 +147,20 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
         reply.text = clarifications[topic];
         clarified.push(topic);
       }
-      facts(reply, 'customer_replies');
+      replies[topic] = facts(reply, 'customer_replies', 'customerReplies.' + topic);
     }
     return structuredClone(replies);
   });
   const assets = [
-    { id: 'platformCopy', text: platformCopy.text },
+    { id: 'platformCopy', text: platformCopy.text, sourceFactIds: platformCopy.sourceFactIds },
     ...(input.outputProfile === 'complete' ? [
-      ...contentFields.filter(field => field !== 'caption').map(field => ({ id: `platformCopy.${field}`, text: platformCopy[field] })),
-      ...platformCopy.decodedTradeTerms.map((term, i) => ({ id: `platformCopy.decodedTradeTerms.${i}`, text: `${term.term}：${term.explanation}` }))
+      ...contentFields.filter(field => field !== 'caption').map(field => ({ id: `platformCopy.${field}`, text: platformCopy[field], sourceFactIds: platformCopy.sourceFactIds })),
+      ...platformCopy.decodedTradeTerms.map((term, i) => ({ id: `platformCopy.decodedTradeTerms.${i}`, text: `${term.term}：${term.explanation}`, sourceFactIds: term.sourceFactIds }))
     ] : []),
-    ...replyTopics.map(topic => ({ id: `customerReplies.${topic}`, text: customerReplies[topic].text }))
+    ...replyTopics.map(topic => ({ id: `customerReplies.${topic}`, text: customerReplies[topic].text, sourceFactIds: customerReplies[topic].sourceFactIds }))
   ];
-  const deterministicChecks = assets.map(asset => ({ id: asset.id, validation: checkAsset(asset.text, book, input.claimsToAvoid) }));
+  const cited = (asset: typeof assets[number]) => input.productFacts.filter(f => asset.sourceFactIds.includes(f.id));
+  const deterministicChecks = assets.map(asset => ({ id: asset.id, validation: checkAsset(asset.text, book, input.claimsToAvoid, undefined, cited(asset)) }));
   const audit: AssetAudit[] = deps.llmJudge === false ? [] : await model('compliance', complianceAuditSchema, value => {
     const rows = (value as { assets: AssetAudit[] }).assets;
     if (new Set(rows.map(row => row.id)).size !== rows.length || rows.some(row => !assets.some(asset => asset.id === row.id)))
@@ -175,14 +176,15 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
   }, { assets, deterministicChecks, checklist: book.checklist.filter(rule => rule.enabled && rule.configured && rule.kind === 'semantic') });
   const checked = assets.map(asset => ({
     id: asset.id,
-    validation: checkAsset(asset.text, book, input.claimsToAvoid, audit.find(row => row.id === asset.id)?.audit)
+    validation: checkAsset(asset.text, book, input.claimsToAvoid, audit.find(row => row.id === asset.id)?.audit, cited(asset))
   }));
   const briefIncomplete = !brief.objective.trim() || !brief.audienceHypothesis.trim() || !brief.contentAngle.trim();
   const compliance = state.compliance = {
     outcome: checked.some(asset => asset.validation.outcome === 'blocked') || briefIncomplete ? 'blocked' as const : 'needs_review' as const,
     assets: checked,
-    flags: buildComplianceFlags(checked, audit, book, input.claimsToAvoid),
+    flags: buildComplianceFlags(checked, audit, book, input.claimsToAvoid, input.productFacts),
     warnings: [
+      ...repair.warning(),
       'Merchant review is required. These checks do not certify legal compliance.',
       'Suggested rewrites are not applied automatically; semantic checks on rewrites remain unassessed until rerun or human review.',
       ...(clarified.length ? ['Clarification only, merchant information required: ' + clarified.join(', ')] : []),
