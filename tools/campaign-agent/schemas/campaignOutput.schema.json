@@ -329,12 +329,14 @@
                   "term": {
                     "type": "string",
                     "maxLength": 100,
-                    "minLength": 1
+                    "minLength": 1,
+                    "pattern": "[^\\s\\u200B-\\u200F\\u2060\\uFEFF]"
                   },
                   "explanation": {
                     "type": "string",
                     "maxLength": 4000,
-                    "minLength": 1
+                    "minLength": 1,
+                    "pattern": "[^\\s\\u200B-\\u200F\\u2060\\uFEFF]"
                   },
                   "sourceFactIds": {
                     "type": "array",

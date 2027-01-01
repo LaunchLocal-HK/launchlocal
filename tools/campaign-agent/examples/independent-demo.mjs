@@ -34,4 +34,4 @@ for (const platform of ['xiaohongshu', 'douyin', 'kuaishou']) {
 }
 await writeFile(`${root}/summary.json`, JSON.stringify(summary, null, 2) + '\n');
 console.log('Verified three platforms × A/B without social API. Six fixture packages in .local/demo-independent/.');
-console.log('Fixture replies are incomplete and remain blocked; this proves workflow wiring, not real generation or approval.');
+console.log('Fixture replies are incomplete and require merchant information before approval; this proves workflow wiring, not real generation or approval.');

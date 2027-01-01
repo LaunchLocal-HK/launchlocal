@@ -38,7 +38,7 @@
       "caption": "看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
       "shortVideoScript": "镜头建议：展示商品与礼盒。口播：看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。",
       "communityPost": "看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。 想了解哪项已确认的商品信息？",
-      "landingPageCopy": "商品介绍：石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。\n本版介绍重点：礼盒内容。配送、库存和售后待商家补充。",
+      "landingPageCopy": "商品介绍：石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。\n本版介绍重点：礼盒内容。",
       "decodedTradeTerms": [],
       "sourceFactIds": [
         "product-story"
@@ -57,28 +57,28 @@
         "missingInformation": []
       },
       "stock": {
-        "text": "",
+        "text": "请问您需要哪一款、多少件？",
         "sourceFactIds": [],
         "missingInformation": [
           "商家尚未提供该项资料"
         ]
       },
       "shipping": {
-        "text": "",
+        "text": "请问您的收件地区是哪里？",
         "sourceFactIds": [],
         "missingInformation": [
           "商家尚未提供该项资料"
         ]
       },
       "authenticity": {
-        "text": "",
+        "text": "请问您想核实商品的哪项来源信息？",
         "sourceFactIds": [],
         "missingInformation": [
           "商家尚未提供该项资料"
         ]
       },
       "afterSales": {
-        "text": "",
+        "text": "请问您想了解哪种售后情况？",
         "sourceFactIds": [],
         "missingInformation": [
           "商家尚未提供该项资料"
@@ -86,7 +86,7 @@
       }
     },
     "compliance": {
-      "outcome": "blocked",
+      "outcome": "needs_review",
       "assets": [
         {
           "id": "platformCopy",
@@ -793,14 +793,14 @@
         {
           "id": "customerReplies.stock",
           "validation": {
-            "outcome": "blocked",
+            "outcome": "needs_review",
             "checks": [
               {
                 "id": "text_present",
                 "severity": "error",
                 "evidence": "",
                 "note": "Presence check only; missing text was not filled.",
-                "status": "fail"
+                "status": "pass"
               },
               {
                 "id": "length",
@@ -910,14 +910,14 @@
         {
           "id": "customerReplies.shipping",
           "validation": {
-            "outcome": "blocked",
+            "outcome": "needs_review",
             "checks": [
               {
                 "id": "text_present",
                 "severity": "error",
                 "evidence": "",
                 "note": "Presence check only; missing text was not filled.",
-                "status": "fail"
+                "status": "pass"
               },
               {
                 "id": "length",
@@ -1027,14 +1027,14 @@
         {
           "id": "customerReplies.authenticity",
           "validation": {
-            "outcome": "blocked",
+            "outcome": "needs_review",
             "checks": [
               {
                 "id": "text_present",
                 "severity": "error",
                 "evidence": "",
                 "note": "Presence check only; missing text was not filled.",
-                "status": "fail"
+                "status": "pass"
               },
               {
                 "id": "length",
@@ -1144,14 +1144,14 @@
         {
           "id": "customerReplies.afterSales",
           "validation": {
-            "outcome": "blocked",
+            "outcome": "needs_review",
             "checks": [
               {
                 "id": "text_present",
                 "severity": "error",
                 "evidence": "",
                 "note": "Presence check only; missing text was not filled.",
-                "status": "fail"
+                "status": "pass"
               },
               {
                 "id": "length",
@@ -1910,15 +1910,6 @@
         },
         {
           "assetId": "customerReplies.stock",
-          "rule": "text_present",
-          "riskLevel": "high_requires_native_review",
-          "safeRewrite": "",
-          "sourceFactIds": [],
-          "rewriteStatus": "not_provided",
-          "rewriteChecks": []
-        },
-        {
-          "assetId": "customerReplies.stock",
           "rule": "length",
           "riskLevel": "high_requires_native_review",
           "safeRewrite": "",
@@ -2019,15 +2010,6 @@
         {
           "assetId": "customerReplies.stock",
           "rule": "xhs_title_and_promotion",
-          "riskLevel": "high_requires_native_review",
-          "safeRewrite": "",
-          "sourceFactIds": [],
-          "rewriteStatus": "not_provided",
-          "rewriteChecks": []
-        },
-        {
-          "assetId": "customerReplies.shipping",
-          "rule": "text_present",
           "riskLevel": "high_requires_native_review",
           "safeRewrite": "",
           "sourceFactIds": [],
@@ -2144,15 +2126,6 @@
         },
         {
           "assetId": "customerReplies.authenticity",
-          "rule": "text_present",
-          "riskLevel": "high_requires_native_review",
-          "safeRewrite": "",
-          "sourceFactIds": [],
-          "rewriteStatus": "not_provided",
-          "rewriteChecks": []
-        },
-        {
-          "assetId": "customerReplies.authenticity",
           "rule": "length",
           "riskLevel": "high_requires_native_review",
           "safeRewrite": "",
@@ -2253,15 +2226,6 @@
         {
           "assetId": "customerReplies.authenticity",
           "rule": "xhs_title_and_promotion",
-          "riskLevel": "high_requires_native_review",
-          "safeRewrite": "",
-          "sourceFactIds": [],
-          "rewriteStatus": "not_provided",
-          "rewriteChecks": []
-        },
-        {
-          "assetId": "customerReplies.afterSales",
-          "rule": "text_present",
           "riskLevel": "high_requires_native_review",
           "safeRewrite": "",
           "sourceFactIds": [],
@@ -2380,6 +2344,7 @@
       "warnings": [
         "Merchant review is required. These checks do not certify legal compliance.",
         "Suggested rewrites are not applied automatically; semantic checks on rewrites remain unassessed until rerun or human review.",
+        "Clarification only, merchant information required: stock, shipping, authenticity, afterSales",
         "External social analysis is unavailable; no live trend claims are supported.",
         "Some product or campaign information is missing; review the missingInformation fields."
       ]
@@ -2410,7 +2375,7 @@
     {
       "stage": "brief",
       "kind": "model",
-      "durationMs": 0
+      "durationMs": 4
     },
     {
       "stage": "platform_copy",
@@ -2420,7 +2385,7 @@
     {
       "stage": "customer_replies",
       "kind": "model",
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "stage": "compliance",

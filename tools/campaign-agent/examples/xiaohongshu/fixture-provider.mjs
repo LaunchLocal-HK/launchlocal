@@ -24,13 +24,13 @@ export function fixtureProvider(overrides = {}) {
             hook, caption: `${hook}。${input.productStory}`,
             shortVideoScript: `镜头建议：展示商品与礼盒。口播：${hook}。${input.productStory}`,
             communityPost: `${hook}。${input.productStory} 想了解哪项已确认的商品信息？`,
-            landingPageCopy: `商品介绍：${input.productStory}\n本版介绍重点：${input.variant?.angle || '礼盒内容'}。配送、库存和售后待商家补充。`,
+            landingPageCopy: `商品介绍：${input.productStory}\n本版介绍重点：${input.variant?.angle || '礼盒内容'}。`,
             decodedTradeTerms: [], sourceFactIds: ['product-story'],
             missingInformation: ['库存、配送、售后未提供；术语无可用依据，未生成解释']
           };
         }
         case 'customer_replies': return Object.fromEntries(replyTopics.map(topic => [topic,
-          asset(topic === 'price' ? '礼盒款69元，包含梳子、礼盒和寓意卡。' : '')]));
+          asset(topic === 'price' && request.payload.input.productStory === campaignInput.productStory ? '礼盒款69元，包含梳子、礼盒和寓意卡。' : '')]));
         case 'compliance': return { assets: request.payload.assets.map(({ id }) => ({ id, audit: { checklistResults: [] } })) };
         default: throw Error('Unexpected fixture stage.');
       }

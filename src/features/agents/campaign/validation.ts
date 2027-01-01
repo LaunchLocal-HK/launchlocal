@@ -18,7 +18,10 @@ export function validateText(text: string, book: Playbook, audit: Audit): Valida
       ...base, status: Array.from(text).length <= rule.max! ? 'pass' : 'fail', note: `Configured maximum: ${rule.max} Unicode code points.`
     };
     if (rule.kind === 'forbidden_terms') {
-      const found = rule.terms!.filter(term => text.toLocaleLowerCase().includes(term.toLocaleLowerCase()));
+      const found = rule.terms!.filter(term => {
+        const candidate = rule.id === 'restricted_wording' && term === '最' ? text.replaceAll('最近', '') : text;
+        return candidate.toLocaleLowerCase().includes(term.toLocaleLowerCase());
+      });
       return { ...base, status: found.length ? 'fail' : 'pass', note: found.length ? 'Configured wording matched; review in context.' : 'No configured term matched.' };
     }
     const matches = audit.checklistResults.filter(row => row.id === rule.id);

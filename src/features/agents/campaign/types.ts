@@ -4,7 +4,7 @@ import type { NormalizedInput } from './campaignInput.js';
 export type JsonSchema = {
   type?: string; properties?: Record<string, JsonSchema>; required?: readonly string[];
   additionalProperties?: boolean; items?: JsonSchema; enum?: readonly unknown[];
-  minLength?: number; maxLength?: number; minItems?: number; maxItems?: number;
+  pattern?: string; minLength?: number; maxLength?: number; minItems?: number; maxItems?: number;
   minimum?: number; maximum?: number;
 };
 export type Rule = {

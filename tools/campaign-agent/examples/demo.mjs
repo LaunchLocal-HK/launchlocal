@@ -56,7 +56,7 @@ ${pkg.compliance.assets.map(asset => `| ${asset.id} | ${asset.validation.outcome
 
 风险提示${pkg.compliance.flags.length}项；当前fixture没有生成改写建议，safeRewrite为空、rewriteStatus=not_provided，不能解读为风险已解决。
 
-当前${pkg.compliance.outcome}由具体检查结果决定；本例四类客服回复为空，非空检查失败，不能据此推断商品违法。所有内容仍需商家审核。
+当前${pkg.compliance.outcome}由具体检查结果决定；本例四类客服仅有澄清问句，补齐资料并重跑前不能批准。所有内容仍需商家审核。
 
 ### 5. 追踪资产
 

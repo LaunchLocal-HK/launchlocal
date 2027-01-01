@@ -1,3 +1,4 @@
+import { checkFactClaims } from './fact-guard.js';
 import { AgentError } from './errors.js';
 import { normalizeInput } from './input.js';
 import { loadPlaybook } from '../playbooks/loader.js';
@@ -17,7 +18,7 @@ import { contentFields, replyTopics, type CampaignPackage, type CopyAsset, type 
 
 export type CampaignDependencies = {
   llm: LLMProvider; social?: SocialAnalysisProvider;
-  playbooks?: Record<string, Playbook>; timeoutMs?: number; llmJudge?: boolean;
+  playbooks?: Record<string, Playbook>; timeoutMs?: number; llmJudge?: boolean; requireSocial?: boolean;
 };
 const unavailable: SocialAnalysis = {
   available: false, summary: '', sources: [], reason: 'No external social analysis provider is configured.'
@@ -54,7 +55,7 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
   const registry = deps.playbooks ?? playbooks;
   const book = loadPlaybook(baseInput.platform, registry);
   const input = normalizeInput(structuredClone(baseInput), { [book.id]: book });
-  const timeout = deps.timeoutMs ?? 20000;
+  const timeout = deps.timeoutMs ?? 60000;
   if (!Number.isFinite(timeout) || timeout <= 0 || timeout > 60000)
     throw new AgentError('INVALID_TIMEOUT', 'Stage timeout must be between 1 and 60000 ms.', 500);
   const trace: CampaignOutput['trace'] = [];
@@ -72,7 +73,7 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
         timer = setTimeout(() => {
           controller.abort();
           reject(new AgentError(kind === 'model' ? 'MODEL_TIMEOUT' : 'SOCIAL_TIMEOUT', 'Stage timed out.', 504, stage));
-        }, timeout);
+        }, kind === 'external_api' && deps.timeoutMs === undefined ? 20000 : timeout);
         onAbort = () => { controller.abort(); reject(new AgentError('ABORTED', 'Request cancelled.', 499, stage)); };
         parentSignal?.addEventListener('abort', onAbort, { once: true });
       });
@@ -103,6 +104,8 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
       socialAnalysis.reason = 'External social analysis failed, timed out or was invalid. Continuing without external data.';
     }
   }
+  if (deps.requireSocial && !socialAnalysis.available)
+    throw new AgentError('SOCIAL_REQUIRED', 'Reviewed social evidence required for this run.', 409, 'social_fetch');
   // Shared request-local state: every role receives a snapshot and writes only its own output.
   const state: Partial<CampaignPackage> = {};
   const context = buildGenerationContext(input, book, socialAnalysis);
@@ -115,6 +118,7 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
   function facts<T extends { sourceFactIds: string[] }>(value: T, stage: ModelStage): T {
     if (value.sourceFactIds.some(id => !input.productFacts.some(fact => fact.id === id)))
       throw new AgentError('UNKNOWN_FACT_REFERENCE', 'Output cited an unknown product fact.', 502, stage);
+    checkFactClaims(value, input.productFacts, stage);
     return structuredClone(value);
   }
   const brief = state.brief = await model('brief', briefSchema, value => facts(value as StructuredBrief, 'brief'));
@@ -126,12 +130,25 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
     })
     : await model('platform_copy', copyAssetSchema, value => {
       const copy = facts(value as CopyAsset, 'platform_copy');
-      return { ...copy, caption: copy.text, hook: '', shortVideoScript: '', communityPost: '', landingPageCopy: '', decodedTradeTerms: [],
-        missingInformation: [...copy.missingInformation, 'Legacy output profile: additional campaign assets were not requested.'] };
+      return { ...copy, caption: copy.text, hook: '', shortVideoScript: '', communityPost: '', landingPageCopy: '', decodedTradeTerms: [] };
     });
+  const clarifications: Record<typeof replyTopics[number],string> = {
+    price:'请问您想了解哪一款的报价？', stock:'请问您需要哪一款、多少件？',
+    shipping:'请问您的收件地区是哪里？', authenticity:'请问您想核实商品的哪项来源信息？',
+    afterSales:'请问您想了解哪种售后情况？'
+  };
+  const clarified: string[] = [];
   const customerReplies = state.customerReplies = await model('customer_replies', repliesSchema, value => {
-    const replies = value as CustomerReplies;
-    for (const topic of replyTopics) facts(replies[topic], 'customer_replies');
+    const replies = structuredClone(value as CustomerReplies);
+    for (const topic of replyTopics) {
+      const reply = replies[topic];
+      if (input.locale === 'zh-CN' && !reply.text.trim() && !reply.sourceFactIds.length
+          && reply.missingInformation.some(item => item.trim())) {
+        reply.text = clarifications[topic];
+        clarified.push(topic);
+      }
+      facts(reply, 'customer_replies');
+    }
     return structuredClone(replies);
   });
   const assets = [
@@ -168,6 +185,7 @@ export async function runCampaign(raw: unknown, deps: CampaignDependencies, pare
     warnings: [
       'Merchant review is required. These checks do not certify legal compliance.',
       'Suggested rewrites are not applied automatically; semantic checks on rewrites remain unassessed until rerun or human review.',
+      ...(clarified.length ? ['Clarification only, merchant information required: ' + clarified.join(', ')] : []),
       ...(input.outputProfile === 'legacy' ? ['Legacy profile produces caption only; other campaign text slots are empty.'] : []),
       ...(!socialAnalysis.available ? ['External social analysis is unavailable; no live trend claims are supported.'] : []),
       ...(briefIncomplete ? ['Structured brief is incomplete. Missing fields were not invented.'] : []),

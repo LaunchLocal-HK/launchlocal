@@ -5,6 +5,7 @@ import { insightsSchema } from './insights.js';
 export { assertSchema } from './schema-validation.js';
 
 const text = (maxLength = 4000): JsonSchema => ({ type: 'string', maxLength });
+const visibleText = (max: number): JsonSchema => ({ ...text(max), minLength: 1, pattern: '[^\\s\\u200B-\\u200F\\u2060\\uFEFF]' });
 const list = (items: JsonSchema, maxItems = 80): JsonSchema => ({ type: 'array', items, maxItems });
 const object = (properties: Record<string, JsonSchema>, required = Object.keys(properties)): JsonSchema => ({
   type: 'object', properties, required, additionalProperties: false
@@ -64,7 +65,7 @@ export const copyAssetSchema = object({
 export const platformContentSchema = object({
   ...Object.fromEntries(contentFields.map(field => [field, text(20000)])),
   sourceFactIds: list(text(100)), missingInformation: list(text()),
-  decodedTradeTerms: list(object({ term: { ...text(100), minLength: 1 }, explanation: { ...text(4000), minLength: 1 }, sourceFactIds: list(text(100)) }), 20)
+  decodedTradeTerms: list(object({ term: visibleText(100), explanation: visibleText(4000), sourceFactIds: list(text(100)) }), 20)
 });
 export const platformCopySchema = object({ ...platformContentSchema.properties!, text: text(20000) });
 export const repliesSchema = object(Object.fromEntries(replyTopics.map(topic => [topic, copyAssetSchema])));

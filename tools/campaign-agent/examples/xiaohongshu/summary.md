@@ -5,7 +5,7 @@
 ## 运行状态
 
 - 模式：fixture；真实模型请求：0次。
-- 状态：needs_approval；合规总结果：blocked。
+- 状态：needs_approval；合规总结果：needs_review。
 - 平台/市场/语言：xiaohongshu / CN / zh-CN。
 - Playbook：0.3.1-source-draft，draft。
 - 社媒分析：不可用；No external social analysis provider is configured.
@@ -27,7 +27,7 @@
 | caption | 看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。 |
 | shortVideoScript | 镜头建议：展示商品与礼盒。口播：看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。 |
 | communityPost | 看看这款木梳礼盒包含什么。石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。 想了解哪项已确认的商品信息？ |
-| landingPageCopy | 商品介绍：石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。<br>本版介绍重点：礼盒内容。配送、库存和售后待商家补充。 |
+| landingPageCopy | 商品介绍：石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。<br>本版介绍重点：礼盒内容。 |
 
 相关术语：无相关且有依据的术语，返回空数组。
 
@@ -36,10 +36,10 @@
 | 类别 | 正文 | 缺失信息 |
 | --- | --- | --- |
 | price | 礼盒款69元，包含梳子、礼盒和寓意卡。 | 无 |
-| stock | （空） | 商家尚未提供该项资料 |
-| shipping | （空） | 商家尚未提供该项资料 |
-| authenticity | （空） | 商家尚未提供该项资料 |
-| afterSales | （空） | 商家尚未提供该项资料 |
+| stock | 请问您需要哪一款、多少件？ | 商家尚未提供该项资料 |
+| shipping | 请问您的收件地区是哪里？ | 商家尚未提供该项资料 |
+| authenticity | 请问您想核实商品的哪项来源信息？ | 商家尚未提供该项资料 |
+| afterSales | 请问您想了解哪种售后情况？ | 商家尚未提供该项资料 |
 
 ### 4. 合规报告摘要
 
@@ -51,16 +51,16 @@
 | platformCopy.communityPost | needs_review | 15 | 12 | 无 |
 | platformCopy.landingPageCopy | needs_review | 15 | 12 | 无 |
 | customerReplies.price | needs_review | 15 | 12 | 无 |
-| customerReplies.stock | blocked | 15 | 12 | text_present |
-| customerReplies.shipping | blocked | 15 | 12 | text_present |
-| customerReplies.authenticity | blocked | 15 | 12 | text_present |
-| customerReplies.afterSales | blocked | 15 | 12 | text_present |
+| customerReplies.stock | needs_review | 15 | 12 | 无 |
+| customerReplies.shipping | needs_review | 15 | 12 | 无 |
+| customerReplies.authenticity | needs_review | 15 | 12 | 无 |
+| customerReplies.afterSales | needs_review | 15 | 12 | 无 |
 
 共10份资产报告、150条检查记录，其中120条未评估。程序执行非空、词表与商家禁用表述检查；长度未配置，fixture没有提供真实语义审核。完整JSON保留每一条原句证据、说明和状态。
 
-风险提示124项；当前fixture没有生成改写建议，safeRewrite为空、rewriteStatus=not_provided，不能解读为风险已解决。
+风险提示120项；当前fixture没有生成改写建议，safeRewrite为空、rewriteStatus=not_provided，不能解读为风险已解决。
 
-当前blocked由具体检查结果决定；本例四类客服回复为空，非空检查失败，不能据此推断商品违法。所有内容仍需商家审核。
+当前needs_review由具体检查结果决定；本例四类客服仅有澄清问句，补齐资料并重跑前不能批准。所有内容仍需商家审核。
 
 ### 5. 追踪资产
 
