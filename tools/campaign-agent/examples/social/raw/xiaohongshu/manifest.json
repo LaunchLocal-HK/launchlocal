@@ -1,0 +1,28 @@
+{
+  "version": "1",
+  "batchId": "xiaohongshu-synthetic-comb",
+  "platform": "xiaohongshu",
+  "scope": {
+    "tenantId": "demo-merchant",
+    "taskId": "comb-demo",
+    "category": "wooden-comb",
+    "productStory": "石榴花图案实木梳，礼盒款69元，含梳子、礼盒和寓意卡。"
+  },
+  "source": "synthetic-demo-not-platform-data",
+  "sourceUrl": "",
+  "license": "Project-authored synthetic fixture",
+  "permissionEvidence": "Synthetic text authored for local pipeline tests only; no real platform data.",
+  "sourceType": "synthetic_fixture",
+  "capturedAt": "2026-12-29T09:00:00Z",
+  "dataWindow": {
+    "start": "2026-12-28T00:00:00Z",
+    "end": "2026-12-29T09:00:00Z"
+  },
+  "usableUntil": "2027-01-05T09:00:00Z",
+  "permissions": {
+    "storage": "allowed",
+    "localAnalysis": "allowed",
+    "externalLlm": "allowed",
+    "derivedDisplay": "allowed"
+  }
+}

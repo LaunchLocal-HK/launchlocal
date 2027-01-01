@@ -2,9 +2,7 @@ import { AgentError } from './errors.js';
 import { assertSchema } from './schema-validation.js';
 import type { JsonSchema, LLMProvider, ModelRequest } from './types.js';
 
-// SDK transport is intentionally NOT implemented until the endpoint/model is chosen.
-// A future server-only transport reads secrets, calls the SDK, handles refusal/truncation,
-// respects signal, disables SDK retries (we retry here), and returns parsed JSON.
+// Server composition lives in scripts/lib/openai-transport.mjs. This module owns retries.
 export type OpenAITransport = (request: ModelRequest) => Promise<unknown>;
 export type GenerationResult =
   | { ok: true; data: unknown; attempts: number }

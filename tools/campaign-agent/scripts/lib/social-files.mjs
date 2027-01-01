@@ -3,7 +3,7 @@ import { extname } from 'node:path';
 import { createSocialAnalysisProvider, readInsights, unavailableInsights, insightFields } from '../../dist/features/agents/campaign/insights.js';
 
 // CSV uses explicit headers and one observation per row. Quoted commas/newlines and "" are supported.
-function parseCsv(text) {
+export function parseCsv(text) {
   const rows = []; let row = [], cell = '', quoted = false, closed = false;
   const source = text.replace(/^\uFEFF/, '');
   for (let i = 0; i < source.length; i++) {
@@ -64,14 +64,16 @@ export async function readTrialFile(path, platform) {
     return normalizeExport(await readFile(path, 'utf8'), extname(path).toLowerCase(), platform);
   } catch { return unavailableInsights(); }
 }
-export function socialFromEnvironment(env = process.env) {
+export function socialFromEnvironment(env = process.env, { requestExternal } = {}) {
   const mode = env.SOCIAL_ANALYSIS_MODE || 'trial_file';
   if (!['trial_file', 'external_api'].includes(mode)) throw Error('Unknown SOCIAL_ANALYSIS_MODE.');
   return createSocialAnalysisProvider({
     mode,
     // Fixture is the safe Demo default; actual exports can explicitly opt in to live provenance.
     dataMode: env.SOCIAL_ANALYSIS_DATA_MODE === 'live' ? 'live' : 'fixture',
-    readTrial: platform => readTrialFile(env.SOCIAL_ANALYSIS_FILE, platform)
-    // external_api is intentionally unconfigured. No HTTP call and no secret reading.
+    readTrial: platform => readTrialFile(env.SOCIAL_ANALYSIS_FILE, platform),
+    // Inject only a trusted server-side callback returning standard insights.
+    // Environment variables alone still cannot enable HTTP requests.
+    requestExternal
   });
 }
