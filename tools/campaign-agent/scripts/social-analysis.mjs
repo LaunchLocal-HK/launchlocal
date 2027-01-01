@@ -1,3 +1,4 @@
+import { sampleQuality } from '../dist/features/agents/campaign/sample-quality.js';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
@@ -12,7 +13,7 @@ async function main(args) {
     const [manifestPath, inputPath, selectionPath, directory] = rest;
     const result = await importSocialSnapshot({ manifest: await readSocialJson(manifestPath), inputPath,
       selectedIds: await readSocialJson(selectionPath), directory });
-    console.log(JSON.stringify({ batchDir: result.batchDir, stats: result.prepared.stats, inputReview: 'pending' }));
+    console.log(JSON.stringify({ batchDir: result.batchDir, stats: result.prepared.stats, quality: sampleQuality(result.prepared), inputReview: 'pending' }));
   } else if (command === 'review-input' && rest.length === 2) {
     const result = await approveSnapshotInput(rest[0], await readSocialJson(rest[1]));
     console.log(JSON.stringify({ batchId: result.manifest.batchId, inputReview: result.inputReview.status }));

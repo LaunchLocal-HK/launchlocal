@@ -22,5 +22,6 @@ decodedTradeTerms只解释当前商家资料中相关且有依据的术语，每
 本阶段无论brief如何要求，所有对外字段禁止出现任何数字、金额、价格、库存或物流信息，报价由客服负责。资料缺口只写进missingInformation。不要生成客服模板、追踪链接、优惠码或合规结论。`,
   customer_replies: `${shared}\n分别生成价格、库存、配送、来源/真伪、售后五类客服回复模板，每类返回text、sourceFactIds和missingInformation。报价仅逐字复制包含款式和金额的原始分句。无依据时sourceFactIds返回[]，missingInformation说明资料缺口，text仅写一个简短澄清问句，如“请问您想了解哪一款？”或“请问收件地区在哪里？”，不得提及价格、库存、配送等交易词或承诺；不得从营销文案推导新事实。`,
   compliance: `${shared}\nnote简短，不超过二十字。审核assets中每一条对外文字，每条返回{id,audit:{checklistResults},rewrites:[]}。仅按checklist中配置的语义规则检查，参考deterministicChecks中的程序结果。证据必须是该asset.text中的逐字连续原句，不能跨资产引用。没有证据时标not_assessed。
+逐项比对资产sourceFactIds对应的商家事实，检查明示和暗示的功效、真实使用经历、制作工艺、产地、销量、复购、认证和无条件承诺。区分拍摄建议与真实经历。社媒样本不能证明商品事实。明确虚构或夸大时，在适用的claims_evidence、fact_consistency等已有规则下标fail，摘录对应原文；无法核实时标not_assessed并指出缺少什么。
 对明确需要修改且有足够商品事实依据的条目，可在rewrites提供{ruleId,text,sourceFactIds,missingInformation}建议；没有依据时返回空数组。不得更改原资产、生成批准状态、承诺建议已经合规。规则ID必须来自该资产的检查项，建议仍须通过程序复核和人工审核。`
 };
